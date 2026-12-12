@@ -14,5 +14,3 @@ metals.sbt
 !src/**
 !*.md
 !*.pdf
-
-**/test/

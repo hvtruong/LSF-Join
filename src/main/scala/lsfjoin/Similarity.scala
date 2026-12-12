@@ -1,0 +1,15 @@
+package lsfjoin
+
+object Similarity {
+
+  def cosine[A](a: Set[A], b: Set[A]): Double = {
+    if (a.isEmpty || b.isEmpty) {
+      0.0
+    } else {
+      val intersectionSize = a.intersect(b).size
+
+      intersectionSize.toDouble /
+        math.sqrt(a.size.toDouble * b.size.toDouble)
+    }
+  }
+}

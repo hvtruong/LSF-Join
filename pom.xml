@@ -1,27 +1,32 @@
+
 <project xmlns="http://maven.apache.org/POM/4.0.0"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
   <modelVersion>4.0.0</modelVersion>
-  <groupId>ca.uwaterloo.cs451</groupId>
-  <artifactId>assignments</artifactId>
+  <groupId>lsfjoin</groupId>
+  <artifactId>lsf-join</artifactId>
   <packaging>jar</packaging>
-  <name>assignments</name>
+  <name>LSF-Join</name>
   <version>1.0</version>
-  <description>Assignments for CS 451 Data-Intensive Distributed Computing (Winter 2022) at the University of Waterloo</description>
-  <url>https://www.student.cs.uwaterloo.ca/~cs451</url>
+  <description>Locality Sensitive Filtering for Distributed All-Pairs Set Similarity Under Skew</description>
+
   <repositories>
     <repository>
       <id>maven</id>
       <url>https://repo.maven.apache.org/maven2/</url>
     </repository>
   </repositories>
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <scala.version>2.12.20</scala.version>
   </properties>
+
   <build>
     <plugins>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -31,6 +36,7 @@
           <target>1.8</target>
         </configuration>
       </plugin>
+
       <plugin>
         <groupId>org.scala-tools</groupId>
         <artifactId>maven-scala-plugin</artifactId>
@@ -55,45 +61,47 @@
           <scalaVersion>${scala.version}</scalaVersion>
         </configuration>
       </plugin>
+
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-shade-plugin</artifactId>
-        <version>3.1.0</version>
+        <groupId>org.scalatest</groupId>
+        <artifactId>scalatest-maven-plugin</artifactId>
+        <version>2.2.0</version>
         <executions>
           <execution>
-            <phase>package</phase>
+            <id>scala-test</id>
+            <phase>test</phase>
             <goals>
-              <goal>shade</goal>
+              <goal>test</goal>
             </goals>
-            <configuration>
-              <createDependencyReducedPom>false</createDependencyReducedPom>
-              <!--  This is an Mac OSX issue because the default filesystem is
-                            case-insensitive,
-                   so multiple versions of files (w/ different cases) clash when Hadoop tries
-                   to unpack the jar.  -->
-              <filters>
-                <filter>
-                  <artifact>*:*</artifact>
-                  <excludes>
-                    <exclude>META-INF/*.SF</exclude>
-                    <exclude>META-INF/*.DSA</exclude>
-                    <exclude>META-INF/*.RSA</exclude>
-                    <exclude>META-INF/LICENSE*</exclude>
-                    <exclude>license/*</exclude>
-                  </excludes>
-                </filter>
-              </filters>
-            </configuration>
           </execution>
         </executions>
       </plugin>
+
     </plugins>
   </build>
+
   <dependencies>
+
     <dependency>
-      <groupId>io.bespin</groupId>
-      <artifactId>bespin</artifactId>
-      <version>1.0.6</version>
+      <groupId>org.scala-lang</groupId>
+      <artifactId>scala-library</artifactId>
+      <version>${scala.version}</version>
     </dependency>
+
+    <dependency>
+      <groupId>org.apache.spark</groupId>
+      <artifactId>spark-core_2.12</artifactId>
+      <version>3.5.5</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.scalatest</groupId>
+      <artifactId>scalatest_2.12</artifactId>
+      <version>3.2.19</version>
+      <scope>test</scope>
+    </dependency>
+
   </dependencies>
+
 </project>
