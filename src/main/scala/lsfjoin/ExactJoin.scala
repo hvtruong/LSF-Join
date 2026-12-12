@@ -1,23 +1,24 @@
 package lsfjoin
 
-import org.apache.spark.SparkContext
 import org.apache.spark.rdd.RDD
+import lsfjoin.Similarity._
 
 object ExactJoin {
 
-  def load(
-    sc: SparkContext,
-    input: String,
-    extractFeatures: String => Set[String]
-  ): RDD[(Long, Set[String])] = {
+  def join(
+    input: RDD[(Long, Set[String])],
+    threshold: Double,
+    similarity: (Set[String], Set[String]) => Double = cosine
+  ): RDD[(Long, Long, Double)] = {
 
-    sc.textFile(input)
-      .zipWithUniqueId()
-      .map { case (record, id) =>
-        (id, extractFeatures(record))
+    input.cartesian(input)
+      .filter {
+        case ((id1, _), (id2, _)) => id1 < id2
       }
-      .filter { case (_, features) =>
-        features.nonEmpty
+      .map {
+        case ((id1, set1), (id2, set2)) =>
+          (id1, id2, similarity(set1, set2))
       }
+      .filter(_._3 >= threshold)
   }
 }
