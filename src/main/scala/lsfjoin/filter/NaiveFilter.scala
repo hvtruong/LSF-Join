@@ -5,12 +5,12 @@ import java.lang.Long.bitCount
 object NaiveFilter {
 
   def survivingFilters(
-      features: Set[String],
+      nodes: Set[String],
       config: FilterConfig
   ): Seq[Long] = {
 
-    val constraints = features.toSeq.flatMap { feature =>
-      config.constraints(feature)
+    val constraints = nodes.toSeq.flatMap { feature =>
+      config.generateConstraints(feature)
     }
 
     (0L until config.k).iterator.filter { filterId =>
