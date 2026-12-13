@@ -30,12 +30,14 @@ class ExactJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("returns all pairs meeting the similarity threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b", "c")),
-      (1L, Set("a", "b", "d")),
-      (2L, Set("x", "y")),
-      (3L, Set("a", "b", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b", "c")),
+        (1L, Set("a", "b", "d")),
+        (2L, Set("x", "y")),
+        (3L, Set("a", "b", "c"))
+      )
+    )
 
     val result = ExactJoin.join(input, 0.6).collect()
 
@@ -54,37 +56,43 @@ class ExactJoinTest extends AnyFunSuite with BeforeAndAfterAll {
       )
     }
 
-    assert(result.map {
-      case (id1, id2, _) => (id1, id2)
+    assert(result.map { case (id1, id2, _) =>
+      (id1, id2)
     }.toSet == expected.keySet)
   }
 
   test("excludes self-pairs and reversed duplicate pairs") {
-    val input = sc.parallelize(Seq(
-      (5L, Set("a")),
-      (2L, Set("a")),
-      (9L, Set("a"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (5L, Set("a")),
+        (2L, Set("a")),
+        (9L, Set("a"))
+      )
+    )
 
     val result = ExactJoin.join(input, 1.0).collect()
 
     assert(result.length == 3)
-    assert(result.forall {
-      case (id1, id2, _) => id1 < id2
+    assert(result.forall { case (id1, id2, _) =>
+      id1 < id2
     })
 
-    assert(result.toSet == Set(
-      (2L, 5L, 1.0),
-      (2L, 9L, 1.0),
-      (5L, 9L, 1.0)
-    ))
+    assert(
+      result.toSet == Set(
+        (2L, 5L, 1.0),
+        (2L, 9L, 1.0),
+        (5L, 9L, 1.0)
+      )
+    )
   }
 
   test("includes pairs exactly at the threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b")),
-      (1L, Set("a", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b")),
+        (1L, Set("a", "c"))
+      )
+    )
 
     val result = ExactJoin.join(input, 0.5).collect()
 
@@ -93,29 +101,35 @@ class ExactJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("excludes pairs below the threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b")),
-      (1L, Set("a", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b")),
+        (1L, Set("a", "c"))
+      )
+    )
 
     assert(ExactJoin.join(input, 0.6).count() == 0)
   }
 
   test("returns no pairs for disjoint sets at positive threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a")),
-      (1L, Set("b"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a")),
+        (1L, Set("b"))
+      )
+    )
 
     assert(ExactJoin.join(input, 0.1).count() == 0)
   }
 
   test("returns all unique pairs at zero threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a")),
-      (1L, Set("b")),
-      (2L, Set("c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a")),
+        (1L, Set("b")),
+        (2L, Set("c"))
+      )
+    )
 
     val result = ExactJoin.join(input, 0.0).collect()
 
@@ -124,9 +138,11 @@ class ExactJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("returns no pairs for a single record") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b"))
+      )
+    )
 
     assert(ExactJoin.join(input, 0.0).count() == 0)
   }

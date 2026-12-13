@@ -31,12 +31,14 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("returns correct similar pairs") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b", "c")),
-      (1L, Set("a", "b", "d")),
-      (2L, Set("x", "y")),
-      (3L, Set("a", "b", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b", "c")),
+        (1L, Set("a", "b", "d")),
+        (2L, Set("x", "y")),
+        (3L, Set("a", "b", "c"))
+      )
+    )
 
     val result = InvertedIndexJoin.join(input, 0.6).collect()
 
@@ -53,16 +55,18 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
       assert(math.abs(score - expected((id1, id2))) < tolerance)
     }
 
-    assert(result.map {
-      case (id1, id2, _) => (id1, id2)
+    assert(result.map { case (id1, id2, _) =>
+      (id1, id2)
     }.toSet == expected.keySet)
   }
 
   test("removes duplicate pairs sharing multiple features") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b", "c")),
-      (1L, Set("a", "b", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b", "c")),
+        (1L, Set("a", "b", "c"))
+      )
+    )
 
     val result = InvertedIndexJoin.join(input, 0.5).collect()
 
@@ -71,36 +75,44 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("excludes self-pairs and reversed pairs") {
-    val input = sc.parallelize(Seq(
-      (5L, Set("a")),
-      (2L, Set("a")),
-      (9L, Set("a"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (5L, Set("a")),
+        (2L, Set("a")),
+        (9L, Set("a"))
+      )
+    )
 
     val result = InvertedIndexJoin.join(input, 1.0).collect()
 
     assert(result.length == 3)
-    assert(result.toSet == Set(
-      (2L, 5L, 1.0),
-      (2L, 9L, 1.0),
-      (5L, 9L, 1.0)
-    ))
+    assert(
+      result.toSet == Set(
+        (2L, 5L, 1.0),
+        (2L, 9L, 1.0),
+        (5L, 9L, 1.0)
+      )
+    )
   }
 
   test("excludes disjoint sets") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b")),
-      (1L, Set("c", "d"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b")),
+        (1L, Set("c", "d"))
+      )
+    )
 
     assert(InvertedIndexJoin.join(input, 0.1).count() == 0)
   }
 
   test("includes pairs exactly at the threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b")),
-      (1L, Set("a", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b")),
+        (1L, Set("a", "c"))
+      )
+    )
 
     val result = InvertedIndexJoin.join(input, 0.5).collect()
 
@@ -109,18 +121,22 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("excludes candidates below the threshold") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b")),
-      (1L, Set("a", "c"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b")),
+        (1L, Set("a", "c"))
+      )
+    )
 
     assert(InvertedIndexJoin.join(input, 0.6).count() == 0)
   }
 
   test("returns no pairs for a single record") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b"))
+      )
+    )
 
     assert(InvertedIndexJoin.join(input, 0.5).count() == 0)
   }
@@ -132,10 +148,12 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("rejects non-positive thresholds") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a")),
-      (1L, Set("b"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a")),
+        (1L, Set("b"))
+      )
+    )
 
     intercept[IllegalArgumentException] {
       InvertedIndexJoin.join(input, 0.0)
@@ -147,13 +165,15 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("matches ExactJoin using cosine similarity") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b", "c")),
-      (1L, Set("a", "b", "d")),
-      (2L, Set("x", "y")),
-      (3L, Set("a", "c")),
-      (4L, Set("a", "b", "c", "d"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b", "c")),
+        (1L, Set("a", "b", "d")),
+        (2L, Set("x", "y")),
+        (3L, Set("a", "c")),
+        (4L, Set("a", "b", "c", "d"))
+      )
+    )
 
     for (threshold <- Seq(0.1, 0.3, 0.5, 0.7, 1.0)) {
       val expected = ExactJoin.join(input, threshold).collect()
@@ -165,13 +185,15 @@ class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
   }
 
   test("matches ExactJoin using Jaccard similarity") {
-    val input = sc.parallelize(Seq(
-      (0L, Set("a", "b", "c")),
-      (1L, Set("a", "b", "d")),
-      (2L, Set("x", "y")),
-      (3L, Set("a", "c")),
-      (4L, Set("a", "b", "c", "d"))
-    ))
+    val input = sc.parallelize(
+      Seq(
+        (0L, Set("a", "b", "c")),
+        (1L, Set("a", "b", "d")),
+        (2L, Set("x", "y")),
+        (3L, Set("a", "c")),
+        (4L, Set("a", "b", "c", "d"))
+      )
+    )
 
     for (threshold <- Seq(0.1, 0.3, 0.5, 0.7, 1.0)) {
       val expected =

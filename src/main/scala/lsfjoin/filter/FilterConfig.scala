@@ -5,9 +5,9 @@ import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 
 case class FilterConfig(
-  r: Int,
-  m: Int,
-  seed: Long
+    r: Int,
+    m: Int,
+    seed: Long
 ) extends Serializable {
 
   require(r > 0 && r <= 62)
@@ -24,7 +24,8 @@ case class FilterConfig(
     val featureBytes = feature.getBytes(StandardCharsets.UTF_8)
 
     (0 until m).map { j =>
-      val prefix = ByteBuffer.allocate(12)
+      val prefix = ByteBuffer
+        .allocate(12)
         .putLong(seed)
         .putInt(j)
         .array()

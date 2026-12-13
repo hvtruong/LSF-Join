@@ -7,9 +7,7 @@ import org.scalatest.funsuite.AnyFunSuite
 import java.nio.file.Files
 import java.nio.charset.StandardCharsets
 
-class DataLoaderTest
-    extends AnyFunSuite
-    with BeforeAndAfterAll {
+class DataLoaderTest extends AnyFunSuite with BeforeAndAfterAll {
 
   private var sc: SparkContext = _
 
@@ -33,8 +31,7 @@ class DataLoaderTest
     }
   }
 
-  private def withInput(content: String)
-                       (f: String => Unit): Unit = {
+  private def withInput(content: String)(f: String => Unit): Unit = {
 
     val path = Files.createTempFile("lsf-test-", ".txt")
 
@@ -52,10 +49,13 @@ class DataLoaderTest
 
   test("Text records are loaded correctly") {
     withInput("Hello world\nMachine learning\n") { path =>
-
-      val records = DataLoader.load(
-        sc, path, FeatureExtractor.text
-      ).collect()
+      val records = DataLoader
+        .load(
+          sc,
+          path,
+          Parser.parseText
+        )
+        .collect()
 
       assert(records.length == 2)
 
@@ -71,10 +71,13 @@ class DataLoaderTest
 
   test("Every record receives a unique ID") {
     withInput("hello\nhello\nworld\n") { path =>
-
-      val records = DataLoader.load(
-        sc, path, FeatureExtractor.text
-      ).collect()
+      val records = DataLoader
+        .load(
+          sc,
+          path,
+          Parser.parseText
+        )
+        .collect()
 
       assert(records.length == 3)
       assert(records.map(_._1).distinct.length == 3)
@@ -83,22 +86,28 @@ class DataLoaderTest
 
   test("Empty feature sets are discarded") {
     withInput("hello\n\n!!!\nworld\n") { path =>
-
-      val records = DataLoader.load(
-        sc, path, FeatureExtractor.text
-      ).collect()
+      val records = DataLoader
+        .load(
+          sc,
+          path,
+          Parser.parseText
+        )
+        .collect()
 
       assert(records.length == 2)
       assert(records.forall(_._2.nonEmpty))
     }
   }
 
-  test("Alternative feature extractors are supported") {
+  test("Alternative parsers are supported") {
     withInput("A,B,C\nD,E,F\n") { path =>
-
-      val records = DataLoader.load(
-        sc, path, FeatureExtractor.csv
-      ).collect()
+      val records = DataLoader
+        .load(
+          sc,
+          path,
+          Parser.parseCSV
+        )
+        .collect()
 
       assert(
         records.map(_._2).toSet ==
@@ -112,9 +121,10 @@ class DataLoaderTest
 
   test("Empty datasets produce no records") {
     withInput("") { path =>
-
       val records = DataLoader.load(
-        sc, path, FeatureExtractor.text
+        sc,
+        path,
+        Parser.parseText
       )
 
       assert(records.count() == 0)

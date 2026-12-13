@@ -43,7 +43,7 @@ class FilterConfigTest extends AnyFunSuite {
 
     assert(
       config.constraints("apple") ==
-      config.constraints("apple")
+        config.constraints("apple")
     )
   }
 
@@ -53,7 +53,7 @@ class FilterConfigTest extends AnyFunSuite {
 
     assert(
       config1.constraints("apple") ==
-      config2.constraints("apple")
+        config2.constraints("apple")
     )
   }
 
@@ -62,7 +62,7 @@ class FilterConfigTest extends AnyFunSuite {
 
     assert(
       config.constraints("apple") !=
-      config.constraints("banana")
+        config.constraints("banana")
     )
   }
 
@@ -72,7 +72,7 @@ class FilterConfigTest extends AnyFunSuite {
 
     assert(
       config1.constraints("apple") !=
-      config2.constraints("apple")
+        config2.constraints("apple")
     )
   }
 

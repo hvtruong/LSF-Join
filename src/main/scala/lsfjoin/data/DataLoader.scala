@@ -6,9 +6,9 @@ import org.apache.spark.rdd.RDD
 object DataLoader {
 
   def load(
-    sc: SparkContext,
-    input: String,
-    extractFeatures: String => Set[String]
+      sc: SparkContext,
+      input: String,
+      extractFeatures: String => Set[String]
   ): RDD[(Long, Set[String])] = {
 
     sc.textFile(input)
