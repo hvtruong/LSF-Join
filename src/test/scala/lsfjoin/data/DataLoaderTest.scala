@@ -1,4 +1,4 @@
-package lsfjoin
+package lsfjoin.data
 
 import org.apache.spark.{SparkConf, SparkContext}
 import org.scalatest.BeforeAndAfterAll

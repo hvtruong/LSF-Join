@@ -1,4 +1,4 @@
-package lsfjoin
+package lsfjoin.baseline
 
 import org.apache.spark.rdd.RDD
 import lsfjoin.Similarity._

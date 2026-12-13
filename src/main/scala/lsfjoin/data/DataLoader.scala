@@ -1,4 +1,4 @@
-package lsfjoin
+package lsfjoin.data
 
 import org.apache.spark.SparkContext
 import org.apache.spark.rdd.RDD

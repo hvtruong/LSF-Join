@@ -1,4 +1,4 @@
-package lsfjoin
+package lsfjoin.data
 
 import org.scalatest.funsuite.AnyFunSuite
 
