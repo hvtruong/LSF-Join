@@ -37,16 +37,16 @@ case class FilterConfig(
   }
 
   def generateConstraints(node: String): Seq[(Long, Int)] = {
-    (0 until m).map { index =>
-      val hash = generateHash(node, index)
+    (0 until m).map { i =>
+      val hash = generateHash(node, i)
 
       // A'_u
-      val coefficients = hash.getLong() & mask
+      val a_u = hash.getLong() & mask
 
       // b'_u
-      val rhs = hash.get() & 1
+      val b_u = hash.get() & 1
 
-      (coefficients, rhs)
+      (a_u, b_u)
     }
   }
 }

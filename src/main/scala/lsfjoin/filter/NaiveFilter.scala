@@ -4,18 +4,18 @@ import java.lang.Long.bitCount
 
 object NaiveFilter {
 
-  def survivingFilters(
+  def filter(
       nodes: Set[String],
       config: FilterConfig
   ): Seq[Long] = {
 
-    val constraints = nodes.toSeq.flatMap { feature =>
-      config.generateConstraints(feature)
+    val constraints = nodes.toSeq.flatMap { node =>
+      config.generateConstraints(node)
     }
 
-    (0L until config.k).iterator.filter { filterId =>
-      constraints.forall { case (row, rhs) =>
-        bitCount(row & filterId) % 2 == rhs
+    (0L until config.k).iterator.filter { i =>
+      constraints.forall { case (a_j, b_j) =>
+        (bitCount(a_j & i) + b_j) % 2 == 0
       }
     }.toVector
   }

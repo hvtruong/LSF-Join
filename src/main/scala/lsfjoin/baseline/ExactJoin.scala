@@ -10,6 +10,7 @@ object ExactJoin {
       threshold: Double,
       similarity: (Set[String], Set[String]) => Double = cosine
   ): RDD[(Long, Long, Double)] = {
+    require(threshold >= 0)
 
     input
       .cartesian(input)

@@ -1,5 +1,6 @@
 package lsfjoin.filter
 
+import java.lang.Long.bitCount
 import scala.collection.mutable.ArrayBuffer
 
 object GF2Solver {
@@ -14,12 +15,12 @@ object GF2Solver {
     val (rows, pivotColumns) = gaussianReduce(r, constraints)
 
     if (!checkConsistency(rows)) {
-      return Seq.empty
+      Seq.empty
+    } else {
+      val freeColumns = getFreeColumns(r, pivotColumns)
+
+      enumerateSolutions(rows, pivotColumns, freeColumns)
     }
-
-    val freeColumns = getFreeColumns(r, pivotColumns)
-
-    enumerateSolutions(rows, pivotColumns, freeColumns)
   }
 
   private def gaussianReduce(
@@ -32,47 +33,64 @@ object GF2Solver {
 
     var pivotRow = 0
 
-    for (col <- 0 until r if pivotRow < rows.length) {
-
-      val mask = 1L << col
-
-      val pivot = (pivotRow until rows.length).find { i =>
-        (rows(i)._1 & mask) != 0L
+    for (j <- 0 until r if pivotRow < rows.length) {
+      // First row index with 1 at col_j
+      val pivotIndex = (pivotRow until rows.length).find { i =>
+        getA(rows(i)._1, j) == 1
       }
 
-      pivot.foreach { i =>
-        val temp = rows(pivotRow)
-        rows(pivotRow) = rows(i)
-        rows(i) = temp
+      // Eliminate all other 1 at col_j with bitwise XOR
+      pivotIndex match {
+        case Some(row) =>
+          swapRows(rows, pivotRow, row)
+          eliminateColumn(rows, pivotRow, j)
 
-        val (pivotCoefficients, pivotRhs) = rows(pivotRow)
+          pivotColumns += j
+          pivotRow += 1
 
-        for (j <- rows.indices if j != pivotRow) {
-
-          val (coefficients, rhs) = rows(j)
-
-          if ((coefficients & mask) != 0L) {
-            rows(j) = (
-              coefficients ^ pivotCoefficients,
-              rhs ^ pivotRhs
-            )
-          }
-        }
-
-        pivotColumns += col
-        pivotRow += 1
+        case None =>
       }
     }
 
     (rows, pivotColumns.toVector)
   }
 
+  private def getA(a: Long, col_i: Int): Long = {
+    ((a >>> col_i) & 1L)
+  }
+
+  private def swapRows(
+      rows: Array[(Long, Int)],
+      firstRow: Int,
+      secondRow: Int
+  ): Unit = {
+    val temp = rows(firstRow)
+    rows(firstRow) = rows(secondRow)
+    rows(secondRow) = temp
+  }
+
   private def checkConsistency(
       rows: Array[(Long, Int)]
   ): Boolean = {
+    !rows.exists { case (a, b) =>
+      a == 0L && b == 1
+    }
+  }
 
-    !rows.exists { case (coefficients, rhs) =>
-      coefficients == 0L && rhs == 1
+  private def eliminateColumn(
+      rows: Array[(Long, Int)],
+      pivotRow: Int,
+      col_i: Int
+  ): Unit = {
+
+    val (pivotA, pivotB) = rows(pivotRow)
+
+    for (row <- rows.indices if row != pivotRow) {
+      val (a, b) = rows(row)
+
+      if (getA(a, col_i) == 1L) {
+        rows(row) = (a ^ pivotA, b ^ pivotB)
+      }
     }
   }
 
@@ -81,9 +99,9 @@ object GF2Solver {
       pivotColumns: Seq[Int]
   ): Seq[Int] = {
 
-    val pivots = pivotColumns.toSet
+    val pivotSet = pivotColumns.toSet
 
-    (0 until r).filterNot(pivots.contains)
+    (0 until r).filterNot(pivotSet.contains)
   }
 
   private def enumerateSolutions(
@@ -98,17 +116,30 @@ object GF2Solver {
       .iterate(0L)(_ + 1L)
       .takeWhile(_ < numAssignments)
       .map { combination =>
-        var assignment = 0L
-
-        for ((col, i) <- freeColumns.zipWithIndex) {
-          if ((combination & (1L << i)) != 0L) {
-            assignment |= 1L << col
-          }
-        }
+        val assignment = assignFreeVariables(
+          combination,
+          freeColumns
+        )
 
         resolveAssignment(assignment, rows, pivotColumns)
       }
       .toVector
+  }
+
+  private def assignFreeVariables(
+      combination: Long,
+      freeColumns: Seq[Int]
+  ): Long = {
+
+    var assignment = 0L
+
+    for ((column, bitIndex) <- freeColumns.zipWithIndex) {
+      val bit = (combination >> bitIndex) & 1L
+
+      assignment |= bit << column
+    }
+
+    assignment
   }
 
   private def resolveAssignment(
@@ -119,18 +150,13 @@ object GF2Solver {
 
     var solution = assignment
 
-    for ((col, i) <- pivotColumns.zipWithIndex) {
+    for ((column, rowIndex) <- pivotColumns.zipWithIndex) {
+      val (a, b) = rows(rowIndex)
 
-      val (coefficients, rhs) = rows(i)
+      val parity = bitCount(a & solution) % 2
+      val pivotValue = b ^ parity
 
-      val parity =
-        java.lang.Long.bitCount(coefficients & solution) % 2
-
-      val value = rhs ^ parity
-
-      if (value == 1) {
-        solution |= 1L << col
-      }
+      solution |= pivotValue.toLong << column
     }
 
     solution

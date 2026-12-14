@@ -10,10 +10,11 @@ object InvertedIndexJoin {
       threshold: Double,
       similarity: (Set[String], Set[String]) => Double = cosine
   ): RDD[(Long, Long, Double)] = {
+    require(threshold > 0)
 
     val invertedIndex = input
-      .flatMap { case (id, features) =>
-        features.map(feature => (feature, (id, features)))
+      .flatMap { case (id, records) =>
+        records.map(record => (record, (id, records)))
       }
       .groupByKey()
 

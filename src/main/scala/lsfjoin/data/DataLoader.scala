@@ -8,16 +8,16 @@ object DataLoader {
   def load(
       sc: SparkContext,
       input: String,
-      extractFeatures: String => Set[String]
+      parser: String => Set[String]
   ): RDD[(Long, Set[String])] = {
 
     sc.textFile(input)
       .zipWithUniqueId()
       .map { case (record, id) =>
-        (id, extractFeatures(record))
+        (id, parser(record))
       }
-      .filter { case (_, features) =>
-        features.nonEmpty
+      .filter { case (_, records) =>
+        records.nonEmpty
       }
   }
 }
