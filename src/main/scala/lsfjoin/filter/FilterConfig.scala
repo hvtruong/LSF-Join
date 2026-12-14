@@ -5,23 +5,21 @@ import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 
 case class FilterConfig(
-    r: Int, // log2(k): number of columns in A'_u
-    m: Int, // log2(1/alpha): number of rows in A'_u
+    r: Int,
+    m: Int,
     seed: Long
 ) extends Serializable {
+
   require(r > 0 && r <= 62)
   require(m > 0)
 
   val k = 1L << r
+  val alpha = math.pow(2.0, -m)
 
   private val mask = k - 1L
 
-  val alpha = math.pow(2.0, -m)
-
-  /** Generate the random binary matrix A'_u (m x r) and vector b'_u (m x 1) for
-    * node u. It survives if A'_u i + b'_u = 0 over GF(2).
-    */
   private def generateHash(node: String, index: Int): ByteBuffer = {
+
     val digest = MessageDigest.getInstance("SHA-256")
     val nodeBytes = node.getBytes(StandardCharsets.UTF_8)
 
@@ -36,17 +34,18 @@ case class FilterConfig(
     ByteBuffer.wrap(digest.digest(nodeBytes))
   }
 
+  /** Generate the pseudorandom binary matrix A'_u (m x r)
+    * and vector b'_u (m x 1) for node u.
+    */
   def generateConstraints(node: String): Seq[(Long, Int)] = {
-    (0 until m).map { i =>
-      val hash = generateHash(node, i)
 
-      // A'_u
-      val a_u = hash.getLong() & mask
+    (0 until m).map { index =>
+      val hash = generateHash(node, index)
 
-      // b'_u
-      val b_u = hash.get() & 1
+      val a = hash.getLong() & mask
+      val b = hash.get() & 1
 
-      (a_u, b_u)
+      (a, b)
     }
   }
 }

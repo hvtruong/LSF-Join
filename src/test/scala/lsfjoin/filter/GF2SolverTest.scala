@@ -1,29 +1,57 @@
 package lsfjoin.filter
 
 import org.scalatest.funsuite.AnyFunSuite
+import scala.util.Random
+import java.lang.Long.bitCount
 
 class GF2SolverTest extends AnyFunSuite {
 
-  test("Solve a system with a unique solution") {
+  test("System with a unique solution") {
     val constraints = Seq(
       (1L, 1),
       (2L, 0),
       (4L, 1)
     )
 
-    assert(GF2Solver.solve(3, constraints).toSet == Set(5L))
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result == Seq(5L))
   }
 
-  test("Solve a system with multiple solutions") {
+  test("System with multiple solutions") {
     val constraints = Seq(
       (5L, 1),
       (3L, 0)
     )
 
-    assert(GF2Solver.solve(3, constraints).toSet == Set(3L, 4L))
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result.toSet == Set(3L, 4L))
   }
 
-  test("Return no solutions for an inconsistent system") {
+  test("System requiring row swapping") {
+    val constraints = Seq(
+      (2L, 0),
+      (4L, 1),
+      (1L, 1)
+    )
+
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result == Seq(5L))
+  }
+
+  test("System with a free column before a pivot column") {
+    val constraints = Seq(
+      (2L, 1)
+    )
+
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result.toSet == Set(2L, 3L, 6L, 7L))
+  }
+
+  test("Inconsistent system has no solutions") {
     val constraints = Seq(
       (3L, 0),
       (3L, 1)
@@ -32,34 +60,37 @@ class GF2SolverTest extends AnyFunSuite {
     assert(GF2Solver.solve(3, constraints).isEmpty)
   }
 
-  test("Return all possible assignments when there are no constraints") {
-    assert(
-      GF2Solver.solve(3, Seq.empty).toSet ==
-        (0L until 8L).toSet
-    )
+  test("Empty constraints produce all possible solutions") {
+    val result = GF2Solver.solve(3, Seq.empty)
+
+    assert(result.toSet == (0L until 8L).toSet)
   }
 
-  test("Handle redundant equations") {
+  test("Redundant equations do not change solutions") {
     val constraints = Seq(
       (1L, 1),
       (1L, 1),
       (2L, 0)
     )
 
-    assert(GF2Solver.solve(3, constraints).toSet == Set(1L, 5L))
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result.toSet == Set(1L, 5L))
   }
 
-  test("Handle linearly dependent equations") {
+  test("Linearly dependent equations are handled correctly") {
     val constraints = Seq(
       (1L, 1),
       (2L, 0),
       (3L, 1)
     )
 
-    assert(GF2Solver.solve(3, constraints).toSet == Set(1L, 5L))
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result.toSet == Set(1L, 5L))
   }
 
-  test("Detect contradictions after elimination") {
+  test("Gaussian elimination detects hidden contradictions") {
     val constraints = Seq(
       (1L, 1),
       (2L, 0),
@@ -69,44 +100,122 @@ class GF2SolverTest extends AnyFunSuite {
     assert(GF2Solver.solve(3, constraints).isEmpty)
   }
 
-  test("Handle a zero row with zero RHS") {
-    assert(
-      GF2Solver.solve(3, Seq((0L, 0))).toSet ==
-        (0L until 8L).toSet
+  test("Zero equation with b equal to zero imposes no constraint") {
+    val constraints = Seq(
+      (0L, 0)
     )
+
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result.toSet == (0L until 8L).toSet)
   }
 
-  test("Handle a zero row with nonzero RHS") {
-    assert(GF2Solver.solve(3, Seq((0L, 1))).isEmpty)
+  test("Zero equation with b equal to one is inconsistent") {
+    val constraints = Seq(
+      (0L, 1)
+    )
+
+    assert(GF2Solver.solve(3, constraints).isEmpty)
   }
 
-  test("Return solutions without duplicates") {
-    val solutions = GF2Solver.solve(4, Seq((3L, 1)))
+  test("Solutions contain no duplicates") {
+    val constraints = Seq(
+      (3L, 1)
+    )
 
-    assert(solutions.size == 8)
-    assert(solutions.size == solutions.distinct.size)
+    val result = GF2Solver.solve(4, constraints)
+
+    assert(result.size == 8)
+    assert(result.size == result.distinct.size)
   }
 
-  test("Match brute-force enumeration on random systems") {
-    val random = new scala.util.Random(42L)
+  test("Every solution satisfies all constraints") {
+    val constraints = Seq(
+      (5L, 1),
+      (3L, 0)
+    )
 
-    for (r <- 1 to 8; trial <- 1 to 100) {
+    val result = GF2Solver.solve(3, constraints)
+
+    assert(result.nonEmpty)
+
+    assert(result.forall { x =>
+      constraints.forall { case (a, b) =>
+        (bitCount(a & x) + b) % 2 == 0
+      }
+    })
+  }
+
+  test("Changing equation order does not change solutions") {
+    val constraints = Seq(
+      (5L, 1),
+      (3L, 0),
+      (6L, 1)
+    )
+
+    val expected = GF2Solver.solve(3, constraints).toSet
+
+    for (permutation <- constraints.permutations) {
+      val result = GF2Solver.solve(3, permutation)
+
+      assert(result.toSet == expected)
+    }
+  }
+
+  test("Solver rejects invalid dimensions") {
+    intercept[IllegalArgumentException] {
+      GF2Solver.solve(0, Seq.empty)
+    }
+
+    intercept[IllegalArgumentException] {
+      GF2Solver.solve(-1, Seq.empty)
+    }
+
+    intercept[IllegalArgumentException] {
+      GF2Solver.solve(63, Seq.empty)
+    }
+  }
+
+  test("Solver supports 62 binary variables") {
+    val constraints = (0 until 62).map { j =>
+      (1L << j, 1)
+    }
+
+    val result = GF2Solver.solve(62, constraints)
+
+    assert(result == Seq((1L << 62) - 1L))
+  }
+
+  test("Solver matches brute-force search on random systems") {
+    val random = new Random(42L)
+
+    for {
+      r <- 1 to 8
+      trial <- 0 until 100
+    } {
       val k = 1L << r
       val numConstraints = random.nextInt(2 * r + 1)
 
-      val constraints = (0 until numConstraints).map { _ =>
-        (random.nextInt(k.toInt).toLong, random.nextInt(2))
+      val constraints = Seq.fill(numConstraints) {
+        val a = random.nextInt(k.toInt).toLong
+        val b = random.nextInt(2)
+
+        (a, b)
       }
 
       val expected = (0L until k).filter { x =>
-        constraints.forall { case (row, rhs) =>
-          java.lang.Long.bitCount(row & x) % 2 == rhs
+        constraints.forall { case (a, b) =>
+          (bitCount(a & x) + b) % 2 == 0
         }
-      }.toSet
+      }
 
       val actual = GF2Solver.solve(r, constraints)
 
-      assert(actual.toSet == expected)
+      assert(
+        actual.toSet == expected.toSet,
+        s"Mismatch for r=$r, trial=$trial, constraints=$constraints"
+      )
+
       assert(actual.size == expected.size)
     }
   }

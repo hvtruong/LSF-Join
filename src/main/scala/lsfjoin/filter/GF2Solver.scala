@@ -1,9 +1,11 @@
 package lsfjoin.filter
 
-import java.lang.Long.bitCount
+import lsfjoin.utils.GF2Utils._
 import scala.collection.mutable.ArrayBuffer
 
 object GF2Solver {
+
+  private type Equation = (Long, Int)
 
   def solve(
       r: Int,
@@ -14,7 +16,7 @@ object GF2Solver {
 
     val (rows, pivotColumns) = gaussianReduce(r, constraints)
 
-    if (!checkConsistency(rows)) {
+    if (!isConsistent(rows)) {
       Seq.empty
     } else {
       val freeColumns = getFreeColumns(r, pivotColumns)
@@ -25,8 +27,8 @@ object GF2Solver {
 
   private def gaussianReduce(
       r: Int,
-      constraints: Seq[(Long, Int)]
-  ): (Array[(Long, Int)], Seq[Int]) = {
+      constraints: Seq[Equation]
+  ): (Array[Equation], Seq[Int]) = {
 
     val rows = constraints.toArray
     val pivotColumns = ArrayBuffer.empty[Int]
@@ -34,15 +36,14 @@ object GF2Solver {
     var pivotRow = 0
 
     for (j <- 0 until r if pivotRow < rows.length) {
-      // First row index with 1 at col_j
+
       val pivotIndex = (pivotRow until rows.length).find { i =>
-        getA(rows(i)._1, j) == 1
+        getA(rows(i)._1, j) == 1L
       }
 
-      // Eliminate all other 1 at col_j with bitwise XOR
       pivotIndex match {
-        case Some(row) =>
-          swapRows(rows, pivotRow, row)
+        case Some(i) =>
+          swapRows(rows, pivotRow, i)
           eliminateColumn(rows, pivotRow, j)
 
           pivotColumns += j
@@ -55,42 +56,26 @@ object GF2Solver {
     (rows, pivotColumns.toVector)
   }
 
-  private def getA(a: Long, col_i: Int): Long = {
-    ((a >>> col_i) & 1L)
-  }
-
-  private def swapRows(
-      rows: Array[(Long, Int)],
-      firstRow: Int,
-      secondRow: Int
+  private def eliminateColumn(
+      rows: Array[Equation],
+      pivotRow: Int,
+      j: Int
   ): Unit = {
-    val temp = rows(firstRow)
-    rows(firstRow) = rows(secondRow)
-    rows(secondRow) = temp
-  }
 
-  private def checkConsistency(
-      rows: Array[(Long, Int)]
-  ): Boolean = {
-    !rows.exists { case (a, b) =>
-      a == 0L && b == 1
+    val pivot = rows(pivotRow)
+
+    for (i <- rows.indices if i != pivotRow) {
+      val (a, _) = rows(i)
+
+      if (getA(a, j) == 1L) {
+        rows(i) = addRows(rows(i), pivot)
+      }
     }
   }
 
-  private def eliminateColumn(
-      rows: Array[(Long, Int)],
-      pivotRow: Int,
-      col_i: Int
-  ): Unit = {
-
-    val (pivotA, pivotB) = rows(pivotRow)
-
-    for (row <- rows.indices if row != pivotRow) {
-      val (a, b) = rows(row)
-
-      if (getA(a, col_i) == 1L) {
-        rows(row) = (a ^ pivotA, b ^ pivotB)
-      }
+  private def isConsistent(rows: Array[Equation]): Boolean = {
+    !rows.exists { case (a, b) =>
+      a == 0L && b == 1
     }
   }
 
@@ -98,30 +83,23 @@ object GF2Solver {
       r: Int,
       pivotColumns: Seq[Int]
   ): Seq[Int] = {
-
-    val pivotSet = pivotColumns.toSet
-
-    (0 until r).filterNot(pivotSet.contains)
+    (0 until r).filterNot(pivotColumns.contains)
   }
 
   private def enumerateSolutions(
-      rows: Array[(Long, Int)],
+      rows: Array[Equation],
       pivotColumns: Seq[Int],
       freeColumns: Seq[Int]
   ): Seq[Long] = {
 
     val numAssignments = 1L << freeColumns.size
 
-    Iterator
-      .iterate(0L)(_ + 1L)
+    Iterator.iterate(0L)(_ + 1L)
       .takeWhile(_ < numAssignments)
       .map { combination =>
-        val assignment = assignFreeVariables(
-          combination,
-          freeColumns
-        )
+        val assignment = assignFreeVariables(combination, freeColumns)
 
-        resolveAssignment(assignment, rows, pivotColumns)
+        assignPivotVariables(assignment, rows, pivotColumns)
       }
       .toVector
   }
@@ -133,32 +111,53 @@ object GF2Solver {
 
     var assignment = 0L
 
-    for ((column, bitIndex) <- freeColumns.zipWithIndex) {
-      val bit = (combination >> bitIndex) & 1L
+    for ((j, i) <- freeColumns.zipWithIndex) {
+      val value = getA(combination, i)
 
-      assignment |= bit << column
+      assignment = setA(assignment, j, value)
     }
 
     assignment
   }
 
-  private def resolveAssignment(
+  private def assignPivotVariables(
       assignment: Long,
-      rows: Array[(Long, Int)],
+      rows: Array[Equation],
       pivotColumns: Seq[Int]
   ): Long = {
 
     var solution = assignment
 
-    for ((column, rowIndex) <- pivotColumns.zipWithIndex) {
-      val (a, b) = rows(rowIndex)
+    for ((j, i) <- pivotColumns.zipWithIndex) {
+      val (a, b) = rows(i)
 
-      val parity = bitCount(a & solution) % 2
-      val pivotValue = b ^ parity
+      val value = b ^ dotProduct(a, solution)
 
-      solution |= pivotValue.toLong << column
+      solution = setA(solution, j, value.toLong)
     }
 
     solution
+  }
+
+  private def addRows(
+      first: Equation,
+      second: Equation
+  ): Equation = {
+
+    val (a1, b1) = first
+    val (a2, b2) = second
+
+    (a1 ^ a2, b1 ^ b2)
+  }
+
+  private def swapRows(
+      rows: Array[Equation],
+      i: Int,
+      j: Int
+  ): Unit = {
+
+    val temp = rows(i)
+    rows(i) = rows(j)
+    rows(j) = temp
   }
 }

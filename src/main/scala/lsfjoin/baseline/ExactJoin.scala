@@ -1,7 +1,7 @@
 package lsfjoin.baseline
 
 import org.apache.spark.rdd.RDD
-import lsfjoin.Similarity._
+import lsfjoin.utils.Similarity._
 
 object ExactJoin {
 

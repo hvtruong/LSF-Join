@@ -1,4 +1,4 @@
-package lsfjoin
+package lsfjoin.utils
 
 object Similarity {
 

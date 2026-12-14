@@ -1,6 +1,7 @@
-package lsfjoin
+package lsfjoin.utils
 
 import org.scalatest.funsuite.AnyFunSuite
+import lsfjoin.utils.Similarity
 
 class SimilarityTest extends AnyFunSuite {
 

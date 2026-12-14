@@ -2,7 +2,7 @@ package lsfjoin
 
 import org.apache.spark.rdd.RDD
 import lsfjoin.filter._
-import lsfjoin.Similarity._
+import lsfjoin.utils.Similarity._
 
 object LSFJoin {
 

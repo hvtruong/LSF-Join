@@ -3,7 +3,7 @@ package lsfjoin.baseline
 import org.apache.spark.{SparkConf, SparkContext}
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.funsuite.AnyFunSuite
-import lsfjoin.Similarity._
+import lsfjoin.utils.Similarity._
 
 class InvertedIndexJoinTest extends AnyFunSuite with BeforeAndAfterAll {
 

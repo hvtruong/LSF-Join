@@ -6,7 +6,7 @@ import org.scalatest.funsuite.AnyFunSuite
 
 import lsfjoin.filter._
 import lsfjoin.baseline.ExactJoin
-import lsfjoin.Similarity._
+import lsfjoin.utils.Similarity._
 
 class LSFJoinTest extends AnyFunSuite with BeforeAndAfterAll {
 

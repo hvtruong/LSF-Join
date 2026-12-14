@@ -1,6 +1,6 @@
 package lsfjoin.filter
 
-import java.lang.Long.bitCount
+import lsfjoin.utils.GF2Utils._
 
 object NaiveFilter {
 
@@ -15,7 +15,7 @@ object NaiveFilter {
 
     (0L until config.k).iterator.filter { i =>
       constraints.forall { case (a_j, b_j) =>
-        (bitCount(a_j & i) + b_j) % 2 == 0
+        (dotProduct(a_j, i) + b_j) % 2 == 0
       }
     }.toVector
   }
