@@ -2,58 +2,58 @@ package lsfjoin.data
 
 import org.scalatest.funsuite.AnyFunSuite
 
-class FeatureExtractorTest extends AnyFunSuite {
+class ParserTest extends AnyFunSuite {
 
-  test("Text extraction normalizes case and removes punctuation") {
+  test("parseText extraction normalizes case and removes punctuation") {
     assert(
-      FeatureExtractor.text("Hello, WORLD!") ==
+      Parser.parseText("Hello, WORLD!") ==
         Set("hello", "world")
     )
   }
 
   test("Duplicate features are removed") {
     assert(
-      FeatureExtractor.text("hello hello world") ==
+      Parser.parseText("hello hello world") ==
         Set("hello", "world")
     )
   }
 
   test("Whitespace-separated features are extracted") {
     assert(
-      FeatureExtractor.whitespace("12  35\t71 12") ==
+      Parser.parseWhitespace("12  35\t71 12") ==
         Set("12", "35", "71")
     )
   }
 
   test("Comma-separated features are extracted") {
     assert(
-      FeatureExtractor.csv("A, B, C, A") ==
+      Parser.parseCsv("A, B, C, A") ==
         Set("A", "B", "C")
     )
   }
 
   test("Custom delimiters are supported") {
     assert(
-      FeatureExtractor.delimited("A;B;C", ";") ==
+      Parser.delimited("A;B;C", ";") ==
         Set("A", "B", "C")
     )
   }
 
   test("Empty input produces an empty set") {
-    assert(FeatureExtractor.text("").isEmpty)
-    assert(FeatureExtractor.csv("").isEmpty)
-    assert(FeatureExtractor.whitespace("").isEmpty)
+    assert(Parser.parseText("").isEmpty)
+    assert(Parser.parseCsv("").isEmpty)
+    assert(Parser.parseWhitespace("").isEmpty)
   }
 
-  test("Non-text feature IDs preserve case") {
+  test("Non-parseText feature IDs preserve case") {
     assert(
-      FeatureExtractor.csv("A,a") == Set("A", "a")
+      Parser.parseCsv("A,a") == Set("A", "a")
     )
   }
 
   test("Empty features are removed") {
     assert(
-      FeatureExtractor.csv("A,,B, ,C") ==
+      Parser.parseCsv("A,,B, ,C") ==
         Set("A", "B", "C")
     )
   }

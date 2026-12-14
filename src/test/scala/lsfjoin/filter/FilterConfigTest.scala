@@ -16,16 +16,16 @@ class FilterConfigTest extends AnyFunSuite {
     assert(config.alpha == 0.25)
   }
 
-  test("generates exactly m constraints") {
+  test("generates exactly m generateConstraints") {
     val config = FilterConfig(8, 4, 42L)
 
-    assert(config.constraints("apple").size == 4)
+    assert(config.generateConstraints("apple").size == 4)
   }
 
   test("coefficient rows contain at most r bits") {
     val config = FilterConfig(5, 10, 42L)
 
-    config.constraints("apple").foreach { case (row, _) =>
+    config.generateConstraints("apple").foreach { case (row, _) =>
       assert(row >= 0L && row < config.k)
     }
   }
@@ -33,17 +33,17 @@ class FilterConfigTest extends AnyFunSuite {
   test("right-hand sides are binary") {
     val config = FilterConfig(8, 100, 42L)
 
-    config.constraints("apple").foreach { case (_, rhs) =>
+    config.generateConstraints("apple").foreach { case (_, rhs) =>
       assert(rhs == 0 || rhs == 1)
     }
   }
 
-  test("same feature produces identical constraints") {
+  test("same feature produces identical generateConstraints") {
     val config = FilterConfig(8, 4, 42L)
 
     assert(
-      config.constraints("apple") ==
-        config.constraints("apple")
+      config.generateConstraints("apple") ==
+        config.generateConstraints("apple")
     )
   }
 
@@ -52,27 +52,27 @@ class FilterConfigTest extends AnyFunSuite {
     val config2 = FilterConfig(8, 4, 42L)
 
     assert(
-      config1.constraints("apple") ==
-        config2.constraints("apple")
+      config1.generateConstraints("apple") ==
+        config2.generateConstraints("apple")
     )
   }
 
-  test("different features produce different constraints") {
+  test("different features produce different generateConstraints") {
     val config = FilterConfig(16, 8, 42L)
 
     assert(
-      config.constraints("apple") !=
-        config.constraints("banana")
+      config.generateConstraints("apple") !=
+        config.generateConstraints("banana")
     )
   }
 
-  test("different seeds produce different constraints") {
+  test("different seeds produce different generateConstraints") {
     val config1 = FilterConfig(16, 8, 42L)
     val config2 = FilterConfig(16, 8, 43L)
 
     assert(
-      config1.constraints("apple") !=
-        config2.constraints("apple")
+      config1.generateConstraints("apple") !=
+        config2.generateConstraints("apple")
     )
   }
 
@@ -81,7 +81,7 @@ class FilterConfigTest extends AnyFunSuite {
 
     assert(config.k == (1L << 62))
 
-    config.constraints("apple").foreach { case (row, _) =>
+    config.generateConstraints("apple").foreach { case (row, _) =>
       assert(row >= 0L && row < config.k)
     }
   }

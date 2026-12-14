@@ -105,7 +105,7 @@ class DataLoaderTest extends AnyFunSuite with BeforeAndAfterAll {
         .load(
           sc,
           path,
-          Parser.parseCSV
+          Parser.parseCsv
         )
         .collect()
 
