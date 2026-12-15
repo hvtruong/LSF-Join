@@ -1,0 +1,10 @@
+RESULT method=fast-filter
+RESULT records=1531
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=98496
+RESULT runtime=0.3165351

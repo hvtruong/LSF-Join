@@ -5,33 +5,70 @@ import lsfjoin.utils.Similarity._
 
 object InvertedIndexJoin {
 
+  def generateBuckets(
+      input: RDD[(Long, Set[String])]
+  ): RDD[(String, Iterable[(Long, Set[String])])] = {
+
+    input
+      .flatMap { case (id, nodes) =>
+        nodes.map(node => (node, (id, nodes)))
+      }
+      .groupByKey()
+  }
+
+  def generateCandidatesFromBuckets(
+      buckets: RDD[(String, Iterable[(Long, Set[String])])]
+  ): RDD[(Long, Long, Set[String], Set[String])] = {
+
+    buckets.flatMap { case (_, records) =>
+      val sortedRecs = records.toArray.sortBy(_._1)
+
+      for {
+        i <- sortedRecs.indices.iterator
+        j <- (i + 1 until sortedRecs.length).iterator
+      } yield {
+        val (id1, set1) = sortedRecs(i)
+        val (id2, set2) = sortedRecs(j)
+
+        (id1, id2, set1, set2)
+      }
+    }
+  }
+
+  def generateCandidates(
+      input: RDD[(Long, Set[String])]
+  ): RDD[(Long, Long, Set[String], Set[String])] = {
+
+    generateCandidatesFromBuckets(generateBuckets(input))
+  }
+
+  def verifyCandidates(
+      candidates: RDD[(Long, Long, Set[String], Set[String])],
+      threshold: Double,
+      similarity: (Set[String], Set[String]) => Double = cosine
+  ): RDD[(Long, Long, Double)] = {
+
+    require(threshold > 0)
+
+    candidates
+      .map { case (id1, id2, set1, set2) =>
+        (id1, id2, similarity(set1, set2))
+      }
+      .filter(_._3 >= threshold)
+  }
+
   def join(
       input: RDD[(Long, Set[String])],
       threshold: Double,
       similarity: (Set[String], Set[String]) => Double = cosine
   ): RDD[(Long, Long, Double)] = {
+
     require(threshold > 0)
 
-    val invertedIndex = input
-      .flatMap { case (id, records) =>
-        records.map(record => (record, (id, records)))
-      }
-      .groupByKey()
+    val buckets = generateBuckets(input)
+    val candidates = generateCandidatesFromBuckets(buckets)
 
-    val candidates = invertedIndex.flatMap { case (_, records) =>
-      val sortedRecs = records.toVector.sortBy(_._1)
-      val pairs = sortedRecs.combinations(2)
-
-      pairs.map { case Seq((id1, set1), (id2, set2)) =>
-        (id1, id2, set1, set2)
-      }
-    }
-
-    candidates
+    verifyCandidates(candidates, threshold, similarity)
       .distinct()
-      .map { case (id1, id2, set1, set2) =>
-        (id1, id2, similarity(set1, set2))
-      }
-      .filter(_._3 >= threshold)
   }
 }

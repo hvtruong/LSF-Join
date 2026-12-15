@@ -12,5 +12,9 @@ metals.sbt
 !.gitignore
 !pom.xml
 !src/**
+!scripts/**
+!results/**
+!report/**
+!figures/**
 !*.md
 !*.pdf

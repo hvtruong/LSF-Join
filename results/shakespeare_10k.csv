@@ -1,0 +1,6 @@
+input,master,memory,default_parallelism,method,records,threshold,r,m,seed,k,alpha,count,runtime,raw_candidates,max_workload,avg_workload,imbalance_ratio,partitions,unique_candidates
+data/Shakespeare-10k.txt,local[*],4G,16,naive-filter,9113,0.5,12,2,42,4096,0.25,341541,1.358525462,,,,,,
+data/Shakespeare-10k.txt,local[*],4G,16,fast-filter,9113,0.5,12,2,42,4096,0.25,341541,0.666395898,,,,,,
+data/Shakespeare-10k.txt,local[*],4G,16,exact,9113,0.5,12,2,42,4096,0.25,7755,5.239556723,,,,,,
+data/Shakespeare-10k.txt,local[*],4G,16,inverted-index,9113,0.5,12,2,42,4096,0.25,7755,5.998314166,12861897,2786306,803868.5625,3.466121366078425,16,10849105
+data/Shakespeare-10k.txt,local[*],4G,16,lsf-join,9113,0.5,12,2,42,4096,0.25,4410,5.132683846,14448043,924462,903002.6875,1.023764394942623,16,755478

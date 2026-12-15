@@ -24,4 +24,8 @@ object Parser {
   def parseCsv(record: String): Set[String] = {
     delimited(record, ",")
   }
+
+  def parseAdjacency(record: String): Set[String] = {
+    record.trim.split("\\s+").drop(1).toSet
+  }
 }
