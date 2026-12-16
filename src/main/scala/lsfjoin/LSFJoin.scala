@@ -14,7 +14,7 @@ object LSFJoin {
       beta: Int = 1
   ): RDD[(Long, Long, Double)] = {
 
-    require(threshold > 0)
+    require(threshold > 0.0 && threshold <= 1.0)
     require(beta > 0)
 
     val buckets = generateBuckets(input, config, beta)
@@ -30,7 +30,7 @@ object LSFJoin {
       config: FilterConfig,
       beta: Int = 1
   ): RDD[(Long, Long, Double)] = {
-    require(threshold > 0)
+    require(threshold > 0.0 && threshold <= 1.0)
     require(beta > 0)
 
     val buckets = generateBuckets(input, config, beta)
@@ -46,6 +46,7 @@ object LSFJoin {
 
     require(beta > 0)
 
+    // Repeat the filtering process with different seeds for O(logN) times to improve recall as mentioned in the paper
     val configs = (0 until beta).map { b =>
       config.copy(seed = config.seed + b)
     }
@@ -96,7 +97,7 @@ object LSFJoin {
       threshold: Double
   ): RDD[(Long, Long, Double)] = {
 
-    require(threshold > 0)
+    require(threshold > 0.0 && threshold <= 1.0)
 
     candidates
       .map { case (id1, id2, set1, set2) =>
@@ -109,7 +110,7 @@ object LSFJoin {
       buckets: RDD[((Int, Long), Iterable[(Long, Set[String])])],
       threshold: Double
   ): RDD[(Long, Long, Double)] = {
-    require(threshold > 0)
+    require(threshold > 0.0 && threshold <= 1.0)
 
     buckets.flatMap { case (_, records) =>
       val index = mutable.Map.empty[String, mutable.ArrayBuffer[Long]]

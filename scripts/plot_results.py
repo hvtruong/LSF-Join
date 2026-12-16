@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 import csv
-import math
 import matplotlib
 
 matplotlib.use("Agg")
@@ -13,296 +12,153 @@ from pathlib import Path
 RESULT_DIR = Path("results")
 FIGURE_DIR = Path("figures")
 
-
-def load_results(filename):
-    with (RESULT_DIR / filename).open() as f:
-        return list(csv.DictReader(f))
-
-
-def group_by(rows, key):
-    groups = {}
-
-    for row in rows:
-        groups.setdefault(row[key], []).append(row)
-
-    return groups
+METHODS = {
+    "inverted-index": "Inverted-Index",
+    "lsf-join": "LSF-Join",
+    "lsf-join-sparse": "Sparse LSF-Join"
+}
 
 
-def valid_number(value):
-    try:
-        return math.isfinite(float(value))
-    except (TypeError, ValueError):
-        return False
+def load_results(directory, pattern="*.csv"):
+    rows = []
+
+    for path in sorted((RESULT_DIR / directory).glob(pattern)):
+        with path.open() as f:
+            for row in csv.DictReader(f):
+                row["filename"] = path.stem
+                rows.append(row)
+
+    return rows
 
 
-def save_figure(name):
+def save_figure(filename):
     plt.tight_layout()
-    plt.savefig(FIGURE_DIR / name, dpi=300, bbox_inches="tight")
+    plt.savefig(
+        FIGURE_DIR / filename,
+        dpi=300,
+        bbox_inches="tight"
+    )
     plt.close()
 
-    print(f"Saved: {FIGURE_DIR / name}")
+    print(f"Saved: {FIGURE_DIR / filename}")
 
 
-def plot(
-    rows,
-    x,
-    y,
-    xlabel,
-    ylabel,
-    title,
-    filename,
-    group=None,
-    logx=False,
-    logy=False
-):
-    rows = [
-        row for row in rows
-        if valid_number(row.get(x))
-        and valid_number(row.get(y))
-        and (not logx or float(row[x]) > 0)
-        and (not logy or float(row[y]) > 0)
-        and (not group or row.get(group))
-    ]
+def plot_scalability():
+    rows = load_results("scalability")
 
-    if not rows:
-        print(f"Skipping: {filename}, no valid data")
-        return
+    plt.figure(figsize=(7, 4.5))
 
-    plt.figure(figsize=(7, 5))
+    for method, label in METHODS.items():
+        records = [
+            row for row in rows
+            if row["method"] == method
+        ]
 
-    groups = group_by(rows, group) if group else {"": rows}
+        records.sort(key=lambda row: int(row["records"]))
 
-    for label, records in groups.items():
-        records = sorted(records, key=lambda row: float(row[x]))
+        if not records:
+            continue
 
-        xs = [float(row[x]) for row in records]
-        ys = [float(row[y]) for row in records]
+        xs = [int(row["records"]) for row in records]
+        ys = [float(row["runtime"]) for row in records]
 
         plt.plot(xs, ys, marker="o", label=label)
 
-    if logx:
-        plt.xscale("log", base=2)
-
-    if logy:
-        plt.yscale("log")
-
-    if y == "recall":
-        plt.ylim(0, 1.05)
-
-    if group:
-        plt.legend()
-
-    plt.xlabel(xlabel)
-    plt.ylabel(ylabel)
-    plt.title(title)
+    plt.xlabel("Number of records")
+    plt.ylabel("Runtime (seconds)")
+    plt.xticks([1000, 5000, 10000, 20000])
+    plt.ylim(bottom=0)
+    plt.legend()
     plt.grid(alpha=0.3)
 
-    save_figure(filename)
+    save_figure("scalability_runtime.png")
 
 
-def plot_filtering():
-    rows = load_results("filtering.csv")
+def plot_hot_feature_runtime():
+    rows = load_results("skew", "hot*.csv")
 
-    plot(
-        rows,
-        x="k",
-        y="runtime",
-        xlabel="Number of filters (k)",
-        ylabel="Runtime (seconds)",
-        title="Naive-Filter vs. Fast-Filter",
-        filename="filtering_runtime.png",
-        group="method",
-        logx=True,
-        logy=True
-    )
+    plt.figure(figsize=(7, 4.5))
 
-    speedup_rows = []
+    for method, label in METHODS.items():
+        records = [
+            row for row in rows
+            if row["method"] == method
+        ]
 
-    for k, records in group_by(rows, "k").items():
+        points = []
 
-        runtimes = {
-            row["method"]: float(row["runtime"])
-            for row in records
-        }
+        for row in records:
+            p = float(row["filename"].split("_")[-1])
+            runtime = float(row["runtime"])
 
-        if "naive-filter" not in runtimes:
+            points.append((p, runtime))
+
+        points.sort()
+
+        if not points:
             continue
 
-        if "fast-filter" not in runtimes:
+        xs = [p for p, _ in points]
+        ys = [runtime for _, runtime in points]
+
+        plt.plot(xs, ys, marker="o", label=label)
+
+    plt.xlabel("Hot-feature prevalence ($p$)")
+    plt.ylabel("Runtime (seconds)")
+    plt.xticks([0, 0.25, 0.5, 0.75, 1.0])
+    plt.ylim(bottom=0)
+    plt.legend()
+    plt.grid(alpha=0.3)
+
+    save_figure("hot_feature_runtime.png")
+
+
+def plot_hot_feature_imbalance():
+    rows = load_results("skew", "hot*.csv")
+
+    plt.figure(figsize=(7, 4.5))
+
+    for method in ["inverted-index", "lsf-join"]:
+        records = [
+            row for row in rows
+            if row["method"] == method
+            and row.get("imbalance_ratio")
+        ]
+
+        points = []
+
+        for row in records:
+            p = float(row["filename"].split("_")[-1])
+            imbalance = float(row["imbalance_ratio"])
+
+            points.append((p, imbalance))
+
+        points.sort()
+
+        if not points:
             continue
 
-        if runtimes["fast-filter"] <= 0:
-            continue
+        xs = [p for p, _ in points]
+        ys = [imbalance for _, imbalance in points]
 
-        speedup_rows.append({
-            "k": k,
-            "speedup": (
-                runtimes["naive-filter"] /
-                runtimes["fast-filter"]
-            )
-        })
+        plt.plot(xs, ys, marker="o", label=METHODS[method])
 
-    plot(
-        speedup_rows,
-        x="k",
-        y="speedup",
-        xlabel="Number of filters (k)",
-        ylabel="Speedup (x)",
-        title="Fast-Filter Speedup over Naive-Filter",
-        filename="filtering_speedup.png",
-        logx=True
-    )
+    plt.xlabel("Hot-feature prevalence ($p$)")
+    plt.ylabel("Workload imbalance ratio")
+    plt.xticks([0, 0.25, 0.5, 0.75, 1.0])
+    plt.ylim(0, 68)
+    plt.legend()
+    plt.grid(alpha=0.3)
 
-
-def plot_recall():
-    rows = load_results("recall.csv")
-
-    plot(
-        rows,
-        x="threshold",
-        y="recall",
-        xlabel="Cosine similarity threshold",
-        ylabel="Recall",
-        title="Recall Across Similarity Thresholds",
-        filename="recall_threshold.png"
-    )
-
-    runtime_rows = []
-
-    for row in rows:
-
-        runtime_rows.append({
-            "threshold": row["threshold"],
-            "runtime": row["runtime"],
-            "method": "LSF-Join"
-        })
-
-        runtime_rows.append({
-            "threshold": row["threshold"],
-            "runtime": row.get("exact_runtime"),
-            "method": "Exact Join"
-        })
-
-    plot(
-        runtime_rows,
-        x="threshold",
-        y="runtime",
-        xlabel="Cosine similarity threshold",
-        ylabel="Runtime (seconds)",
-        title="Runtime Across Similarity Thresholds",
-        filename="threshold_runtime.png",
-        group="method"
-    )
-
-
-def plot_skew():
-    rows = load_results("skew.csv")
-
-    plot(
-        rows,
-        x="skew",
-        y="runtime",
-        xlabel="Skew parameter",
-        ylabel="Runtime (seconds)",
-        title="Join Performance Under Skew",
-        filename="skew_runtime.png",
-        group="method"
-    )
-
-    recall_rows = [
-        row for row in rows
-        if row["method"] == "lsf-join"
-    ]
-
-    plot(
-        recall_rows,
-        x="skew",
-        y="recall",
-        xlabel="Skew parameter",
-        ylabel="Recall",
-        title="LSF-Join Recall Under Skew",
-        filename="skew_recall.png"
-    )
-
-    metrics = [
-        ("raw_candidates", "Raw candidate pairs"),
-        ("unique_candidates", "Unique candidate pairs"),
-        ("max_workload", "Maximum partition workload"),
-        ("avg_workload", "Average partition workload"),
-        ("imbalance_ratio", "Workload imbalance ratio")
-    ]
-
-    for metric, ylabel in metrics:
-
-        plot(
-            rows,
-            x="skew",
-            y=metric,
-            xlabel="Skew parameter",
-            ylabel=ylabel,
-            title=f"{ylabel} Under Skew",
-            filename=f"skew_{metric}.png",
-            group="method"
-        )
-
-
-def plot_parameters():
-    rows = load_results("parameters.csv")
-
-    for row in rows:
-        row["config"] = f"m={row['m']}, alpha={row['alpha']}"
-
-    metrics = [
-        ("recall", "Recall"),
-        ("runtime", "Runtime (seconds)"),
-        ("raw_candidates", "Raw candidate pairs"),
-        ("unique_candidates", "Unique candidate pairs"),
-        ("max_workload", "Maximum partition workload"),
-        ("imbalance_ratio", "Workload imbalance ratio")
-    ]
-
-    for metric, ylabel in metrics:
-
-        plot(
-            rows,
-            x="k",
-            y=metric,
-            xlabel="Number of filters (k)",
-            ylabel=ylabel,
-            title=f"Effect of Filtering Parameters on {ylabel}",
-            filename=f"parameters_{metric}.png",
-            group="config",
-            logx=True
-        )
-
-    plot(
-        rows,
-        x="runtime",
-        y="recall",
-        xlabel="Runtime (seconds)",
-        ylabel="Recall",
-        title="Runtime-Recall Trade-off",
-        filename="runtime_recall_tradeoff.png",
-        group="config"
-    )
+    save_figure("hot_feature_imbalance.png")
 
 
 def main():
     FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
-    plots = {
-        "filtering.csv": plot_filtering,
-        "recall.csv": plot_recall,
-        "skew.csv": plot_skew,
-        "parameters.csv": plot_parameters
-    }
-
-    for filename, plot_function in plots.items():
-
-        if (RESULT_DIR / filename).exists():
-            plot_function()
-        else:
-            print(f"Skipping: {filename} not found")
+    plot_scalability()
+    plot_hot_feature_runtime()
+    plot_hot_feature_imbalance()
 
     print("Plotting completed.")
 

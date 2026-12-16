@@ -1,6 +1,0 @@
-input,master,memory,default_parallelism,method,records,threshold,r,m,seed,k,alpha,count,runtime,raw_candidates,max_workload,avg_workload,imbalance_ratio,partitions,unique_candidates
-data/p2p-Gnutella08-d10.txt,local[*],4G,16,naive-filter,1531,0.5,16,1,42,65536,0.5,98496,2.531272696,,,,,,
-data/p2p-Gnutella08-d10.txt,local[*],4G,16,fast-filter,1531,0.5,16,1,42,65536,0.5,98496,0.3165351,,,,,,
-data/p2p-Gnutella08-d10.txt,local[*],4G,16,exact,1531,0.5,16,1,42,65536,0.5,540,0.426693725,,,,,,
-data/p2p-Gnutella08-d10.txt,local[*],4G,16,inverted-index,1531,0.5,16,1,42,65536,0.5,540,2.184439557,94476,10959,5904.75,1.8559634192810872,16,62393
-data/p2p-Gnutella08-d10.txt,local[*],4G,16,lsf-join,1531,0.5,16,1,42,65536,0.5,421,3.856177292,84245,5705,5265.3125,1.0835064395513088,16,79211

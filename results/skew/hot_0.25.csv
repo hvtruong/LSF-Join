@@ -1,0 +1,4 @@
+input,master,driver_memory,num_executors,executor_cores,executor_memory,default_parallelism,beta,method,records,threshold,r,m,seed,k,alpha,count,runtime,raw_candidates,max_workload,avg_workload,imbalance_ratio,partitions
+lsf-join-data/hot_0.25.txt,default,4G,2,4,24G,64,1,inverted-index,10000,0.5,16,1,42,65536,0.5,20000,9.676831798,3218750,3125130,50292.96875,62.13850718446602,64
+lsf-join-data/hot_0.25.txt,default,4G,2,4,24G,64,5,lsf-join,10000,0.5,16,1,42,65536,0.5,19993,34.150008276,16788309,273408,262317.328125,1.0422796006435193,64
+lsf-join-data/hot_0.25.txt,default,4G,2,4,24G,64,5,lsf-join-sparse,10000,0.5,16,1,42,65536,0.5,19993,8.463440677,,,,,

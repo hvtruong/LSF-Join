@@ -7,6 +7,8 @@
 .scala-build/
 .vscode/
 metals.sbt
+__pycache__
+results_backup
 
 # But not these files...
 !.gitignore
@@ -14,6 +16,7 @@ metals.sbt
 !src/**
 !scripts/**
 !report/**
+!results/**
 !figures/**
 !*.md
 !*.pdf

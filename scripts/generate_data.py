@@ -118,31 +118,6 @@ def main():
 
     args = parser.parse_args()
 
-    if args.num_records <= 0:
-        parser.error("num-records must be positive")
-
-    if not 0 < args.set_size <= args.num_nodes:
-        parser.error("set-size must be between 1 and num-nodes")
-
-    if args.skew < 0 or not np.isfinite(args.skew):
-        parser.error("skew must be finite and non-negative")
-
-    if args.group_size <= 0:
-        parser.error("group-size must be positive")
-
-    if not 0 <= args.overlap <= 1:
-        parser.error("overlap must be between 0 and 1")
-
-    num_replace = args.set_size - int(
-        args.set_size * args.overlap
-    )
-
-    if (
-        args.group_size > 1
-        and num_replace > args.num_nodes - args.set_size
-    ):
-        parser.error("Not enough nodes for replacements")
-
     generate_data(
         args.num_records,
         args.num_nodes,

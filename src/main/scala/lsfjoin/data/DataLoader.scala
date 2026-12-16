@@ -16,8 +16,8 @@ object DataLoader {
       .map { case (record, id) =>
         (id, parser(record))
       }
-      .filter { case (_, records) =>
-        records.nonEmpty
+      .filter { case (_, features) =>
+        features.nonEmpty
       }
   }
 }

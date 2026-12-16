@@ -9,7 +9,7 @@ object Parser {
       .toSet
   }
 
-  def delimited(record: String, delimiter: String): Set[String] = {
+  private def delimited(record: String, delimiter: String): Set[String] = {
     record
       .split(delimiter)
       .map(_.trim)

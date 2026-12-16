@@ -1,0 +1,3 @@
+input,master,driver_memory,num_executors,executor_cores,executor_memory,default_parallelism,beta,method,records,threshold,r,m,seed,k,alpha,count,runtime
+lsf-join-data/enwiki-adj-d10-10k.txt,default,4G,2,4,24G,64,1,naive-filter,10000,0.5,10,1,42,1024,0.5,10053,0.646024478
+lsf-join-data/enwiki-adj-d10-10k.txt,default,4G,2,4,24G,64,1,fast-filter,10000,0.5,10,1,42,1024,0.5,10053,0.448378916

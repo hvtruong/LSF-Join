@@ -1,0 +1,4 @@
+input,master,driver_memory,num_executors,executor_cores,executor_memory,default_parallelism,beta,method,records,threshold,r,m,seed,k,alpha,count,runtime,raw_candidates,max_workload,avg_workload,imbalance_ratio,partitions
+lsf-join-data/skew_1.4.txt,default,4G,2,4,24G,64,1,inverted-index,10000,0.5,16,1,42,65536,0.5,5650304,45.160110435,155416648,35225457,2428385.125,14.505712721329571,64
+lsf-join-data/skew_1.4.txt,default,4G,2,4,24G,64,5,lsf-join,10000,0.5,16,1,42,65536,0.5,5647248,74.467633867,186137541,3738796,2908399.078125,1.2855168426233803,64
+lsf-join-data/skew_1.4.txt,default,4G,2,4,24G,64,5,lsf-join-sparse,10000,0.5,16,1,42,65536,0.5,5647248,70.722341382,,,,,

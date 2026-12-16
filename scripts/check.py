@@ -10,10 +10,6 @@ LOG_DIR = RESULT_DIR / "logs"
 
 
 def save_results(results, output):
-
-    if not results:
-        return
-
     fieldnames = list(dict.fromkeys(key for result in results for key in result))
 
     with output.open("w", newline="") as f:
@@ -28,8 +24,11 @@ def check(args):
     spark_cmd = "spark-submit"
     jar = "target/lsf-join-1.0.jar"
 
-    RESULT_DIR.mkdir(parents=True, exist_ok=True)
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    output = RESULT_DIR / args.output
+    log_dir = LOG_DIR / Path(args.output).parent
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    log_dir.mkdir(parents=True, exist_ok=True)
 
     if not args.skip_build:
         subprocess.run(["mvn", "clean", "package"], check=True)
@@ -39,7 +38,11 @@ def check(args):
     experiments = [
         (method, beta)
         for method in args.methods
-        for beta in (args.beta if method in ("lsf-join", "lsf-join-sparse") else [1])
+        for beta in (
+            args.beta
+            if method in ("lsf-join", "lsf-join-sparse")
+            else [1]
+        )
     ]
 
     for method, beta in experiments:
@@ -106,12 +109,14 @@ def check(args):
             "beta": beta,
         }
 
-        log_path = LOG_DIR / f"{Path(args.output).stem}_{name}.log"
+        log_path = log_dir / f"{output.stem}_{name}.log"
 
         with log_path.open("w") as log:
-
             process = subprocess.Popen(
-                command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+                command,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True
             )
 
             for line in process.stdout:
@@ -133,8 +138,7 @@ def check(args):
             continue
 
         results.append(result)
-
-        save_results(results, RESULT_DIR / args.output)
+        save_results(results, output)
 
 
 if __name__ == "__main__":
@@ -155,11 +159,13 @@ if __name__ == "__main__":
     parser.add_argument("--executor-cores", type=int, default=4)
     parser.add_argument("--executor-memory", default="24G")
     parser.add_argument("--partitions", type=int, default=16)
-    parser.add_argument("--input", default=None)
-    parser.add_argument("--output", default=None)
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--output", default="check.csv")
 
     parser.add_argument(
-        "--format", default=None, choices=["text", "whitespace", "csv", "adjacency"]
+        "--format",
+        default="whitespace",
+        choices=["text", "whitespace", "csv", "adjacency"]
     )
 
     parser.add_argument("--methods", nargs="+", choices=methods, default=methods)
@@ -174,30 +180,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    if args.input is None:
-        args.input = input("Input path: ").strip()
-
-    if args.output is None:
-        args.output = input("Output filename: ").strip()
-
-    if not args.output:
-        args.output = "check.csv"
-
     if not args.output.endswith(".csv"):
         args.output += ".csv"
-
-    if args.format is None:
-        args.format = (
-            input("Format (text/whitespace/csv/adjacency) [text]: ").strip() or "text"
-        )
-
-    if args.format not in ["text", "whitespace", "csv", "adjacency"]:
-        parser.error("Invalid input format")
-
-    if not args.input:
-        parser.error("Input path is required")
-
-    if any(beta <= 0 for beta in args.beta):
-        parser.error("Beta must be positive")
 
     check(args)

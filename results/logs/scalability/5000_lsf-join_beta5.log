@@ -1,0 +1,703 @@
+26/12/16 08:01:44 INFO SparkContext: Running Spark version 3.5.5
+26/12/16 08:01:44 INFO SparkContext: OS info Linux, 6.17.0-20-generic, amd64
+26/12/16 08:01:44 INFO SparkContext: Java version 11.0.33.1
+26/12/16 08:01:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/16 08:01:44 INFO ResourceUtils: ==============================================================
+26/12/16 08:01:44 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 08:01:44 INFO ResourceUtils: ==============================================================
+26/12/16 08:01:44 INFO SparkContext: Submitted application: LSFJoin-lsf-join
+26/12/16 08:01:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 24576, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 08:01:44 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/12/16 08:01:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 08:01:44 INFO SecurityManager: Changing view acls to: hvtruong
+26/12/16 08:01:44 INFO SecurityManager: Changing modify acls to: hvtruong
+26/12/16 08:01:44 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 08:01:44 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 08:01:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hvtruong; groups with view permissions: EMPTY; users with modify permissions: hvtruong; groups with modify permissions: EMPTY
+26/12/16 08:01:44 INFO Utils: Successfully started service 'sparkDriver' on port 42319.
+26/12/16 08:01:44 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 08:01:44 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 08:01:44 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 08:01:44 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 08:01:44 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 08:01:45 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c2c519aa-e220-4eaf-b45f-3bc1369db672
+26/12/16 08:01:45 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/12/16 08:01:45 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 08:01:45 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 08:01:45 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 08:01:45 INFO SparkContext: Added JAR file:/u4/hvtruong/cs651/lsf-join/target/lsf-join-1.0.jar at spark://datasci-login.localnet:42319/jars/lsf-join-1.0.jar with timestamp 1797408104299
+26/12/16 08:01:45 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at /192.168.100.23:8032
+26/12/16 08:01:45 INFO AHSProxy: Connecting to Application History server at /192.168.100.23:10200
+26/12/16 08:01:46 INFO Configuration: resource-types.xml not found
+26/12/16 08:01:46 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/16 08:01:46 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (32768 MB per container)
+26/12/16 08:01:46 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/16 08:01:46 INFO Client: Setting up container launch context for our AM
+26/12/16 08:01:46 INFO Client: Setting up the launch environment for our AM container
+26/12/16 08:01:46 INFO Client: Preparing resources for our AM container
+26/12/16 08:01:46 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.
+26/12/16 08:01:49 INFO Client: Uploading resource file:/tmp/spark-037b8735-02f7-48c6-89c9-cb3faba4dd37/__spark_libs__14831471752486501497.zip -> hdfs://192.168.100.22:9871/user/hvtruong/.sparkStaging/application_1797143588927_0201/__spark_libs__14831471752486501497.zip
+26/12/16 08:01:50 INFO Client: Uploading resource file:/tmp/spark-037b8735-02f7-48c6-89c9-cb3faba4dd37/__spark_conf__16182641754095642406.zip -> hdfs://192.168.100.22:9871/user/hvtruong/.sparkStaging/application_1797143588927_0201/__spark_conf__.zip
+26/12/16 08:01:50 INFO SecurityManager: Changing view acls to: hvtruong
+26/12/16 08:01:50 INFO SecurityManager: Changing modify acls to: hvtruong
+26/12/16 08:01:50 INFO SecurityManager: Changing view acls groups to: 
+26/12/16 08:01:50 INFO SecurityManager: Changing modify acls groups to: 
+26/12/16 08:01:50 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hvtruong; groups with view permissions: EMPTY; users with modify permissions: hvtruong; groups with modify permissions: EMPTY
+26/12/16 08:01:50 INFO Client: Submitting application application_1797143588927_0201 to ResourceManager
+26/12/16 08:01:50 INFO YarnClientImpl: Submitted application application_1797143588927_0201
+26/12/16 08:01:51 INFO Client: Application report for application_1797143588927_0201 (state: ACCEPTED)
+26/12/16 08:01:51 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1797408110449
+	 final status: UNDEFINED
+	 tracking URL: http://resource-manager-node.localnet:8088/proxy/application_1797143588927_0201/
+	 user: hvtruong
+26/12/16 08:01:55 INFO Client: Application report for application_1797143588927_0201 (state: RUNNING)
+26/12/16 08:01:55 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 192.168.100.51
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1797408110449
+	 final status: UNDEFINED
+	 tracking URL: http://resource-manager-node.localnet:8088/proxy/application_1797143588927_0201/
+	 user: hvtruong
+26/12/16 08:01:55 INFO YarnClientSchedulerBackend: Application application_1797143588927_0201 has started running.
+26/12/16 08:01:55 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45769.
+26/12/16 08:01:55 INFO NettyBlockTransferService: Server created on datasci-login.localnet:45769
+26/12/16 08:01:55 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 08:01:55 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, datasci-login.localnet, 45769, None)
+26/12/16 08:01:55 INFO BlockManagerMasterEndpoint: Registering block manager datasci-login.localnet:45769 with 2.2 GiB RAM, BlockManagerId(driver, datasci-login.localnet, 45769, None)
+26/12/16 08:01:55 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, datasci-login.localnet, 45769, None)
+26/12/16 08:01:55 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, datasci-login.localnet, 45769, None)
+26/12/16 08:01:55 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> resource-manager-node.localnet, PROXY_URI_BASES -> http://resource-manager-node.localnet:8088/proxy/application_1797143588927_0201), /proxy/application_1797143588927_0201
+26/12/16 08:01:55 INFO SingleEventLogFileWriter: Logging events to hdfs://192.168.100.22:9871/sparkhistory/application_1797143588927_0201.inprogress
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /jobs: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /jobs/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /jobs/job: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages/stage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages/pool: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /storage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /storage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /environment: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /environment/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /executors: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /executors/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /static: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /api: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO ServerInfo: Adding filter to /metrics/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/16 08:01:56 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/16 08:01:59 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.100.51:37668) with ID 1,  ResourceProfileId 0
+26/12/16 08:01:59 INFO BlockManagerMasterEndpoint: Registering block manager datanode5.localnet:37935 with 14.2 GiB RAM, BlockManagerId(1, datanode5.localnet, 37935, None)
+26/12/16 08:02:04 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.100.11:51102) with ID 2,  ResourceProfileId 0
+26/12/16 08:02:04 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/16 08:02:04 INFO BlockManagerMasterEndpoint: Registering block manager datanode1.localnet:38541 with 14.2 GiB RAM, BlockManagerId(2, datanode1.localnet, 38541, None)
+26/12/16 08:02:04 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 225.5 KiB, free 2.2 GiB)
+26/12/16 08:02:04 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 33.7 KiB, free 2.2 GiB)
+26/12/16 08:02:04 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on datasci-login.localnet:45769 (size: 33.7 KiB, free: 2.2 GiB)
+26/12/16 08:02:04 INFO SparkContext: Created broadcast 0 from textFile at DataLoader.scala:14
+26/12/16 08:02:04 INFO FileInputFormat: Total input files to process : 1
+26/12/16 08:02:05 INFO SparkContext: Starting job: count at Main.scala:55
+26/12/16 08:02:05 INFO DAGScheduler: Got job 0 (count at Main.scala:55) with 2 output partitions
+26/12/16 08:02:05 INFO DAGScheduler: Final stage: ResultStage 0 (count at Main.scala:55)
+26/12/16 08:02:05 INFO DAGScheduler: Parents of final stage: List()
+26/12/16 08:02:05 INFO DAGScheduler: Missing parents: List()
+26/12/16 08:02:05 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19), which has no missing parents
+26/12/16 08:02:05 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 6.2 KiB, free 2.2 GiB)
+26/12/16 08:02:05 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 3.3 KiB, free 2.2 GiB)
+26/12/16 08:02:05 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on datasci-login.localnet:45769 (size: 3.3 KiB, free: 2.2 GiB)
+26/12/16 08:02:05 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+26/12/16 08:02:05 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19) (first 15 tasks are for partitions Vector(0, 1))
+26/12/16 08:02:05 INFO YarnScheduler: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/16 08:02:05 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (datanode1.localnet, executor 2, partition 0, NODE_LOCAL, 9278 bytes) 
+26/12/16 08:02:05 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (datanode1.localnet, executor 2, partition 1, NODE_LOCAL, 9278 bytes) 
+26/12/16 08:02:05 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on datanode1.localnet:38541 (size: 3.3 KiB, free: 14.2 GiB)
+26/12/16 08:02:05 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on datanode1.localnet:38541 (size: 33.7 KiB, free: 14.2 GiB)
+26/12/16 08:02:07 INFO BlockManagerInfo: Added rdd_4_0 in memory on datanode1.localnet:38541 (size: 2.3 MiB, free: 14.2 GiB)
+26/12/16 08:02:07 INFO BlockManagerInfo: Added rdd_4_1 in memory on datanode1.localnet:38541 (size: 2.2 MiB, free: 14.2 GiB)
+26/12/16 08:02:07 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1952 ms on datanode1.localnet (executor 2) (1/2)
+26/12/16 08:02:07 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 1929 ms on datanode1.localnet (executor 2) (2/2)
+26/12/16 08:02:07 INFO YarnScheduler: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/16 08:02:07 INFO DAGScheduler: ResultStage 0 (count at Main.scala:55) finished in 2.054 s
+26/12/16 08:02:07 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/16 08:02:07 INFO YarnScheduler: Killing all running tasks in stage 0: Stage finished
+26/12/16 08:02:07 INFO DAGScheduler: Job 0 finished: count at Main.scala:55, took 2.123224 s
+RESULT method=lsf-join
+RESULT records=5000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+26/12/16 08:02:07 INFO SparkContext: Starting job: count at Main.scala:145
+26/12/16 08:02:07 INFO DAGScheduler: Registering RDD 5 (flatMap at LSFJoin.scala:55) as input to shuffle 1
+26/12/16 08:02:07 INFO DAGScheduler: Registering RDD 10 (distinct at Main.scala:145) as input to shuffle 0
+26/12/16 08:02:07 INFO DAGScheduler: Got job 1 (count at Main.scala:145) with 64 output partitions
+26/12/16 08:02:07 INFO DAGScheduler: Final stage: ResultStage 3 (count at Main.scala:145)
+26/12/16 08:02:07 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+26/12/16 08:02:07 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 2)
+26/12/16 08:02:07 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[5] at flatMap at LSFJoin.scala:55), which has no missing parents
+26/12/16 08:02:07 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 9.0 KiB, free 2.2 GiB)
+26/12/16 08:02:07 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 2.2 GiB)
+26/12/16 08:02:07 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on datasci-login.localnet:45769 (size: 4.5 KiB, free: 2.2 GiB)
+26/12/16 08:02:07 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1585
+26/12/16 08:02:07 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[5] at flatMap at LSFJoin.scala:55) (first 15 tasks are for partitions Vector(0, 1))
+26/12/16 08:02:07 INFO YarnScheduler: Adding task set 1.0 with 2 tasks resource profile 0
+26/12/16 08:02:07 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 2) (datanode1.localnet, executor 2, partition 0, PROCESS_LOCAL, 9267 bytes) 
+26/12/16 08:02:07 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 3) (datanode1.localnet, executor 2, partition 1, PROCESS_LOCAL, 9267 bytes) 
+26/12/16 08:02:07 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on datanode1.localnet:38541 (size: 4.5 KiB, free: 14.2 GiB)
+26/12/16 08:02:10 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 2712 ms on datanode1.localnet (executor 2) (1/2)
+26/12/16 08:02:10 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 2780 ms on datanode1.localnet (executor 2) (2/2)
+26/12/16 08:02:10 INFO YarnScheduler: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/12/16 08:02:10 INFO DAGScheduler: ShuffleMapStage 1 (flatMap at LSFJoin.scala:55) finished in 2.805 s
+26/12/16 08:02:10 INFO DAGScheduler: looking for newly runnable stages
+26/12/16 08:02:10 INFO DAGScheduler: running: Set()
+26/12/16 08:02:10 INFO DAGScheduler: waiting: Set(ShuffleMapStage 2, ResultStage 3)
+26/12/16 08:02:10 INFO DAGScheduler: failed: Set()
+26/12/16 08:02:10 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[10] at distinct at Main.scala:145), which has no missing parents
+26/12/16 08:02:10 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 11.0 KiB, free 2.2 GiB)
+26/12/16 08:02:10 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 5.3 KiB, free 2.2 GiB)
+26/12/16 08:02:10 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on datasci-login.localnet:45769 (size: 5.3 KiB, free: 2.2 GiB)
+26/12/16 08:02:10 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1585
+26/12/16 08:02:10 INFO DAGScheduler: Submitting 64 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[10] at distinct at Main.scala:145) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/16 08:02:10 INFO YarnScheduler: Adding task set 2.0 with 64 tasks resource profile 0
+26/12/16 08:02:10 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 4) (datanode1.localnet, executor 2, partition 0, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:10 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 5) (datanode1.localnet, executor 2, partition 1, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:10 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 6) (datanode1.localnet, executor 2, partition 2, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:10 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 7) (datanode1.localnet, executor 2, partition 3, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:10 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on datanode1.localnet:38541 (size: 5.3 KiB, free: 14.2 GiB)
+26/12/16 08:02:10 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 192.168.100.11:51102
+26/12/16 08:02:13 INFO TaskSetManager: Starting task 4.0 in stage 2.0 (TID 8) (datanode5.localnet, executor 1, partition 4, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:13 INFO TaskSetManager: Starting task 5.0 in stage 2.0 (TID 9) (datanode5.localnet, executor 1, partition 5, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:13 INFO TaskSetManager: Starting task 6.0 in stage 2.0 (TID 10) (datanode5.localnet, executor 1, partition 6, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:13 INFO TaskSetManager: Starting task 7.0 in stage 2.0 (TID 11) (datanode5.localnet, executor 1, partition 7, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:13 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on datanode5.localnet:37935 (size: 5.3 KiB, free: 14.2 GiB)
+26/12/16 08:02:13 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 192.168.100.51:37668
+26/12/16 08:02:14 INFO BlockManagerInfo: Added rdd_6_0 in memory on datanode1.localnet:38541 (size: 17.3 MiB, free: 14.2 GiB)
+26/12/16 08:02:14 INFO BlockManagerInfo: Added rdd_6_2 in memory on datanode1.localnet:38541 (size: 18.3 MiB, free: 14.2 GiB)
+26/12/16 08:02:14 INFO BlockManagerInfo: Added rdd_6_1 in memory on datanode1.localnet:38541 (size: 19.3 MiB, free: 14.2 GiB)
+26/12/16 08:02:14 INFO BlockManagerInfo: Added rdd_6_3 in memory on datanode1.localnet:38541 (size: 18.1 MiB, free: 14.1 GiB)
+26/12/16 08:02:14 INFO TaskSetManager: Starting task 8.0 in stage 2.0 (TID 12) (datanode1.localnet, executor 2, partition 8, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:14 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 5) in 4113 ms on datanode1.localnet (executor 2) (1/64)
+26/12/16 08:02:14 INFO TaskSetManager: Starting task 9.0 in stage 2.0 (TID 13) (datanode1.localnet, executor 2, partition 9, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:14 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 4) in 4118 ms on datanode1.localnet (executor 2) (2/64)
+26/12/16 08:02:14 INFO TaskSetManager: Starting task 10.0 in stage 2.0 (TID 14) (datanode1.localnet, executor 2, partition 10, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:14 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 7) in 4143 ms on datanode1.localnet (executor 2) (3/64)
+26/12/16 08:02:14 INFO TaskSetManager: Starting task 11.0 in stage 2.0 (TID 15) (datanode1.localnet, executor 2, partition 11, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:14 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 6) in 4160 ms on datanode1.localnet (executor 2) (4/64)
+26/12/16 08:02:15 INFO BlockManagerInfo: Added rdd_6_4 in memory on datanode5.localnet:37935 (size: 17.5 MiB, free: 14.2 GiB)
+26/12/16 08:02:16 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 8) in 2823 ms on datanode5.localnet (executor 1) (5/64)
+26/12/16 08:02:16 INFO BlockManagerInfo: Added rdd_6_7 in memory on datanode5.localnet:37935 (size: 18.2 MiB, free: 14.2 GiB)
+26/12/16 08:02:16 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 11) in 3106 ms on datanode5.localnet (executor 1) (6/64)
+26/12/16 08:02:16 INFO BlockManagerInfo: Added rdd_6_5 in memory on datanode5.localnet:37935 (size: 17.9 MiB, free: 14.2 GiB)
+26/12/16 08:02:16 INFO BlockManagerInfo: Added rdd_6_6 in memory on datanode5.localnet:37935 (size: 16.9 MiB, free: 14.2 GiB)
+26/12/16 08:02:16 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 9) in 3267 ms on datanode5.localnet (executor 1) (7/64)
+26/12/16 08:02:16 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 10) in 3283 ms on datanode5.localnet (executor 1) (8/64)
+26/12/16 08:02:16 INFO BlockManagerInfo: Added rdd_6_8 in memory on datanode1.localnet:38541 (size: 17.5 MiB, free: 14.1 GiB)
+26/12/16 08:02:16 INFO BlockManagerInfo: Added rdd_6_9 in memory on datanode1.localnet:38541 (size: 17.4 MiB, free: 14.1 GiB)
+26/12/16 08:02:16 INFO TaskSetManager: Starting task 12.0 in stage 2.0 (TID 16) (datanode1.localnet, executor 2, partition 12, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:16 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 12) in 2427 ms on datanode1.localnet (executor 2) (9/64)
+26/12/16 08:02:16 INFO TaskSetManager: Starting task 13.0 in stage 2.0 (TID 17) (datanode1.localnet, executor 2, partition 13, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:16 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 13) in 2504 ms on datanode1.localnet (executor 2) (10/64)
+26/12/16 08:02:16 INFO BlockManagerInfo: Added rdd_6_10 in memory on datanode1.localnet:38541 (size: 18.2 MiB, free: 14.1 GiB)
+26/12/16 08:02:17 INFO BlockManagerInfo: Added rdd_6_11 in memory on datanode1.localnet:38541 (size: 18.1 MiB, free: 14.1 GiB)
+26/12/16 08:02:17 INFO TaskSetManager: Starting task 14.0 in stage 2.0 (TID 18) (datanode1.localnet, executor 2, partition 14, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:17 INFO TaskSetManager: Finished task 10.0 in stage 2.0 (TID 14) in 2662 ms on datanode1.localnet (executor 2) (11/64)
+26/12/16 08:02:17 INFO TaskSetManager: Starting task 15.0 in stage 2.0 (TID 19) (datanode1.localnet, executor 2, partition 15, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:17 INFO TaskSetManager: Finished task 11.0 in stage 2.0 (TID 15) in 2709 ms on datanode1.localnet (executor 2) (12/64)
+26/12/16 08:02:17 INFO TaskSetManager: Starting task 16.0 in stage 2.0 (TID 20) (datanode5.localnet, executor 1, partition 16, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:17 INFO TaskSetManager: Starting task 17.0 in stage 2.0 (TID 21) (datanode5.localnet, executor 1, partition 17, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:17 INFO TaskSetManager: Starting task 18.0 in stage 2.0 (TID 22) (datanode5.localnet, executor 1, partition 18, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:17 INFO TaskSetManager: Starting task 19.0 in stage 2.0 (TID 23) (datanode5.localnet, executor 1, partition 19, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:18 INFO BlockManagerInfo: Added rdd_6_12 in memory on datanode1.localnet:38541 (size: 18.6 MiB, free: 14.1 GiB)
+26/12/16 08:02:18 INFO TaskSetManager: Starting task 20.0 in stage 2.0 (TID 24) (datanode1.localnet, executor 2, partition 20, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:18 INFO TaskSetManager: Finished task 12.0 in stage 2.0 (TID 16) in 1581 ms on datanode1.localnet (executor 2) (13/64)
+26/12/16 08:02:18 INFO BlockManagerInfo: Added rdd_6_15 in memory on datanode1.localnet:38541 (size: 18.2 MiB, free: 14.0 GiB)
+26/12/16 08:02:18 INFO BlockManagerInfo: Added rdd_6_13 in memory on datanode1.localnet:38541 (size: 18.4 MiB, free: 14.0 GiB)
+26/12/16 08:02:18 INFO TaskSetManager: Starting task 21.0 in stage 2.0 (TID 25) (datanode1.localnet, executor 2, partition 21, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:18 INFO TaskSetManager: Finished task 15.0 in stage 2.0 (TID 19) in 1707 ms on datanode1.localnet (executor 2) (14/64)
+26/12/16 08:02:18 INFO TaskSetManager: Starting task 22.0 in stage 2.0 (TID 26) (datanode1.localnet, executor 2, partition 22, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:18 INFO TaskSetManager: Finished task 13.0 in stage 2.0 (TID 17) in 1961 ms on datanode1.localnet (executor 2) (15/64)
+26/12/16 08:02:18 INFO BlockManagerInfo: Added rdd_6_14 in memory on datanode1.localnet:38541 (size: 17.5 MiB, free: 14.0 GiB)
+26/12/16 08:02:18 INFO BlockManagerInfo: Added rdd_6_16 in memory on datanode5.localnet:37935 (size: 17.9 MiB, free: 14.1 GiB)
+26/12/16 08:02:19 INFO TaskSetManager: Starting task 23.0 in stage 2.0 (TID 27) (datanode1.localnet, executor 2, partition 23, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:19 INFO TaskSetManager: Finished task 14.0 in stage 2.0 (TID 18) in 1988 ms on datanode1.localnet (executor 2) (16/64)
+26/12/16 08:02:19 INFO TaskSetManager: Finished task 16.0 in stage 2.0 (TID 20) in 1621 ms on datanode5.localnet (executor 1) (17/64)
+26/12/16 08:02:19 INFO BlockManagerInfo: Added rdd_6_19 in memory on datanode5.localnet:37935 (size: 17.6 MiB, free: 14.1 GiB)
+26/12/16 08:02:19 INFO TaskSetManager: Finished task 19.0 in stage 2.0 (TID 23) in 1740 ms on datanode5.localnet (executor 1) (18/64)
+26/12/16 08:02:19 INFO BlockManagerInfo: Added rdd_6_17 in memory on datanode5.localnet:37935 (size: 17.9 MiB, free: 14.1 GiB)
+26/12/16 08:02:19 INFO BlockManagerInfo: Added rdd_6_18 in memory on datanode5.localnet:37935 (size: 18.4 MiB, free: 14.1 GiB)
+26/12/16 08:02:19 INFO TaskSetManager: Finished task 17.0 in stage 2.0 (TID 21) in 2197 ms on datanode5.localnet (executor 1) (19/64)
+26/12/16 08:02:19 INFO TaskSetManager: Finished task 18.0 in stage 2.0 (TID 22) in 2211 ms on datanode5.localnet (executor 1) (20/64)
+26/12/16 08:02:20 INFO BlockManagerInfo: Added rdd_6_22 in memory on datanode1.localnet:38541 (size: 17.7 MiB, free: 14.0 GiB)
+26/12/16 08:02:20 INFO TaskSetManager: Starting task 24.0 in stage 2.0 (TID 28) (datanode1.localnet, executor 2, partition 24, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:20 INFO TaskSetManager: Finished task 22.0 in stage 2.0 (TID 26) in 1523 ms on datanode1.localnet (executor 2) (21/64)
+26/12/16 08:02:20 INFO BlockManagerInfo: Added rdd_6_20 in memory on datanode1.localnet:38541 (size: 17.9 MiB, free: 14.0 GiB)
+26/12/16 08:02:20 INFO TaskSetManager: Starting task 25.0 in stage 2.0 (TID 29) (datanode1.localnet, executor 2, partition 25, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:20 INFO TaskSetManager: Finished task 20.0 in stage 2.0 (TID 24) in 2273 ms on datanode1.localnet (executor 2) (22/64)
+26/12/16 08:02:20 INFO BlockManagerInfo: Added rdd_6_21 in memory on datanode1.localnet:38541 (size: 18.8 MiB, free: 14.0 GiB)
+26/12/16 08:02:20 INFO BlockManagerInfo: Added rdd_6_23 in memory on datanode1.localnet:38541 (size: 18.5 MiB, free: 13.9 GiB)
+26/12/16 08:02:21 INFO TaskSetManager: Starting task 26.0 in stage 2.0 (TID 30) (datanode1.localnet, executor 2, partition 26, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:21 INFO TaskSetManager: Finished task 21.0 in stage 2.0 (TID 25) in 2236 ms on datanode1.localnet (executor 2) (23/64)
+26/12/16 08:02:21 INFO TaskSetManager: Starting task 27.0 in stage 2.0 (TID 31) (datanode1.localnet, executor 2, partition 27, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:21 INFO TaskSetManager: Finished task 23.0 in stage 2.0 (TID 27) in 2068 ms on datanode1.localnet (executor 2) (24/64)
+26/12/16 08:02:21 INFO BlockManagerInfo: Added rdd_6_24 in memory on datanode1.localnet:38541 (size: 18.2 MiB, free: 13.9 GiB)
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 28.0 in stage 2.0 (TID 32) (datanode1.localnet, executor 2, partition 28, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO TaskSetManager: Finished task 24.0 in stage 2.0 (TID 28) in 1693 ms on datanode1.localnet (executor 2) (25/64)
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 29.0 in stage 2.0 (TID 33) (datanode5.localnet, executor 1, partition 29, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 30.0 in stage 2.0 (TID 34) (datanode5.localnet, executor 1, partition 30, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 31.0 in stage 2.0 (TID 35) (datanode5.localnet, executor 1, partition 31, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 32.0 in stage 2.0 (TID 36) (datanode5.localnet, executor 1, partition 32, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO BlockManagerInfo: Added rdd_6_25 in memory on datanode1.localnet:38541 (size: 17.5 MiB, free: 13.9 GiB)
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 33.0 in stage 2.0 (TID 37) (datanode1.localnet, executor 2, partition 33, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO TaskSetManager: Finished task 25.0 in stage 2.0 (TID 29) in 2284 ms on datanode1.localnet (executor 2) (26/64)
+26/12/16 08:02:22 INFO BlockManagerInfo: Added rdd_6_27 in memory on datanode1.localnet:38541 (size: 18.3 MiB, free: 13.9 GiB)
+26/12/16 08:02:22 INFO TaskSetManager: Starting task 34.0 in stage 2.0 (TID 38) (datanode1.localnet, executor 2, partition 34, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:22 INFO TaskSetManager: Finished task 27.0 in stage 2.0 (TID 31) in 1909 ms on datanode1.localnet (executor 2) (27/64)
+26/12/16 08:02:23 INFO BlockManagerInfo: Added rdd_6_26 in memory on datanode1.localnet:38541 (size: 17.8 MiB, free: 13.9 GiB)
+26/12/16 08:02:23 INFO TaskSetManager: Starting task 35.0 in stage 2.0 (TID 39) (datanode1.localnet, executor 2, partition 35, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:23 INFO TaskSetManager: Finished task 26.0 in stage 2.0 (TID 30) in 2248 ms on datanode1.localnet (executor 2) (28/64)
+26/12/16 08:02:23 INFO BlockManagerInfo: Added rdd_6_28 in memory on datanode1.localnet:38541 (size: 18.0 MiB, free: 13.8 GiB)
+26/12/16 08:02:23 INFO TaskSetManager: Starting task 36.0 in stage 2.0 (TID 40) (datanode1.localnet, executor 2, partition 36, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:23 INFO TaskSetManager: Finished task 28.0 in stage 2.0 (TID 32) in 1539 ms on datanode1.localnet (executor 2) (29/64)
+26/12/16 08:02:23 INFO BlockManagerInfo: Added rdd_6_32 in memory on datanode5.localnet:37935 (size: 18.5 MiB, free: 14.1 GiB)
+26/12/16 08:02:23 INFO TaskSetManager: Finished task 32.0 in stage 2.0 (TID 36) in 1586 ms on datanode5.localnet (executor 1) (30/64)
+26/12/16 08:02:24 INFO BlockManagerInfo: Added rdd_6_30 in memory on datanode5.localnet:37935 (size: 18.5 MiB, free: 14.0 GiB)
+26/12/16 08:02:24 INFO BlockManagerInfo: Added rdd_6_33 in memory on datanode1.localnet:38541 (size: 18.1 MiB, free: 13.8 GiB)
+26/12/16 08:02:24 INFO BlockManagerInfo: Added rdd_6_29 in memory on datanode5.localnet:37935 (size: 17.6 MiB, free: 14.0 GiB)
+26/12/16 08:02:24 INFO BlockManagerInfo: Added rdd_6_31 in memory on datanode5.localnet:37935 (size: 16.1 MiB, free: 14.0 GiB)
+26/12/16 08:02:24 INFO TaskSetManager: Finished task 30.0 in stage 2.0 (TID 34) in 2010 ms on datanode5.localnet (executor 1) (31/64)
+26/12/16 08:02:24 INFO TaskSetManager: Starting task 37.0 in stage 2.0 (TID 41) (datanode1.localnet, executor 2, partition 37, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:24 INFO TaskSetManager: Finished task 33.0 in stage 2.0 (TID 37) in 1539 ms on datanode1.localnet (executor 2) (32/64)
+26/12/16 08:02:24 INFO TaskSetManager: Finished task 29.0 in stage 2.0 (TID 33) in 2040 ms on datanode5.localnet (executor 1) (33/64)
+26/12/16 08:02:24 INFO TaskSetManager: Finished task 31.0 in stage 2.0 (TID 35) in 2061 ms on datanode5.localnet (executor 1) (34/64)
+26/12/16 08:02:24 INFO BlockManagerInfo: Added rdd_6_34 in memory on datanode1.localnet:38541 (size: 17.0 MiB, free: 13.8 GiB)
+26/12/16 08:02:25 INFO TaskSetManager: Starting task 38.0 in stage 2.0 (TID 42) (datanode1.localnet, executor 2, partition 38, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:25 INFO TaskSetManager: Finished task 34.0 in stage 2.0 (TID 38) in 2059 ms on datanode1.localnet (executor 2) (35/64)
+26/12/16 08:02:25 INFO BlockManagerInfo: Added rdd_6_35 in memory on datanode1.localnet:38541 (size: 17.6 MiB, free: 13.8 GiB)
+26/12/16 08:02:25 INFO BlockManagerInfo: Added rdd_6_36 in memory on datanode1.localnet:38541 (size: 17.0 MiB, free: 13.8 GiB)
+26/12/16 08:02:25 INFO TaskSetManager: Starting task 39.0 in stage 2.0 (TID 43) (datanode1.localnet, executor 2, partition 39, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:25 INFO TaskSetManager: Finished task 35.0 in stage 2.0 (TID 39) in 2125 ms on datanode1.localnet (executor 2) (36/64)
+26/12/16 08:02:25 INFO TaskSetManager: Starting task 40.0 in stage 2.0 (TID 44) (datanode1.localnet, executor 2, partition 40, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:25 INFO TaskSetManager: Finished task 36.0 in stage 2.0 (TID 40) in 1858 ms on datanode1.localnet (executor 2) (37/64)
+26/12/16 08:02:25 INFO BlockManagerInfo: Added rdd_6_37 in memory on datanode1.localnet:38541 (size: 19.9 MiB, free: 13.8 GiB)
+26/12/16 08:02:25 INFO TaskSetManager: Starting task 41.0 in stage 2.0 (TID 45) (datanode1.localnet, executor 2, partition 41, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:25 INFO TaskSetManager: Finished task 37.0 in stage 2.0 (TID 41) in 1555 ms on datanode1.localnet (executor 2) (38/64)
+26/12/16 08:02:26 INFO BlockManagerInfo: Added rdd_6_40 in memory on datanode1.localnet:38541 (size: 17.4 MiB, free: 13.7 GiB)
+26/12/16 08:02:26 INFO TaskSetManager: Starting task 42.0 in stage 2.0 (TID 46) (datanode1.localnet, executor 2, partition 42, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:26 INFO TaskSetManager: Finished task 40.0 in stage 2.0 (TID 44) in 1518 ms on datanode1.localnet (executor 2) (39/64)
+26/12/16 08:02:27 INFO BlockManagerInfo: Added rdd_6_38 in memory on datanode1.localnet:38541 (size: 18.0 MiB, free: 13.7 GiB)
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 43.0 in stage 2.0 (TID 47) (datanode1.localnet, executor 2, partition 43, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Finished task 38.0 in stage 2.0 (TID 42) in 2103 ms on datanode1.localnet (executor 2) (40/64)
+26/12/16 08:02:27 INFO BlockManagerInfo: Added rdd_6_39 in memory on datanode1.localnet:38541 (size: 18.2 MiB, free: 13.7 GiB)
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 44.0 in stage 2.0 (TID 48) (datanode5.localnet, executor 1, partition 44, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 45.0 in stage 2.0 (TID 49) (datanode5.localnet, executor 1, partition 45, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 46.0 in stage 2.0 (TID 50) (datanode5.localnet, executor 1, partition 46, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 47.0 in stage 2.0 (TID 51) (datanode5.localnet, executor 1, partition 47, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 48.0 in stage 2.0 (TID 52) (datanode1.localnet, executor 2, partition 48, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Finished task 39.0 in stage 2.0 (TID 43) in 2080 ms on datanode1.localnet (executor 2) (41/64)
+26/12/16 08:02:27 INFO BlockManagerInfo: Added rdd_6_41 in memory on datanode1.localnet:38541 (size: 17.8 MiB, free: 13.7 GiB)
+26/12/16 08:02:27 INFO TaskSetManager: Starting task 49.0 in stage 2.0 (TID 53) (datanode1.localnet, executor 2, partition 49, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:27 INFO TaskSetManager: Finished task 41.0 in stage 2.0 (TID 45) in 1646 ms on datanode1.localnet (executor 2) (42/64)
+26/12/16 08:02:28 INFO BlockManagerInfo: Added rdd_6_42 in memory on datanode1.localnet:38541 (size: 18.1 MiB, free: 13.7 GiB)
+26/12/16 08:02:28 INFO TaskSetManager: Starting task 50.0 in stage 2.0 (TID 54) (datanode1.localnet, executor 2, partition 50, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:28 INFO TaskSetManager: Finished task 42.0 in stage 2.0 (TID 46) in 1626 ms on datanode1.localnet (executor 2) (43/64)
+26/12/16 08:02:28 INFO BlockManagerInfo: Added rdd_6_44 in memory on datanode5.localnet:37935 (size: 17.5 MiB, free: 14.0 GiB)
+26/12/16 08:02:28 INFO TaskSetManager: Finished task 44.0 in stage 2.0 (TID 48) in 1471 ms on datanode5.localnet (executor 1) (44/64)
+26/12/16 08:02:28 INFO BlockManagerInfo: Added rdd_6_46 in memory on datanode5.localnet:37935 (size: 18.2 MiB, free: 14.0 GiB)
+26/12/16 08:02:28 INFO BlockManagerInfo: Added rdd_6_47 in memory on datanode5.localnet:37935 (size: 18.9 MiB, free: 14.0 GiB)
+26/12/16 08:02:28 INFO TaskSetManager: Finished task 46.0 in stage 2.0 (TID 50) in 1526 ms on datanode5.localnet (executor 1) (45/64)
+26/12/16 08:02:28 INFO TaskSetManager: Finished task 47.0 in stage 2.0 (TID 51) in 1533 ms on datanode5.localnet (executor 1) (46/64)
+26/12/16 08:02:28 INFO BlockManagerInfo: Added rdd_6_43 in memory on datanode1.localnet:38541 (size: 17.8 MiB, free: 13.7 GiB)
+26/12/16 08:02:28 INFO TaskSetManager: Starting task 51.0 in stage 2.0 (TID 55) (datanode1.localnet, executor 2, partition 51, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:28 INFO TaskSetManager: Finished task 43.0 in stage 2.0 (TID 47) in 1845 ms on datanode1.localnet (executor 2) (47/64)
+26/12/16 08:02:29 INFO BlockManagerInfo: Added rdd_6_45 in memory on datanode5.localnet:37935 (size: 18.0 MiB, free: 13.9 GiB)
+26/12/16 08:02:29 INFO TaskSetManager: Finished task 45.0 in stage 2.0 (TID 49) in 1936 ms on datanode5.localnet (executor 1) (48/64)
+26/12/16 08:02:29 INFO BlockManagerInfo: Added rdd_6_48 in memory on datanode1.localnet:38541 (size: 17.5 MiB, free: 13.6 GiB)
+26/12/16 08:02:29 INFO BlockManagerInfo: Added rdd_6_49 in memory on datanode1.localnet:38541 (size: 18.3 MiB, free: 13.6 GiB)
+26/12/16 08:02:29 INFO TaskSetManager: Starting task 52.0 in stage 2.0 (TID 56) (datanode1.localnet, executor 2, partition 52, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:29 INFO TaskSetManager: Finished task 48.0 in stage 2.0 (TID 52) in 1954 ms on datanode1.localnet (executor 2) (49/64)
+26/12/16 08:02:29 INFO TaskSetManager: Starting task 53.0 in stage 2.0 (TID 57) (datanode1.localnet, executor 2, partition 53, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:29 INFO TaskSetManager: Finished task 49.0 in stage 2.0 (TID 53) in 1814 ms on datanode1.localnet (executor 2) (50/64)
+26/12/16 08:02:29 INFO BlockManagerInfo: Added rdd_6_50 in memory on datanode1.localnet:38541 (size: 16.0 MiB, free: 13.6 GiB)
+26/12/16 08:02:30 INFO TaskSetManager: Starting task 54.0 in stage 2.0 (TID 58) (datanode1.localnet, executor 2, partition 54, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:30 INFO TaskSetManager: Finished task 50.0 in stage 2.0 (TID 54) in 1493 ms on datanode1.localnet (executor 2) (51/64)
+26/12/16 08:02:30 INFO BlockManagerInfo: Added rdd_6_51 in memory on datanode1.localnet:38541 (size: 17.3 MiB, free: 13.6 GiB)
+26/12/16 08:02:30 INFO TaskSetManager: Starting task 55.0 in stage 2.0 (TID 59) (datanode1.localnet, executor 2, partition 55, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:30 INFO TaskSetManager: Finished task 51.0 in stage 2.0 (TID 55) in 1456 ms on datanode1.localnet (executor 2) (52/64)
+26/12/16 08:02:30 INFO BlockManagerInfo: Added rdd_6_52 in memory on datanode1.localnet:38541 (size: 17.4 MiB, free: 13.6 GiB)
+26/12/16 08:02:30 INFO TaskSetManager: Starting task 56.0 in stage 2.0 (TID 60) (datanode1.localnet, executor 2, partition 56, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:30 INFO TaskSetManager: Finished task 52.0 in stage 2.0 (TID 56) in 1466 ms on datanode1.localnet (executor 2) (53/64)
+26/12/16 08:02:31 INFO BlockManagerInfo: Added rdd_6_53 in memory on datanode1.localnet:38541 (size: 17.0 MiB, free: 13.6 GiB)
+26/12/16 08:02:31 INFO TaskSetManager: Starting task 57.0 in stage 2.0 (TID 61) (datanode1.localnet, executor 2, partition 57, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:31 INFO TaskSetManager: Finished task 53.0 in stage 2.0 (TID 57) in 1651 ms on datanode1.localnet (executor 2) (54/64)
+26/12/16 08:02:31 INFO BlockManagerInfo: Added rdd_6_54 in memory on datanode1.localnet:38541 (size: 17.3 MiB, free: 13.5 GiB)
+26/12/16 08:02:31 INFO TaskSetManager: Starting task 58.0 in stage 2.0 (TID 62) (datanode1.localnet, executor 2, partition 58, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:31 INFO TaskSetManager: Finished task 54.0 in stage 2.0 (TID 58) in 1453 ms on datanode1.localnet (executor 2) (55/64)
+26/12/16 08:02:31 INFO BlockManagerInfo: Added rdd_6_55 in memory on datanode1.localnet:38541 (size: 18.4 MiB, free: 13.5 GiB)
+26/12/16 08:02:31 INFO TaskSetManager: Starting task 59.0 in stage 2.0 (TID 63) (datanode1.localnet, executor 2, partition 59, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:31 INFO TaskSetManager: Finished task 55.0 in stage 2.0 (TID 59) in 1500 ms on datanode1.localnet (executor 2) (56/64)
+26/12/16 08:02:32 INFO BlockManagerInfo: Added rdd_6_56 in memory on datanode1.localnet:38541 (size: 18.2 MiB, free: 13.5 GiB)
+26/12/16 08:02:32 INFO TaskSetManager: Starting task 60.0 in stage 2.0 (TID 64) (datanode1.localnet, executor 2, partition 60, NODE_LOCAL, 9002 bytes) 
+26/12/16 08:02:32 INFO TaskSetManager: Finished task 56.0 in stage 2.0 (TID 60) in 1480 ms on datanode1.localnet (executor 2) (57/64)
+26/12/16 08:02:32 INFO TaskSetManager: Starting task 61.0 in stage 2.0 (TID 65) (datanode5.localnet, executor 1, partition 61, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:32 INFO TaskSetManager: Starting task 62.0 in stage 2.0 (TID 66) (datanode5.localnet, executor 1, partition 62, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:32 INFO TaskSetManager: Starting task 63.0 in stage 2.0 (TID 67) (datanode5.localnet, executor 1, partition 63, RACK_LOCAL, 9002 bytes) 
+26/12/16 08:02:32 INFO BlockManagerInfo: Added rdd_6_58 in memory on datanode1.localnet:38541 (size: 17.1 MiB, free: 13.5 GiB)
+26/12/16 08:02:32 INFO TaskSetManager: Finished task 58.0 in stage 2.0 (TID 62) in 1459 ms on datanode1.localnet (executor 2) (58/64)
+26/12/16 08:02:33 INFO BlockManagerInfo: Added rdd_6_57 in memory on datanode1.localnet:38541 (size: 18.4 MiB, free: 13.5 GiB)
+26/12/16 08:02:33 INFO TaskSetManager: Finished task 57.0 in stage 2.0 (TID 61) in 2053 ms on datanode1.localnet (executor 2) (59/64)
+26/12/16 08:02:33 INFO BlockManagerInfo: Added rdd_6_59 in memory on datanode1.localnet:38541 (size: 18.2 MiB, free: 13.5 GiB)
+26/12/16 08:02:33 INFO TaskSetManager: Finished task 59.0 in stage 2.0 (TID 63) in 1429 ms on datanode1.localnet (executor 2) (60/64)
+26/12/16 08:02:33 INFO BlockManagerInfo: Added rdd_6_60 in memory on datanode1.localnet:38541 (size: 16.6 MiB, free: 13.4 GiB)
+26/12/16 08:02:33 INFO TaskSetManager: Finished task 60.0 in stage 2.0 (TID 64) in 1338 ms on datanode1.localnet (executor 2) (61/64)
+26/12/16 08:02:33 INFO BlockManagerInfo: Added rdd_6_62 in memory on datanode5.localnet:37935 (size: 17.8 MiB, free: 13.9 GiB)
+26/12/16 08:02:33 INFO TaskSetManager: Finished task 62.0 in stage 2.0 (TID 66) in 1492 ms on datanode5.localnet (executor 1) (62/64)
+26/12/16 08:02:33 INFO BlockManagerInfo: Added rdd_6_63 in memory on datanode5.localnet:37935 (size: 17.4 MiB, free: 13.9 GiB)
+26/12/16 08:02:33 INFO TaskSetManager: Finished task 63.0 in stage 2.0 (TID 67) in 1590 ms on datanode5.localnet (executor 1) (63/64)
+26/12/16 08:02:34 INFO BlockManagerInfo: Added rdd_6_61 in memory on datanode5.localnet:37935 (size: 18.4 MiB, free: 13.9 GiB)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 61.0 in stage 2.0 (TID 65) in 1738 ms on datanode5.localnet (executor 1) (64/64)
+26/12/16 08:02:34 INFO YarnScheduler: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/16 08:02:34 INFO DAGScheduler: ShuffleMapStage 2 (distinct at Main.scala:145) finished in 23.956 s
+26/12/16 08:02:34 INFO DAGScheduler: looking for newly runnable stages
+26/12/16 08:02:34 INFO DAGScheduler: running: Set()
+26/12/16 08:02:34 INFO DAGScheduler: waiting: Set(ResultStage 3)
+26/12/16 08:02:34 INFO DAGScheduler: failed: Set()
+26/12/16 08:02:34 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[12] at distinct at Main.scala:145), which has no missing parents
+26/12/16 08:02:34 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 5.7 KiB, free 2.2 GiB)
+26/12/16 08:02:34 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 3.1 KiB, free 2.2 GiB)
+26/12/16 08:02:34 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on datasci-login.localnet:45769 (size: 3.1 KiB, free: 2.2 GiB)
+26/12/16 08:02:34 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1585
+26/12/16 08:02:34 INFO DAGScheduler: Submitting 64 missing tasks from ResultStage 3 (MapPartitionsRDD[12] at distinct at Main.scala:145) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/16 08:02:34 INFO YarnScheduler: Adding task set 3.0 with 64 tasks resource profile 0
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 68) (datanode5.localnet, executor 1, partition 0, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 69) (datanode1.localnet, executor 2, partition 1, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 70) (datanode5.localnet, executor 1, partition 2, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 3.0 in stage 3.0 (TID 71) (datanode1.localnet, executor 2, partition 3, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 4.0 in stage 3.0 (TID 72) (datanode5.localnet, executor 1, partition 4, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 5.0 in stage 3.0 (TID 73) (datanode1.localnet, executor 2, partition 5, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 6.0 in stage 3.0 (TID 74) (datanode5.localnet, executor 1, partition 6, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 7.0 in stage 3.0 (TID 75) (datanode1.localnet, executor 2, partition 7, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on datanode5.localnet:37935 (size: 3.1 KiB, free: 13.9 GiB)
+26/12/16 08:02:34 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on datanode1.localnet:38541 (size: 3.1 KiB, free: 13.4 GiB)
+26/12/16 08:02:34 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 192.168.100.51:37668
+26/12/16 08:02:34 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 192.168.100.11:51102
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 8.0 in stage 3.0 (TID 76) (datanode5.localnet, executor 1, partition 8, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 6.0 in stage 3.0 (TID 74) in 77 ms on datanode5.localnet (executor 1) (1/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 9.0 in stage 3.0 (TID 77) (datanode1.localnet, executor 2, partition 9, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 5.0 in stage 3.0 (TID 73) in 81 ms on datanode1.localnet (executor 2) (2/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 10.0 in stage 3.0 (TID 78) (datanode1.localnet, executor 2, partition 10, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 69) in 86 ms on datanode1.localnet (executor 2) (3/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 11.0 in stage 3.0 (TID 79) (datanode1.localnet, executor 2, partition 11, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 71) in 88 ms on datanode1.localnet (executor 2) (4/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 12.0 in stage 3.0 (TID 80) (datanode5.localnet, executor 1, partition 12, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 68) in 91 ms on datanode5.localnet (executor 1) (5/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 13.0 in stage 3.0 (TID 81) (datanode5.localnet, executor 1, partition 13, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 4.0 in stage 3.0 (TID 72) in 92 ms on datanode5.localnet (executor 1) (6/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 14.0 in stage 3.0 (TID 82) (datanode5.localnet, executor 1, partition 14, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 70) in 94 ms on datanode5.localnet (executor 1) (7/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 15.0 in stage 3.0 (TID 83) (datanode1.localnet, executor 2, partition 15, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 7.0 in stage 3.0 (TID 75) in 94 ms on datanode1.localnet (executor 2) (8/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 16.0 in stage 3.0 (TID 84) (datanode5.localnet, executor 1, partition 16, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 8.0 in stage 3.0 (TID 76) in 33 ms on datanode5.localnet (executor 1) (9/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 17.0 in stage 3.0 (TID 85) (datanode1.localnet, executor 2, partition 17, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 10.0 in stage 3.0 (TID 78) in 32 ms on datanode1.localnet (executor 2) (10/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 18.0 in stage 3.0 (TID 86) (datanode5.localnet, executor 1, partition 18, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 12.0 in stage 3.0 (TID 80) in 27 ms on datanode5.localnet (executor 1) (11/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 19.0 in stage 3.0 (TID 87) (datanode1.localnet, executor 2, partition 19, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 9.0 in stage 3.0 (TID 77) in 37 ms on datanode1.localnet (executor 2) (12/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 20.0 in stage 3.0 (TID 88) (datanode1.localnet, executor 2, partition 20, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 11.0 in stage 3.0 (TID 79) in 32 ms on datanode1.localnet (executor 2) (13/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 21.0 in stage 3.0 (TID 89) (datanode5.localnet, executor 1, partition 21, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 14.0 in stage 3.0 (TID 82) in 35 ms on datanode5.localnet (executor 1) (14/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 22.0 in stage 3.0 (TID 90) (datanode1.localnet, executor 2, partition 22, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 15.0 in stage 3.0 (TID 83) in 35 ms on datanode1.localnet (executor 2) (15/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 23.0 in stage 3.0 (TID 91) (datanode5.localnet, executor 1, partition 23, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 13.0 in stage 3.0 (TID 81) in 39 ms on datanode5.localnet (executor 1) (16/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 24.0 in stage 3.0 (TID 92) (datanode5.localnet, executor 1, partition 24, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 16.0 in stage 3.0 (TID 84) in 26 ms on datanode5.localnet (executor 1) (17/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 25.0 in stage 3.0 (TID 93) (datanode1.localnet, executor 2, partition 25, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 17.0 in stage 3.0 (TID 85) in 22 ms on datanode1.localnet (executor 2) (18/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 26.0 in stage 3.0 (TID 94) (datanode1.localnet, executor 2, partition 26, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 19.0 in stage 3.0 (TID 87) in 24 ms on datanode1.localnet (executor 2) (19/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 27.0 in stage 3.0 (TID 95) (datanode1.localnet, executor 2, partition 27, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 28.0 in stage 3.0 (TID 96) (datanode5.localnet, executor 1, partition 28, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 20.0 in stage 3.0 (TID 88) in 25 ms on datanode1.localnet (executor 2) (20/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 18.0 in stage 3.0 (TID 86) in 27 ms on datanode5.localnet (executor 1) (21/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 29.0 in stage 3.0 (TID 97) (datanode1.localnet, executor 2, partition 29, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 22.0 in stage 3.0 (TID 90) in 23 ms on datanode1.localnet (executor 2) (22/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 30.0 in stage 3.0 (TID 98) (datanode5.localnet, executor 1, partition 30, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 21.0 in stage 3.0 (TID 89) in 27 ms on datanode5.localnet (executor 1) (23/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 31.0 in stage 3.0 (TID 99) (datanode5.localnet, executor 1, partition 31, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 24.0 in stage 3.0 (TID 92) in 22 ms on datanode5.localnet (executor 1) (24/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 32.0 in stage 3.0 (TID 100) (datanode1.localnet, executor 2, partition 32, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 25.0 in stage 3.0 (TID 93) in 21 ms on datanode1.localnet (executor 2) (25/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 33.0 in stage 3.0 (TID 101) (datanode1.localnet, executor 2, partition 33, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 34.0 in stage 3.0 (TID 102) (datanode5.localnet, executor 1, partition 34, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 27.0 in stage 3.0 (TID 95) in 21 ms on datanode1.localnet (executor 2) (26/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 23.0 in stage 3.0 (TID 91) in 32 ms on datanode5.localnet (executor 1) (27/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 35.0 in stage 3.0 (TID 103) (datanode1.localnet, executor 2, partition 35, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 26.0 in stage 3.0 (TID 94) in 23 ms on datanode1.localnet (executor 2) (28/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 36.0 in stage 3.0 (TID 104) (datanode5.localnet, executor 1, partition 36, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 28.0 in stage 3.0 (TID 96) in 22 ms on datanode5.localnet (executor 1) (29/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 37.0 in stage 3.0 (TID 105) (datanode1.localnet, executor 2, partition 37, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 29.0 in stage 3.0 (TID 97) in 18 ms on datanode1.localnet (executor 2) (30/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 38.0 in stage 3.0 (TID 106) (datanode1.localnet, executor 2, partition 38, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 32.0 in stage 3.0 (TID 100) in 19 ms on datanode1.localnet (executor 2) (31/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 39.0 in stage 3.0 (TID 107) (datanode5.localnet, executor 1, partition 39, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 30.0 in stage 3.0 (TID 98) in 24 ms on datanode5.localnet (executor 1) (32/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 40.0 in stage 3.0 (TID 108) (datanode5.localnet, executor 1, partition 40, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 31.0 in stage 3.0 (TID 99) in 22 ms on datanode5.localnet (executor 1) (33/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 41.0 in stage 3.0 (TID 109) (datanode5.localnet, executor 1, partition 41, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 34.0 in stage 3.0 (TID 102) in 18 ms on datanode5.localnet (executor 1) (34/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 42.0 in stage 3.0 (TID 110) (datanode1.localnet, executor 2, partition 42, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 35.0 in stage 3.0 (TID 103) in 19 ms on datanode1.localnet (executor 2) (35/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 43.0 in stage 3.0 (TID 111) (datanode1.localnet, executor 2, partition 43, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 37.0 in stage 3.0 (TID 105) in 17 ms on datanode1.localnet (executor 2) (36/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 44.0 in stage 3.0 (TID 112) (datanode1.localnet, executor 2, partition 44, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 33.0 in stage 3.0 (TID 101) in 25 ms on datanode1.localnet (executor 2) (37/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 45.0 in stage 3.0 (TID 113) (datanode5.localnet, executor 1, partition 45, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 36.0 in stage 3.0 (TID 104) in 26 ms on datanode5.localnet (executor 1) (38/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 46.0 in stage 3.0 (TID 114) (datanode5.localnet, executor 1, partition 46, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 39.0 in stage 3.0 (TID 107) in 15 ms on datanode5.localnet (executor 1) (39/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 47.0 in stage 3.0 (TID 115) (datanode1.localnet, executor 2, partition 47, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 38.0 in stage 3.0 (TID 106) in 19 ms on datanode1.localnet (executor 2) (40/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 48.0 in stage 3.0 (TID 116) (datanode5.localnet, executor 1, partition 48, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 40.0 in stage 3.0 (TID 108) in 17 ms on datanode5.localnet (executor 1) (41/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 49.0 in stage 3.0 (TID 117) (datanode5.localnet, executor 1, partition 49, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 41.0 in stage 3.0 (TID 109) in 18 ms on datanode5.localnet (executor 1) (42/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 50.0 in stage 3.0 (TID 118) (datanode1.localnet, executor 2, partition 50, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 42.0 in stage 3.0 (TID 110) in 16 ms on datanode1.localnet (executor 2) (43/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 51.0 in stage 3.0 (TID 119) (datanode5.localnet, executor 1, partition 51, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 45.0 in stage 3.0 (TID 113) in 13 ms on datanode5.localnet (executor 1) (44/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 52.0 in stage 3.0 (TID 120) (datanode1.localnet, executor 2, partition 52, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 43.0 in stage 3.0 (TID 111) in 21 ms on datanode1.localnet (executor 2) (45/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 53.0 in stage 3.0 (TID 121) (datanode1.localnet, executor 2, partition 53, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 44.0 in stage 3.0 (TID 112) in 25 ms on datanode1.localnet (executor 2) (46/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 54.0 in stage 3.0 (TID 122) (datanode5.localnet, executor 1, partition 54, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 48.0 in stage 3.0 (TID 116) in 17 ms on datanode5.localnet (executor 1) (47/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 55.0 in stage 3.0 (TID 123) (datanode1.localnet, executor 2, partition 55, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 50.0 in stage 3.0 (TID 118) in 14 ms on datanode1.localnet (executor 2) (48/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 56.0 in stage 3.0 (TID 124) (datanode1.localnet, executor 2, partition 56, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 47.0 in stage 3.0 (TID 115) in 20 ms on datanode1.localnet (executor 2) (49/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 57.0 in stage 3.0 (TID 125) (datanode5.localnet, executor 1, partition 57, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 46.0 in stage 3.0 (TID 114) in 22 ms on datanode5.localnet (executor 1) (50/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 58.0 in stage 3.0 (TID 126) (datanode5.localnet, executor 1, partition 58, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 51.0 in stage 3.0 (TID 119) in 13 ms on datanode5.localnet (executor 1) (51/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 59.0 in stage 3.0 (TID 127) (datanode5.localnet, executor 1, partition 59, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 49.0 in stage 3.0 (TID 117) in 21 ms on datanode5.localnet (executor 1) (52/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 60.0 in stage 3.0 (TID 128) (datanode1.localnet, executor 2, partition 60, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 52.0 in stage 3.0 (TID 120) in 18 ms on datanode1.localnet (executor 2) (53/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 61.0 in stage 3.0 (TID 129) (datanode1.localnet, executor 2, partition 61, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 62.0 in stage 3.0 (TID 130) (datanode1.localnet, executor 2, partition 62, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 63.0 in stage 3.0 (TID 131) (datanode5.localnet, executor 1, partition 63, NODE_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 53.0 in stage 3.0 (TID 121) in 19 ms on datanode1.localnet (executor 2) (54/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 55.0 in stage 3.0 (TID 123) in 16 ms on datanode1.localnet (executor 2) (55/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 54.0 in stage 3.0 (TID 122) in 18 ms on datanode5.localnet (executor 1) (56/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 57.0 in stage 3.0 (TID 125) in 17 ms on datanode5.localnet (executor 1) (57/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 58.0 in stage 3.0 (TID 126) in 17 ms on datanode5.localnet (executor 1) (58/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 59.0 in stage 3.0 (TID 127) in 19 ms on datanode5.localnet (executor 1) (59/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 56.0 in stage 3.0 (TID 124) in 26 ms on datanode1.localnet (executor 2) (60/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 60.0 in stage 3.0 (TID 128) in 18 ms on datanode1.localnet (executor 2) (61/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 61.0 in stage 3.0 (TID 129) in 16 ms on datanode1.localnet (executor 2) (62/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 63.0 in stage 3.0 (TID 131) in 16 ms on datanode5.localnet (executor 1) (63/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 62.0 in stage 3.0 (TID 130) in 19 ms on datanode1.localnet (executor 2) (64/64)
+26/12/16 08:02:34 INFO YarnScheduler: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/12/16 08:02:34 INFO DAGScheduler: ResultStage 3 (count at Main.scala:145) finished in 0.266 s
+26/12/16 08:02:34 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/16 08:02:34 INFO YarnScheduler: Killing all running tasks in stage 3: Stage finished
+26/12/16 08:02:34 INFO DAGScheduler: Job 1 finished: count at Main.scala:145, took 27.153372 s
+RESULT count=9997
+RESULT runtime=27.254963141
+26/12/16 08:02:34 INFO SparkContext: Starting job: collect at Main.scala:175
+26/12/16 08:02:34 INFO DAGScheduler: Got job 2 (collect at Main.scala:175) with 64 output partitions
+26/12/16 08:02:34 INFO DAGScheduler: Final stage: ResultStage 5 (collect at Main.scala:175)
+26/12/16 08:02:34 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 4)
+26/12/16 08:02:34 INFO DAGScheduler: Missing parents: List()
+26/12/16 08:02:34 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[13] at mapPartitions at Main.scala:175), which has no missing parents
+26/12/16 08:02:34 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 10.3 KiB, free 2.2 GiB)
+26/12/16 08:02:34 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 5.0 KiB, free 2.2 GiB)
+26/12/16 08:02:34 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on datasci-login.localnet:45769 (size: 5.0 KiB, free: 2.2 GiB)
+26/12/16 08:02:34 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1585
+26/12/16 08:02:34 INFO DAGScheduler: Submitting 64 missing tasks from ResultStage 5 (MapPartitionsRDD[13] at mapPartitions at Main.scala:175) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/16 08:02:34 INFO YarnScheduler: Adding task set 5.0 with 64 tasks resource profile 0
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 4.0 in stage 5.0 (TID 132) (datanode5.localnet, executor 1, partition 4, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 133) (datanode1.localnet, executor 2, partition 0, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 5.0 in stage 5.0 (TID 134) (datanode5.localnet, executor 1, partition 5, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 135) (datanode1.localnet, executor 2, partition 1, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 6.0 in stage 5.0 (TID 136) (datanode5.localnet, executor 1, partition 6, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 137) (datanode1.localnet, executor 2, partition 2, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 7.0 in stage 5.0 (TID 138) (datanode5.localnet, executor 1, partition 7, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 139) (datanode1.localnet, executor 2, partition 3, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on datanode1.localnet:38541 (size: 5.0 KiB, free: 13.4 GiB)
+26/12/16 08:02:34 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on datanode5.localnet:37935 (size: 5.0 KiB, free: 13.9 GiB)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 8.0 in stage 5.0 (TID 140) (datanode1.localnet, executor 2, partition 8, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 133) in 25 ms on datanode1.localnet (executor 2) (1/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 9.0 in stage 5.0 (TID 141) (datanode1.localnet, executor 2, partition 9, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 139) in 25 ms on datanode1.localnet (executor 2) (2/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 10.0 in stage 5.0 (TID 142) (datanode1.localnet, executor 2, partition 10, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 137) in 27 ms on datanode1.localnet (executor 2) (3/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 11.0 in stage 5.0 (TID 143) (datanode1.localnet, executor 2, partition 11, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 135) in 28 ms on datanode1.localnet (executor 2) (4/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 16.0 in stage 5.0 (TID 144) (datanode5.localnet, executor 1, partition 16, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 7.0 in stage 5.0 (TID 138) in 31 ms on datanode5.localnet (executor 1) (5/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 12.0 in stage 5.0 (TID 145) (datanode1.localnet, executor 2, partition 12, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 8.0 in stage 5.0 (TID 140) in 10 ms on datanode1.localnet (executor 2) (6/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 17.0 in stage 5.0 (TID 146) (datanode5.localnet, executor 1, partition 17, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 6.0 in stage 5.0 (TID 136) in 35 ms on datanode5.localnet (executor 1) (7/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 18.0 in stage 5.0 (TID 147) (datanode5.localnet, executor 1, partition 18, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 4.0 in stage 5.0 (TID 132) in 37 ms on datanode5.localnet (executor 1) (8/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 19.0 in stage 5.0 (TID 148) (datanode5.localnet, executor 1, partition 19, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 5.0 in stage 5.0 (TID 134) in 37 ms on datanode5.localnet (executor 1) (9/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 13.0 in stage 5.0 (TID 149) (datanode1.localnet, executor 2, partition 13, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 9.0 in stage 5.0 (TID 141) in 13 ms on datanode1.localnet (executor 2) (10/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 14.0 in stage 5.0 (TID 150) (datanode1.localnet, executor 2, partition 14, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 11.0 in stage 5.0 (TID 143) in 11 ms on datanode1.localnet (executor 2) (11/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 15.0 in stage 5.0 (TID 151) (datanode1.localnet, executor 2, partition 15, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 10.0 in stage 5.0 (TID 142) in 13 ms on datanode1.localnet (executor 2) (12/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 20.0 in stage 5.0 (TID 152) (datanode1.localnet, executor 2, partition 20, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 12.0 in stage 5.0 (TID 145) in 10 ms on datanode1.localnet (executor 2) (13/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 29.0 in stage 5.0 (TID 153) (datanode5.localnet, executor 1, partition 29, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 16.0 in stage 5.0 (TID 144) in 14 ms on datanode5.localnet (executor 1) (14/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 21.0 in stage 5.0 (TID 154) (datanode1.localnet, executor 2, partition 21, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 14.0 in stage 5.0 (TID 150) in 7 ms on datanode1.localnet (executor 2) (15/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 22.0 in stage 5.0 (TID 155) (datanode1.localnet, executor 2, partition 22, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 13.0 in stage 5.0 (TID 149) in 9 ms on datanode1.localnet (executor 2) (16/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 23.0 in stage 5.0 (TID 156) (datanode1.localnet, executor 2, partition 23, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 15.0 in stage 5.0 (TID 151) in 8 ms on datanode1.localnet (executor 2) (17/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 30.0 in stage 5.0 (TID 157) (datanode5.localnet, executor 1, partition 30, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 19.0 in stage 5.0 (TID 148) in 11 ms on datanode5.localnet (executor 1) (18/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 31.0 in stage 5.0 (TID 158) (datanode5.localnet, executor 1, partition 31, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 17.0 in stage 5.0 (TID 146) in 14 ms on datanode5.localnet (executor 1) (19/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 32.0 in stage 5.0 (TID 159) (datanode5.localnet, executor 1, partition 32, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 24.0 in stage 5.0 (TID 160) (datanode1.localnet, executor 2, partition 24, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 20.0 in stage 5.0 (TID 152) in 9 ms on datanode1.localnet (executor 2) (20/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 18.0 in stage 5.0 (TID 147) in 15 ms on datanode5.localnet (executor 1) (21/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 25.0 in stage 5.0 (TID 161) (datanode1.localnet, executor 2, partition 25, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 26.0 in stage 5.0 (TID 162) (datanode1.localnet, executor 2, partition 26, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 21.0 in stage 5.0 (TID 154) in 8 ms on datanode1.localnet (executor 2) (22/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 22.0 in stage 5.0 (TID 155) in 8 ms on datanode1.localnet (executor 2) (23/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 27.0 in stage 5.0 (TID 163) (datanode1.localnet, executor 2, partition 27, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 44.0 in stage 5.0 (TID 164) (datanode5.localnet, executor 1, partition 44, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 45.0 in stage 5.0 (TID 165) (datanode5.localnet, executor 1, partition 45, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 28.0 in stage 5.0 (TID 166) (datanode1.localnet, executor 2, partition 28, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 46.0 in stage 5.0 (TID 167) (datanode5.localnet, executor 1, partition 46, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 24.0 in stage 5.0 (TID 160) in 7 ms on datanode1.localnet (executor 2) (24/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 23.0 in stage 5.0 (TID 156) in 11 ms on datanode1.localnet (executor 2) (25/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 30.0 in stage 5.0 (TID 157) in 10 ms on datanode5.localnet (executor 1) (26/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 33.0 in stage 5.0 (TID 168) (datanode1.localnet, executor 2, partition 33, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 29.0 in stage 5.0 (TID 153) in 15 ms on datanode5.localnet (executor 1) (27/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 32.0 in stage 5.0 (TID 159) in 9 ms on datanode5.localnet (executor 1) (28/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 34.0 in stage 5.0 (TID 169) (datanode1.localnet, executor 2, partition 34, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 25.0 in stage 5.0 (TID 161) in 9 ms on datanode1.localnet (executor 2) (29/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 26.0 in stage 5.0 (TID 162) in 8 ms on datanode1.localnet (executor 2) (30/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 47.0 in stage 5.0 (TID 170) (datanode5.localnet, executor 1, partition 47, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 31.0 in stage 5.0 (TID 158) in 13 ms on datanode5.localnet (executor 1) (31/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 61.0 in stage 5.0 (TID 171) (datanode5.localnet, executor 1, partition 61, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 44.0 in stage 5.0 (TID 164) in 6 ms on datanode5.localnet (executor 1) (32/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 35.0 in stage 5.0 (TID 172) (datanode1.localnet, executor 2, partition 35, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 27.0 in stage 5.0 (TID 163) in 9 ms on datanode1.localnet (executor 2) (33/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 36.0 in stage 5.0 (TID 173) (datanode1.localnet, executor 2, partition 36, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 28.0 in stage 5.0 (TID 166) in 7 ms on datanode1.localnet (executor 2) (34/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 37.0 in stage 5.0 (TID 174) (datanode1.localnet, executor 2, partition 37, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 33.0 in stage 5.0 (TID 168) in 7 ms on datanode1.localnet (executor 2) (35/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 38.0 in stage 5.0 (TID 175) (datanode1.localnet, executor 2, partition 38, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 34.0 in stage 5.0 (TID 169) in 7 ms on datanode1.localnet (executor 2) (36/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 62.0 in stage 5.0 (TID 176) (datanode5.localnet, executor 1, partition 62, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 46.0 in stage 5.0 (TID 167) in 11 ms on datanode5.localnet (executor 1) (37/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 63.0 in stage 5.0 (TID 177) (datanode5.localnet, executor 1, partition 63, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 45.0 in stage 5.0 (TID 165) in 12 ms on datanode5.localnet (executor 1) (38/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 47.0 in stage 5.0 (TID 170) in 8 ms on datanode5.localnet (executor 1) (39/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 39.0 in stage 5.0 (TID 178) (datanode1.localnet, executor 2, partition 39, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 35.0 in stage 5.0 (TID 172) in 6 ms on datanode1.localnet (executor 2) (40/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 40.0 in stage 5.0 (TID 179) (datanode1.localnet, executor 2, partition 40, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 36.0 in stage 5.0 (TID 173) in 6 ms on datanode1.localnet (executor 2) (41/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 61.0 in stage 5.0 (TID 171) in 10 ms on datanode5.localnet (executor 1) (42/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 41.0 in stage 5.0 (TID 180) (datanode1.localnet, executor 2, partition 41, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 37.0 in stage 5.0 (TID 174) in 8 ms on datanode1.localnet (executor 2) (43/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 42.0 in stage 5.0 (TID 181) (datanode1.localnet, executor 2, partition 42, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 38.0 in stage 5.0 (TID 175) in 7 ms on datanode1.localnet (executor 2) (44/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 43.0 in stage 5.0 (TID 182) (datanode1.localnet, executor 2, partition 43, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 39.0 in stage 5.0 (TID 178) in 7 ms on datanode1.localnet (executor 2) (45/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 62.0 in stage 5.0 (TID 176) in 9 ms on datanode5.localnet (executor 1) (46/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 48.0 in stage 5.0 (TID 183) (datanode1.localnet, executor 2, partition 48, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 63.0 in stage 5.0 (TID 177) in 9 ms on datanode5.localnet (executor 1) (47/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 40.0 in stage 5.0 (TID 179) in 7 ms on datanode1.localnet (executor 2) (48/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 49.0 in stage 5.0 (TID 184) (datanode1.localnet, executor 2, partition 49, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 41.0 in stage 5.0 (TID 180) in 9 ms on datanode1.localnet (executor 2) (49/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 50.0 in stage 5.0 (TID 185) (datanode1.localnet, executor 2, partition 50, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 42.0 in stage 5.0 (TID 181) in 10 ms on datanode1.localnet (executor 2) (50/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 51.0 in stage 5.0 (TID 186) (datanode1.localnet, executor 2, partition 51, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 43.0 in stage 5.0 (TID 182) in 8 ms on datanode1.localnet (executor 2) (51/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 52.0 in stage 5.0 (TID 187) (datanode1.localnet, executor 2, partition 52, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 48.0 in stage 5.0 (TID 183) in 10 ms on datanode1.localnet (executor 2) (52/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 53.0 in stage 5.0 (TID 188) (datanode1.localnet, executor 2, partition 53, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 49.0 in stage 5.0 (TID 184) in 7 ms on datanode1.localnet (executor 2) (53/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 54.0 in stage 5.0 (TID 189) (datanode1.localnet, executor 2, partition 54, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 50.0 in stage 5.0 (TID 185) in 7 ms on datanode1.localnet (executor 2) (54/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 55.0 in stage 5.0 (TID 190) (datanode1.localnet, executor 2, partition 55, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 51.0 in stage 5.0 (TID 186) in 7 ms on datanode1.localnet (executor 2) (55/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 56.0 in stage 5.0 (TID 191) (datanode1.localnet, executor 2, partition 56, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 52.0 in stage 5.0 (TID 187) in 6 ms on datanode1.localnet (executor 2) (56/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 57.0 in stage 5.0 (TID 192) (datanode1.localnet, executor 2, partition 57, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 53.0 in stage 5.0 (TID 188) in 7 ms on datanode1.localnet (executor 2) (57/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 58.0 in stage 5.0 (TID 193) (datanode1.localnet, executor 2, partition 58, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 54.0 in stage 5.0 (TID 189) in 6 ms on datanode1.localnet (executor 2) (58/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 59.0 in stage 5.0 (TID 194) (datanode1.localnet, executor 2, partition 59, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 55.0 in stage 5.0 (TID 190) in 7 ms on datanode1.localnet (executor 2) (59/64)
+26/12/16 08:02:34 INFO TaskSetManager: Starting task 60.0 in stage 5.0 (TID 195) (datanode1.localnet, executor 2, partition 60, PROCESS_LOCAL, 9013 bytes) 
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 56.0 in stage 5.0 (TID 191) in 7 ms on datanode1.localnet (executor 2) (60/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 57.0 in stage 5.0 (TID 192) in 6 ms on datanode1.localnet (executor 2) (61/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 58.0 in stage 5.0 (TID 193) in 8 ms on datanode1.localnet (executor 2) (62/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 59.0 in stage 5.0 (TID 194) in 7 ms on datanode1.localnet (executor 2) (63/64)
+26/12/16 08:02:34 INFO TaskSetManager: Finished task 60.0 in stage 5.0 (TID 195) in 7 ms on datanode1.localnet (executor 2) (64/64)
+26/12/16 08:02:34 INFO YarnScheduler: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/12/16 08:02:34 INFO DAGScheduler: ResultStage 5 (collect at Main.scala:175) finished in 0.125 s
+26/12/16 08:02:34 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/16 08:02:34 INFO YarnScheduler: Killing all running tasks in stage 5: Stage finished
+26/12/16 08:02:34 INFO DAGScheduler: Job 2 finished: collect at Main.scala:175, took 0.133701 s
+RESULT raw_candidates=7910424
+RESULT max_workload=129615
+RESULT avg_workload=123600.375
+RESULT imbalance_ratio=1.0486618669239474
+RESULT partitions=64
+26/12/16 08:02:34 INFO ShuffledRDD: Removing RDD 6 from persistence list
+26/12/16 08:02:34 INFO BlockManager: Removing RDD 6
+26/12/16 08:02:34 INFO MapPartitionsRDD: Removing RDD 4 from persistence list
+26/12/16 08:02:34 INFO BlockManager: Removing RDD 4
+26/12/16 08:02:34 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/16 08:02:34 INFO SparkUI: Stopped Spark web UI at http://datasci-login.localnet:4040
+26/12/16 08:02:34 INFO YarnClientSchedulerBackend: Interrupting monitor thread
+26/12/16 08:02:34 INFO YarnClientSchedulerBackend: Shutting down all executors
+26/12/16 08:02:34 INFO YarnSchedulerBackend$YarnDriverEndpoint: Asking each executor to shut down
+26/12/16 08:02:34 INFO YarnClientSchedulerBackend: YARN client scheduler backend Stopped
+26/12/16 08:02:34 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/16 08:02:34 INFO MemoryStore: MemoryStore cleared
+26/12/16 08:02:34 INFO BlockManager: BlockManager stopped
+26/12/16 08:02:34 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/16 08:02:34 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/16 08:02:34 INFO SparkContext: Successfully stopped SparkContext
+26/12/16 08:02:34 INFO ShutdownHookManager: Shutdown hook called
+26/12/16 08:02:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-b7bc1c5b-eadd-4399-847d-f18a36a919e7
+26/12/16 08:02:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-037b8735-02f7-48c6-89c9-cb3faba4dd37

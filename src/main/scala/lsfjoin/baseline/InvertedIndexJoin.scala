@@ -63,7 +63,7 @@ object InvertedIndexJoin {
       similarity: (Set[String], Set[String]) => Double = cosine
   ): RDD[(Long, Long, Double)] = {
 
-    require(threshold > 0)
+    require(threshold > 0.0 && threshold <= 1.0)
 
     val buckets = generateBuckets(input)
     val candidates = generateCandidatesFromBuckets(buckets)

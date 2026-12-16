@@ -1,0 +1,5 @@
+input,master,driver_memory,num_executors,executor_cores,executor_memory,default_parallelism,beta,method,records,threshold,r,m,seed,k,alpha,count,runtime,raw_candidates,max_workload,avg_workload,imbalance_ratio,partitions
+lsf-join-data/enwiki-adj-d10-10k.txt,default,4G,2,4,24G,64,1,exact,10000,0.5,16,1,42,65536,0.5,52357,209.53323888,,,,,
+lsf-join-data/enwiki-adj-d10-10k.txt,default,4G,2,4,24G,64,1,inverted-index,10000,0.5,16,1,42,65536,0.5,52357,9.253501382,1046689,270666,16354.515625,16.549924571673152,64
+lsf-join-data/enwiki-adj-d10-10k.txt,default,4G,2,4,24G,64,5,lsf-join,10000,0.5,16,1,42,65536,0.5,52352,35.08843159,18130985,314641,283296.640625,1.1106414792136223,64
+lsf-join-data/enwiki-adj-d10-10k.txt,default,4G,2,4,24G,64,5,lsf-join-sparse,10000,0.5,16,1,42,65536,0.5,52352,12.507896361,,,,,

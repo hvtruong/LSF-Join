@@ -1,9 +1,0 @@
-RESULT method=inverted-index
-RESULT records=10000
-RESULT threshold=0.5
-RESULT r=16
-RESULT m=1
-RESULT seed=42
-RESULT beta=1
-RESULT k=65536
-RESULT alpha=0.5

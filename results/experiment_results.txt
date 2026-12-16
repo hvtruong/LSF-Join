@@ -1,0 +1,1137 @@
+
+===== filtering/r8.csv =====
+
+# naive-filter
+RESULT method=naive-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=8
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=256
+RESULT alpha=0.5
+RESULT count=2474
+RESULT runtime=0.486407568
+Saved: results/filtering/r8.csv
+
+# fast-filter
+RESULT method=fast-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=8
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=256
+RESULT alpha=0.5
+RESULT count=2474
+RESULT runtime=0.413365663
+Saved: results/filtering/r8.csv
+
+===== filtering/r10.csv =====
+
+# naive-filter
+RESULT method=naive-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=10
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=1024
+RESULT alpha=0.5
+RESULT count=10053
+RESULT runtime=0.646024478
+Saved: results/filtering/r10.csv
+
+# fast-filter
+RESULT method=fast-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=10
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=1024
+RESULT alpha=0.5
+RESULT count=10053
+RESULT runtime=0.448378916
+Saved: results/filtering/r10.csv
+
+===== filtering/r12.csv =====
+
+# naive-filter
+RESULT method=naive-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=12
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=4096
+RESULT alpha=0.5
+RESULT count=40216
+RESULT runtime=1.333012017
+Saved: results/filtering/r12.csv
+
+# fast-filter
+RESULT method=fast-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=12
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=4096
+RESULT alpha=0.5
+RESULT count=40216
+RESULT runtime=0.487738461
+Saved: results/filtering/r12.csv
+
+===== filtering/r14.csv =====
+
+# naive-filter
+RESULT method=naive-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=14
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=16384
+RESULT alpha=0.5
+RESULT count=159984
+RESULT runtime=4.114985892
+Saved: results/filtering/r14.csv
+
+# fast-filter
+RESULT method=fast-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=14
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=16384
+RESULT alpha=0.5
+RESULT count=159984
+RESULT runtime=0.48551832
+Saved: results/filtering/r14.csv
+
+===== filtering/r16.csv =====
+
+# naive-filter
+RESULT method=naive-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=638912
+RESULT runtime=9.164514931
+Saved: results/filtering/r16.csv
+
+# fast-filter
+RESULT method=fast-filter
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=638912
+RESULT runtime=0.673698131
+Saved: results/filtering/r16.csv
+
+===== end_to_end/results.csv =====
+
+# exact
+RESULT method=exact
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=52357
+RESULT runtime=209.53323888
+Saved: results/end_to_end/results.csv
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=52357
+RESULT runtime=9.253501382
+RESULT raw_candidates=1046689
+RESULT max_workload=270666
+RESULT avg_workload=16354.515625
+RESULT imbalance_ratio=16.549924571673152
+RESULT partitions=64
+Saved: results/end_to_end/results.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=52352
+RESULT runtime=35.08843159
+RESULT raw_candidates=18130985
+RESULT max_workload=314641
+RESULT avg_workload=283296.640625
+RESULT imbalance_ratio=1.1106414792136223
+RESULT partitions=64
+Saved: results/end_to_end/results.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=52352
+RESULT runtime=12.507896361
+Saved: results/end_to_end/results.csv
+
+===== skew/zipf_0.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=4.182228349
+RESULT raw_candidates=5133612
+RESULT max_workload=197390
+RESULT avg_workload=80212.6875
+RESULT imbalance_ratio=2.460832645708324
+RESULT partitions=64
+Saved: results/skew/zipf_0.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19999
+RESULT runtime=30.238110726
+RESULT raw_candidates=18251460
+RESULT max_workload=300274
+RESULT avg_workload=285179.0625
+RESULT imbalance_ratio=1.0529314367179392
+RESULT partitions=64
+Saved: results/skew/zipf_0.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19999
+RESULT runtime=13.093918882
+Saved: results/skew/zipf_0.csv
+
+===== skew/zipf_0.5.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20002
+RESULT runtime=6.538300567
+RESULT raw_candidates=9342303
+RESULT max_workload=1155855
+RESULT avg_workload=145973.484375
+RESULT imbalance_ratio=7.918253133087205
+RESULT partitions=64
+Saved: results/skew/zipf_0.5.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20002
+RESULT runtime=32.360063141
+RESULT raw_candidates=19703453
+RESULT max_workload=323882
+RESULT avg_workload=307866.453125
+RESULT imbalance_ratio=1.0520210848321865
+RESULT partitions=64
+Saved: results/skew/zipf_0.5.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20002
+RESULT runtime=11.063421196
+Saved: results/skew/zipf_0.5.csv
+
+===== skew/zipf_1.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=120114
+RESULT runtime=11.034870848
+RESULT raw_candidates=71963035
+RESULT max_workload=24958200
+RESULT avg_workload=1124422.421875
+RESULT imbalance_ratio=22.19646239211562
+RESULT partitions=64
+Saved: results/skew/zipf_1.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=120060
+RESULT runtime=35.209797098
+RESULT raw_candidates=54976059
+RESULT max_workload=962460
+RESULT avg_workload=859000.921875
+RESULT imbalance_ratio=1.1204411724019723
+RESULT partitions=64
+Saved: results/skew/zipf_1.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=120060
+RESULT runtime=18.653168777
+Saved: results/skew/zipf_1.csv
+
+===== skew/zipf_1.2.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=1243699
+RESULT runtime=22.421385005
+RESULT raw_candidates=115679350
+RESULT max_workload=33587288
+RESULT avg_workload=1807489.84375
+RESULT imbalance_ratio=18.582283112759537
+RESULT partitions=64
+Saved: results/skew/zipf_1.2.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=1243086
+RESULT runtime=47.935067906
+RESULT raw_candidates=104981682
+RESULT max_workload=2009463
+RESULT avg_workload=1640338.78125
+RESULT imbalance_ratio=1.2250292579614033
+RESULT partitions=64
+Saved: results/skew/zipf_1.2.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=1243086
+RESULT runtime=31.232256853
+Saved: results/skew/zipf_1.2.csv
+
+===== skew/zipf_1.4.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=5650304
+RESULT runtime=45.160110435
+RESULT raw_candidates=155416648
+RESULT max_workload=35225457
+RESULT avg_workload=2428385.125
+RESULT imbalance_ratio=14.505712721329571
+RESULT partitions=64
+Saved: results/skew/zipf_1.4.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=5647248
+RESULT runtime=74.467633867
+RESULT raw_candidates=186137541
+RESULT max_workload=3738796
+RESULT avg_workload=2908399.078125
+RESULT imbalance_ratio=1.2855168426233803
+RESULT partitions=64
+Saved: results/skew/zipf_1.4.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=5647248
+RESULT runtime=70.722341382
+Saved: results/skew/zipf_1.4.csv
+
+===== skew/zipf_1.6.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=13596234
+RESULT runtime=72.959432327
+RESULT raw_candidates=190208748
+RESULT max_workload=35473363
+RESULT avg_workload=2972011.6875
+RESULT imbalance_ratio=11.935808714749545
+RESULT partitions=64
+Saved: results/skew/zipf_1.6.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=13588971
+RESULT runtime=139.35768621
+RESULT raw_candidates=298987665
+RESULT max_workload=6690725
+RESULT avg_workload=4671682.265625
+RESULT imbalance_ratio=1.432187511815914
+RESULT partitions=64
+Saved: results/skew/zipf_1.6.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=13588971
+RESULT runtime=166.67409987
+Saved: results/skew/zipf_1.6.csv
+
+===== skew/zipf_1.8.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=21658188
+RESULT runtime=113.729454609
+RESULT raw_candidates=215540096
+RESULT max_workload=35228569
+RESULT avg_workload=3367814.0
+RESULT imbalance_ratio=10.46036657606388
+RESULT partitions=64
+Saved: results/skew/zipf_1.8.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=21646868
+RESULT runtime=220.786484954
+RESULT raw_candidates=420451845
+RESULT max_workload=10116240
+RESULT avg_workload=6569560.078125
+RESULT imbalance_ratio=1.539865665234505
+RESULT partitions=64
+Saved: results/skew/zipf_1.8.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=21646868
+RESULT runtime=265.563639097
+Saved: results/skew/zipf_1.8.csv
+
+===== skew/zipf_2.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=30250605
+RESULT runtime=185.222686359
+RESULT raw_candidates=240407556
+RESULT max_workload=35276634
+RESULT avg_workload=3756368.0625
+RESULT imbalance_ratio=9.39115481045862
+RESULT partitions=64
+Saved: results/skew/zipf_2.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=30235787
+RESULT runtime=354.910104939
+RESULT raw_candidates=579827640
+RESULT max_workload=15741977
+RESULT avg_workload=9059806.875
+RESULT imbalance_ratio=1.7375620934524612
+RESULT partitions=64
+Saved: results/skew/zipf_2.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=30235787
+RESULT runtime=443.863064739
+Saved: results/skew/zipf_2.csv
+
+===== skew/hot_0.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=5.759397248
+RESULT raw_candidates=100000
+RESULT max_workload=2050
+RESULT avg_workload=1562.5
+RESULT imbalance_ratio=1.312
+RESULT partitions=64
+Saved: results/skew/hot_0.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19993
+RESULT runtime=32.512592618
+RESULT raw_candidates=15832371
+RESULT max_workload=256539
+RESULT avg_workload=247380.796875
+RESULT imbalance_ratio=1.0370206711300538
+RESULT partitions=64
+Saved: results/skew/hot_0.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19993
+RESULT runtime=13.06318544
+Saved: results/skew/hot_0.csv
+
+===== skew/hot_0.25.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=9.676831798
+RESULT raw_candidates=3218750
+RESULT max_workload=3125130
+RESULT avg_workload=50292.96875
+RESULT imbalance_ratio=62.13850718446602
+RESULT partitions=64
+Saved: results/skew/hot_0.25.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19993
+RESULT runtime=34.150008276
+RESULT raw_candidates=16788309
+RESULT max_workload=273408
+RESULT avg_workload=262317.328125
+RESULT imbalance_ratio=1.0422796006435193
+RESULT partitions=64
+Saved: results/skew/hot_0.25.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19993
+RESULT runtime=8.463440677
+Saved: results/skew/hot_0.25.csv
+
+===== skew/hot_0.5.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=11.261326151
+RESULT raw_candidates=12587500
+RESULT max_workload=12498850
+RESULT avg_workload=196679.6875
+RESULT imbalance_ratio=63.549267130089376
+RESULT partitions=64
+Saved: results/skew/hot_0.5.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19994
+RESULT runtime=26.475309032
+RESULT raw_candidates=19700226
+RESULT max_workload=323397
+RESULT avg_workload=307816.03125
+RESULT imbalance_ratio=1.050617794943063
+RESULT partitions=64
+Saved: results/skew/hot_0.5.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19994
+RESULT runtime=9.174512124
+Saved: results/skew/hot_0.5.csv
+
+===== skew/hot_0.75.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=12.272400123
+RESULT raw_candidates=28206250
+RESULT max_workload=28122520
+RESULT avg_workload=440722.65625
+RESULT imbalance_ratio=63.81001657434079
+RESULT partitions=64
+Saved: results/skew/hot_0.75.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19993
+RESULT runtime=31.920508003
+RESULT raw_candidates=24609262
+RESULT max_workload=403831
+RESULT avg_workload=384519.71875
+RESULT imbalance_ratio=1.0502218229868088
+RESULT partitions=64
+Saved: results/skew/hot_0.75.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19993
+RESULT runtime=14.561602593
+Saved: results/skew/hot_0.75.csv
+
+===== skew/hot_1.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=19.909747751
+RESULT raw_candidates=50075000
+RESULT max_workload=49996140
+RESULT avg_workload=782421.875
+RESULT imbalance_ratio=63.89921038442336
+RESULT partitions=64
+Saved: results/skew/hot_1.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19992
+RESULT runtime=44.604984143
+RESULT raw_candidates=31427901
+RESULT max_workload=515508
+RESULT avg_workload=491060.953125
+RESULT imbalance_ratio=1.0497841392589342
+RESULT partitions=64
+Saved: results/skew/hot_1.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19992
+RESULT runtime=9.790177806
+Saved: results/skew/hot_1.csv
+
+===== scalability/1000.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=1000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=2000
+RESULT runtime=2.301434433
+RESULT raw_candidates=507500
+RESULT max_workload=499610
+RESULT avg_workload=7929.6875
+RESULT imbalance_ratio=63.00500492610838
+RESULT partitions=64
+Saved: results/scalability/1000.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=1000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=1999
+RESULT runtime=8.146796603
+RESULT raw_candidates=331543
+RESULT max_workload=5528
+RESULT avg_workload=5180.359375
+RESULT imbalance_ratio=1.0671074340281652
+RESULT partitions=64
+Saved: results/scalability/1000.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=1000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=1999
+RESULT runtime=4.531991057
+Saved: results/scalability/1000.csv
+
+===== scalability/5000.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=5000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=10000
+RESULT runtime=7.731749541
+RESULT raw_candidates=12537500
+RESULT max_workload=12498330
+RESULT avg_workload=195898.4375
+RESULT imbalance_ratio=63.800049451645066
+RESULT partitions=64
+Saved: results/scalability/5000.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=5000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=9997
+RESULT runtime=27.254963141
+RESULT raw_candidates=7910424
+RESULT max_workload=129615
+RESULT avg_workload=123600.375
+RESULT imbalance_ratio=1.0486618669239474
+RESULT partitions=64
+Saved: results/scalability/5000.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=5000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=9997
+RESULT runtime=10.660388754
+Saved: results/scalability/5000.csv
+
+===== scalability/10000.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=20000
+RESULT runtime=18.610033933
+RESULT raw_candidates=50075000
+RESULT max_workload=49996140
+RESULT avg_workload=782421.875
+RESULT imbalance_ratio=63.89921038442336
+RESULT partitions=64
+Saved: results/scalability/10000.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19992
+RESULT runtime=44.946635439
+RESULT raw_candidates=31427901
+RESULT max_workload=515508
+RESULT avg_workload=491060.953125
+RESULT imbalance_ratio=1.0497841392589342
+RESULT partitions=64
+Saved: results/scalability/10000.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=19992
+RESULT runtime=12.07945039
+Saved: results/scalability/10000.csv
+
+===== scalability/20000.csv =====
+
+# inverted-index
+RESULT method=inverted-index
+RESULT records=20000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=40000
+RESULT runtime=45.78113541
+RESULT raw_candidates=200150000
+RESULT max_workload=199992280
+RESULT avg_workload=3127343.75
+RESULT imbalance_ratio=63.94956742443168
+RESULT partitions=64
+Saved: results/scalability/20000.csv
+
+# lsf-join_beta5
+RESULT method=lsf-join
+RESULT records=20000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=39983
+RESULT runtime=83.813414175
+RESULT raw_candidates=125431205
+RESULT max_workload=2050105
+RESULT avg_workload=1959862.578125
+RESULT imbalance_ratio=1.046045280359062
+RESULT partitions=64
+Saved: results/scalability/20000.csv
+
+# lsf-join-sparse_beta5
+RESULT method=lsf-join-sparse
+RESULT records=20000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=39983
+RESULT runtime=28.050820571
+Saved: results/scalability/20000.csv
+Finished selected experiments.
