@@ -94,7 +94,8 @@ object GF2Solver {
 
     val numAssignments = 1L << freeColumns.size
 
-    Iterator.iterate(0L)(_ + 1L)
+    Iterator
+      .iterate(0L)(_ + 1L)
       .takeWhile(_ < numAssignments)
       .map { combination =>
         val assignment = assignFreeVariables(combination, freeColumns)

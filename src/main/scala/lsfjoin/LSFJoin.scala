@@ -3,25 +3,66 @@ package lsfjoin
 import org.apache.spark.rdd.RDD
 import lsfjoin.filter._
 import lsfjoin.utils.Similarity._
+import scala.collection.mutable
 
 object LSFJoin {
 
+  def join(
+      input: RDD[(Long, Set[String])],
+      threshold: Double,
+      config: FilterConfig,
+      beta: Int = 1
+  ): RDD[(Long, Long, Double)] = {
+
+    require(threshold > 0)
+    require(beta > 0)
+
+    val buckets = generateBuckets(input, config, beta)
+    val candidates = generateCandidatesFromBuckets(buckets)
+
+    verifyCandidates(candidates, threshold)
+      .distinct()
+  }
+
+  def sparseJoin(
+      input: RDD[(Long, Set[String])],
+      threshold: Double,
+      config: FilterConfig,
+      beta: Int = 1
+  ): RDD[(Long, Long, Double)] = {
+    require(threshold > 0)
+    require(beta > 0)
+
+    val buckets = generateBuckets(input, config, beta)
+
+    sparseJoinFromBuckets(buckets, threshold).distinct()
+  }
+
   def generateBuckets(
       input: RDD[(Long, Set[String])],
-      config: FilterConfig
-  ): RDD[(Long, Iterable[(Long, Set[String])])] = {
+      config: FilterConfig,
+      beta: Int = 1
+  ): RDD[((Int, Long), Iterable[(Long, Set[String])])] = {
+
+    require(beta > 0)
+
+    val configs = (0 until beta).map { b =>
+      config.copy(seed = config.seed + b)
+    }
 
     input
       .flatMap { case (id, nodes) =>
-        FastFilter.filter(nodes, config).map { i =>
-          (i, (id, nodes))
+        configs.iterator.zipWithIndex.flatMap { case (filterConfig, b) =>
+          FastFilter.filter(nodes, filterConfig).iterator.map { i =>
+            ((b, i), (id, nodes))
+          }
         }
       }
       .groupByKey()
   }
 
   def generateCandidatesFromBuckets(
-      buckets: RDD[(Long, Iterable[(Long, Set[String])])]
+      buckets: RDD[((Int, Long), Iterable[(Long, Set[String])])]
   ): RDD[(Long, Long, Set[String], Set[String])] = {
 
     buckets.flatMap { case (_, records) =>
@@ -41,10 +82,13 @@ object LSFJoin {
 
   def generateCandidates(
       input: RDD[(Long, Set[String])],
-      config: FilterConfig
+      config: FilterConfig,
+      beta: Int = 1
   ): RDD[(Long, Long, Set[String], Set[String])] = {
 
-    generateCandidatesFromBuckets(generateBuckets(input, config))
+    generateCandidatesFromBuckets(
+      generateBuckets(input, config, beta)
+    )
   }
 
   def verifyCandidates(
@@ -61,18 +105,49 @@ object LSFJoin {
       .filter(_._3 >= threshold)
   }
 
-  def join(
-      input: RDD[(Long, Set[String])],
-      threshold: Double,
-      config: FilterConfig
+  def sparseJoinFromBuckets(
+      buckets: RDD[((Int, Long), Iterable[(Long, Set[String])])],
+      threshold: Double
   ): RDD[(Long, Long, Double)] = {
-
     require(threshold > 0)
 
-    val buckets = generateBuckets(input, config)
-    val candidates = generateCandidatesFromBuckets(buckets)
+    buckets.flatMap { case (_, records) =>
+      val index = mutable.Map.empty[String, mutable.ArrayBuffer[Long]]
+      val sizes = mutable.Map.empty[Long, Int]
+      val intersections = mutable.Map.empty[(Long, Long), Int]
 
-    verifyCandidates(candidates, threshold)
-      .distinct()
+      for ((id, nodes) <- records) {
+        sizes(id) = nodes.size
+
+        for (node <- nodes) {
+          index.getOrElseUpdate(
+            node,
+            mutable.ArrayBuffer.empty[Long]
+          ) += id
+        }
+      }
+
+      for (ids <- index.values) {
+        for {
+          i <- ids.indices
+          j <- i + 1 until ids.length
+        } {
+          val id1 = math.min(ids(i), ids(j))
+          val id2 = math.max(ids(i), ids(j))
+          val pair = (id1, id2)
+
+          intersections(pair) = intersections.getOrElse(pair, 0) + 1
+        }
+      }
+
+      intersections.iterator
+        .map { case ((id1, id2), count) =>
+          val score = count.toDouble /
+            math.sqrt(sizes(id1).toDouble * sizes(id2))
+
+          (id1, id2, score)
+        }
+        .filter(_._3 >= threshold)
+    }
   }
 }

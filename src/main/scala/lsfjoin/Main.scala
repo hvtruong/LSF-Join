@@ -25,6 +25,8 @@ object Main {
     val r = params.getOrElse("--r", "12").toInt
     val m = params.getOrElse("--m", "1").toInt
     val seed = params.getOrElse("--seed", "42").toLong
+    val beta = params.getOrElse("--beta", "1").toInt
+    require(beta > 0)
     val format = params.getOrElse("--format", "whitespace")
     val uniqueMetrics = params.getOrElse("--unique-metrics", "false").toBoolean
 
@@ -41,12 +43,13 @@ object Main {
         case "text"       => Parser.parseText _
         case "whitespace" => Parser.parseWhitespace _
         case "csv"        => Parser.parseCsv _
-        case "adjacency" => Parser.parseAdjacency _
-        case _ =>
+        case "adjacency"  => Parser.parseAdjacency _
+        case _            =>
           throw new IllegalArgumentException(s"Unknown format: $format")
       }
 
-      val input = DataLoader.load(sc, inputPath, parse)
+      val input = DataLoader
+        .load(sc, inputPath, parse)
         .persist(StorageLevel.MEMORY_AND_DISK)
 
       val numRecords = input.count()
@@ -57,6 +60,7 @@ object Main {
       println(s"RESULT r=$r")
       println(s"RESULT m=$m")
       println(s"RESULT seed=$seed")
+      println(s"RESULT beta=$beta")
       println(s"RESULT k=${config.k}")
       println(s"RESULT alpha=${config.alpha}")
 
@@ -65,16 +69,20 @@ object Main {
       method match {
 
         case "naive-filter" =>
-          val count = input.map { case (_, nodes) =>
-            NaiveFilter.filter(nodes, config).size.toLong
-          }.fold(0L)(_ + _)
+          val count = input
+            .map { case (_, nodes) =>
+              NaiveFilter.filter(nodes, config).size.toLong
+            }
+            .fold(0L)(_ + _)
 
           printResult(count, start)
 
         case "fast-filter" =>
-          val count = input.map { case (_, nodes) =>
-            FastFilter.filter(nodes, config).size.toLong
-          }.fold(0L)(_ + _)
+          val count = input
+            .map { case (_, nodes) =>
+              FastFilter.filter(nodes, config).size.toLong
+            }
+            .fold(0L)(_ + _)
 
           printResult(count, start)
 
@@ -94,14 +102,20 @@ object Main {
           )
 
         case "lsf-join" =>
-          runJoin[Long](
-            LSFJoin.generateBuckets(input, config),
+          runJoin[(Int, Long)](
+            LSFJoin.generateBuckets(input, config, beta),
             LSFJoin.generateCandidatesFromBuckets _,
-            candidates =>
-              LSFJoin.verifyCandidates(candidates, threshold),
+            candidates => LSFJoin.verifyCandidates(candidates, threshold),
             uniqueMetrics,
             start
           )
+
+        case "lsf-join-sparse" =>
+          val count = LSFJoin
+            .sparseJoin(input, threshold, config, beta)
+            .count()
+
+          printResult(count, start)
 
         case _ =>
           throw new IllegalArgumentException(s"Unknown method: $method")
@@ -157,16 +171,17 @@ object Main {
       buckets: RDD[(K, Iterable[Record])]
   ): Unit = {
 
-    val partitionWorkloads = buckets.mapPartitions { iter =>
+    val partitionWorkloads = buckets
+      .mapPartitions { iter =>
+        val workload = iter.map { case (_, records) =>
+          val n = records.size.toLong
+          n * (n - 1) / 2
+        }.sum
 
-      val workload = iter.map { case (_, records) =>
-        val n = records.size.toLong
-        n * (n - 1) / 2
-      }.sum
+        Iterator(workload)
 
-      Iterator(workload)
-
-    }.collect()
+      }
+      .collect()
 
     val rawCount = partitionWorkloads.sum
 
@@ -201,8 +216,11 @@ object Main {
 
     require(args.length % 2 == 0)
 
-    args.grouped(2).map {
-      case Array(key, value) => (key, value)
-    }.toMap
+    args
+      .grouped(2)
+      .map { case Array(key, value) =>
+        (key, value)
+      }
+      .toMap
   }
 }

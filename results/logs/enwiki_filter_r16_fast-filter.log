@@ -1,0 +1,133 @@
+26/12/15 20:30:38 INFO SparkContext: Running Spark version 3.5.5
+26/12/15 20:30:38 INFO SparkContext: OS info Linux, 6.17.0-20-generic, amd64
+26/12/15 20:30:38 INFO SparkContext: Java version 11.0.33.1
+26/12/15 20:30:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/15 20:30:38 INFO ResourceUtils: ==============================================================
+26/12/15 20:30:38 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 20:30:38 INFO ResourceUtils: ==============================================================
+26/12/15 20:30:38 INFO SparkContext: Submitted application: LSFJoin-fast-filter
+26/12/15 20:30:38 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 20:30:38 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 20:30:38 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 20:30:38 INFO SecurityManager: Changing view acls to: hvtruong
+26/12/15 20:30:38 INFO SecurityManager: Changing modify acls to: hvtruong
+26/12/15 20:30:38 INFO SecurityManager: Changing view acls groups to: 
+26/12/15 20:30:38 INFO SecurityManager: Changing modify acls groups to: 
+26/12/15 20:30:38 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hvtruong; groups with view permissions: EMPTY; users with modify permissions: hvtruong; groups with modify permissions: EMPTY
+26/12/15 20:30:38 INFO Utils: Successfully started service 'sparkDriver' on port 36437.
+26/12/15 20:30:38 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 20:30:38 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 20:30:38 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 20:30:38 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 20:30:38 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 20:30:38 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0bd457ae-ae04-4bbe-a181-03d245a893fb
+26/12/15 20:30:38 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/12/15 20:30:38 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 20:30:38 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 20:30:38 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 20:30:38 INFO SparkContext: Added JAR file:/u4/hvtruong/cs651/lsf-join/target/lsf-join-1.0.jar at spark://datasci-login.localnet:36437/jars/lsf-join-1.0.jar with timestamp 1797366638081
+26/12/15 20:30:38 INFO Executor: Starting executor ID driver on host datasci-login.localnet
+26/12/15 20:30:38 INFO Executor: OS info Linux, 6.17.0-20-generic, amd64
+26/12/15 20:30:38 INFO Executor: Java version 11.0.33.1
+26/12/15 20:30:38 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 20:30:38 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4a901445 for default.
+26/12/15 20:30:38 INFO Executor: Fetching spark://datasci-login.localnet:36437/jars/lsf-join-1.0.jar with timestamp 1797366638081
+26/12/15 20:30:39 INFO TransportClientFactory: Successfully created connection to datasci-login.localnet/192.168.100.12:36437 after 27 ms (0 ms spent in bootstraps)
+26/12/15 20:30:39 INFO Utils: Fetching spark://datasci-login.localnet:36437/jars/lsf-join-1.0.jar to /tmp/spark-153c6da3-43c7-4090-b1fa-5028f7950b31/userFiles-4d4b7158-872b-4cfd-bfb7-6bbbeff7d3f8/fetchFileTemp15206663685507528261.tmp
+26/12/15 20:30:39 INFO Executor: Adding file:/tmp/spark-153c6da3-43c7-4090-b1fa-5028f7950b31/userFiles-4d4b7158-872b-4cfd-bfb7-6bbbeff7d3f8/lsf-join-1.0.jar to class loader default
+26/12/15 20:30:39 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44387.
+26/12/15 20:30:39 INFO NettyBlockTransferService: Server created on datasci-login.localnet:44387
+26/12/15 20:30:39 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 20:30:39 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, datasci-login.localnet, 44387, None)
+26/12/15 20:30:39 INFO BlockManagerMasterEndpoint: Registering block manager datasci-login.localnet:44387 with 2.2 GiB RAM, BlockManagerId(driver, datasci-login.localnet, 44387, None)
+26/12/15 20:30:39 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, datasci-login.localnet, 44387, None)
+26/12/15 20:30:39 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, datasci-login.localnet, 44387, None)
+26/12/15 20:30:39 INFO SingleEventLogFileWriter: Logging events to hdfs://192.168.100.22:9871/sparkhistory/local-1797366638929.inprogress
+26/12/15 20:30:40 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 225.7 KiB, free 2.2 GiB)
+26/12/15 20:30:40 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 33.7 KiB, free 2.2 GiB)
+26/12/15 20:30:40 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on datasci-login.localnet:44387 (size: 33.7 KiB, free: 2.2 GiB)
+26/12/15 20:30:40 INFO SparkContext: Created broadcast 0 from textFile at DataLoader.scala:14
+26/12/15 20:30:40 INFO FileInputFormat: Total input files to process : 1
+26/12/15 20:30:40 INFO SparkContext: Starting job: count at Main.scala:55
+26/12/15 20:30:40 INFO DAGScheduler: Got job 0 (count at Main.scala:55) with 2 output partitions
+26/12/15 20:30:40 INFO DAGScheduler: Final stage: ResultStage 0 (count at Main.scala:55)
+26/12/15 20:30:40 INFO DAGScheduler: Parents of final stage: List()
+26/12/15 20:30:40 INFO DAGScheduler: Missing parents: List()
+26/12/15 20:30:40 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19), which has no missing parents
+26/12/15 20:30:40 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 6.3 KiB, free 2.2 GiB)
+26/12/15 20:30:40 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 3.3 KiB, free 2.2 GiB)
+26/12/15 20:30:40 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on datasci-login.localnet:44387 (size: 3.3 KiB, free: 2.2 GiB)
+26/12/15 20:30:40 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+26/12/15 20:30:40 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19) (first 15 tasks are for partitions Vector(0, 1))
+26/12/15 20:30:40 INFO TaskSchedulerImpl: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/15 20:30:40 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 20:30:40 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 20:30:40 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/12/15 20:30:40 INFO Executor: Running task 1.0 in stage 0.0 (TID 1)
+26/12/15 20:30:40 INFO HadoopRDD: Input split: file:/u4/hvtruong/cs651/lsf-join/data/enwiki-adj-d10-100k.txt:4184263+4184264
+26/12/15 20:30:40 INFO HadoopRDD: Input split: file:/u4/hvtruong/cs651/lsf-join/data/enwiki-adj-d10-100k.txt:0+4184263
+26/12/15 20:30:41 INFO MemoryStore: Block rdd_4_0 stored as values in memory (estimated size 43.7 MiB, free 2.1 GiB)
+26/12/15 20:30:41 INFO MemoryStore: Block rdd_4_1 stored as values in memory (estimated size 42.5 MiB, free 2.1 GiB)
+26/12/15 20:30:41 INFO BlockManagerInfo: Added rdd_4_0 in memory on datasci-login.localnet:44387 (size: 43.7 MiB, free: 2.2 GiB)
+26/12/15 20:30:41 INFO BlockManagerInfo: Added rdd_4_1 in memory on datasci-login.localnet:44387 (size: 42.5 MiB, free: 2.1 GiB)
+26/12/15 20:30:42 INFO Executor: Finished task 1.0 in stage 0.0 (TID 1). 1059 bytes result sent to driver
+26/12/15 20:30:42 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1059 bytes result sent to driver
+26/12/15 20:30:42 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 1301 ms on datasci-login.localnet (executor driver) (1/2)
+26/12/15 20:30:42 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1328 ms on datasci-login.localnet (executor driver) (2/2)
+26/12/15 20:30:42 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/15 20:30:42 INFO DAGScheduler: ResultStage 0 (count at Main.scala:55) finished in 1.456 s
+26/12/15 20:30:42 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/15 20:30:42 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/15 20:30:42 INFO DAGScheduler: Job 0 finished: count at Main.scala:55, took 1.515389 s
+RESULT method=fast-filter
+RESULT records=100000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+26/12/15 20:30:42 INFO SparkContext: Starting job: fold at Main.scala:85
+26/12/15 20:30:42 INFO DAGScheduler: Got job 1 (fold at Main.scala:85) with 2 output partitions
+26/12/15 20:30:42 INFO DAGScheduler: Final stage: ResultStage 1 (fold at Main.scala:85)
+26/12/15 20:30:42 INFO DAGScheduler: Parents of final stage: List()
+26/12/15 20:30:42 INFO DAGScheduler: Missing parents: List()
+26/12/15 20:30:42 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[5] at map at Main.scala:82), which has no missing parents
+26/12/15 20:30:42 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 7.0 KiB, free 2.1 GiB)
+26/12/15 20:30:42 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 3.6 KiB, free 2.1 GiB)
+26/12/15 20:30:42 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on datasci-login.localnet:44387 (size: 3.6 KiB, free: 2.1 GiB)
+26/12/15 20:30:42 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1585
+26/12/15 20:30:42 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 1 (MapPartitionsRDD[5] at map at Main.scala:82) (first 15 tasks are for partitions Vector(0, 1))
+26/12/15 20:30:42 INFO TaskSchedulerImpl: Adding task set 1.0 with 2 tasks resource profile 0
+26/12/15 20:30:42 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 2) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 20:30:42 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 3) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 20:30:42 INFO Executor: Running task 0.0 in stage 1.0 (TID 2)
+26/12/15 20:30:42 INFO Executor: Running task 1.0 in stage 1.0 (TID 3)
+26/12/15 20:30:42 INFO BlockManager: Found block rdd_4_0 locally
+26/12/15 20:30:42 INFO BlockManager: Found block rdd_4_1 locally
+26/12/15 20:30:42 INFO BlockManagerInfo: Removed broadcast_1_piece0 on datasci-login.localnet:44387 in memory (size: 3.3 KiB, free: 2.1 GiB)
+26/12/15 20:30:44 INFO Executor: Finished task 1.0 in stage 1.0 (TID 3). 1016 bytes result sent to driver
+26/12/15 20:30:44 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 2818 ms on datasci-login.localnet (executor driver) (1/2)
+26/12/15 20:30:44 INFO Executor: Finished task 0.0 in stage 1.0 (TID 2). 1016 bytes result sent to driver
+26/12/15 20:30:44 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 2880 ms on datasci-login.localnet (executor driver) (2/2)
+26/12/15 20:30:44 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/12/15 20:30:44 INFO DAGScheduler: ResultStage 1 (fold at Main.scala:85) finished in 2.906 s
+26/12/15 20:30:44 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/15 20:30:44 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished
+26/12/15 20:30:44 INFO DAGScheduler: Job 1 finished: fold at Main.scala:85, took 2.922111 s
+RESULT count=6401536
+RESULT runtime=2.944283405
+26/12/15 20:30:44 INFO MapPartitionsRDD: Removing RDD 4 from persistence list
+26/12/15 20:30:45 INFO BlockManager: Removing RDD 4
+26/12/15 20:30:45 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/15 20:30:45 INFO SparkUI: Stopped Spark web UI at http://datasci-login.localnet:4040
+26/12/15 20:30:45 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/15 20:30:45 INFO MemoryStore: MemoryStore cleared
+26/12/15 20:30:45 INFO BlockManager: BlockManager stopped
+26/12/15 20:30:45 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/15 20:30:45 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/15 20:30:45 INFO SparkContext: Successfully stopped SparkContext
+26/12/15 20:30:45 INFO ShutdownHookManager: Shutdown hook called
+26/12/15 20:30:45 INFO ShutdownHookManager: Deleting directory /tmp/spark-69ec5a08-59fe-4d2e-ac27-c5ca4d93a71d
+26/12/15 20:30:45 INFO ShutdownHookManager: Deleting directory /tmp/spark-153c6da3-43c7-4090-b1fa-5028f7950b31

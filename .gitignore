@@ -13,7 +13,6 @@ metals.sbt
 !pom.xml
 !src/**
 !scripts/**
-!results/**
 !report/**
 !figures/**
 !*.md

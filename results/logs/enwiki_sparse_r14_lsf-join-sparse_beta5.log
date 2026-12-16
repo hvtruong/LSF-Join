@@ -1,0 +1,698 @@
+26/12/15 19:48:47 INFO SparkContext: Running Spark version 3.5.5
+26/12/15 19:48:47 INFO SparkContext: OS info Linux, 6.17.0-20-generic, amd64
+26/12/15 19:48:47 INFO SparkContext: Java version 11.0.33.1
+26/12/15 19:48:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/15 19:48:47 INFO ResourceUtils: ==============================================================
+26/12/15 19:48:47 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 19:48:47 INFO ResourceUtils: ==============================================================
+26/12/15 19:48:47 INFO SparkContext: Submitted application: LSFJoin-lsf-join-sparse
+26/12/15 19:48:47 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 19:48:47 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 19:48:47 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 19:48:47 INFO SecurityManager: Changing view acls to: hvtruong
+26/12/15 19:48:47 INFO SecurityManager: Changing modify acls to: hvtruong
+26/12/15 19:48:47 INFO SecurityManager: Changing view acls groups to: 
+26/12/15 19:48:47 INFO SecurityManager: Changing modify acls groups to: 
+26/12/15 19:48:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hvtruong; groups with view permissions: EMPTY; users with modify permissions: hvtruong; groups with modify permissions: EMPTY
+26/12/15 19:48:48 INFO Utils: Successfully started service 'sparkDriver' on port 39345.
+26/12/15 19:48:48 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 19:48:48 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 19:48:48 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 19:48:48 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 19:48:48 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 19:48:48 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ad0a8378-70b7-4963-8e61-c167e6d65456
+26/12/15 19:48:48 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/12/15 19:48:48 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 19:48:48 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 19:48:48 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 19:48:48 INFO SparkContext: Added JAR file:/u4/hvtruong/cs651/lsf-join/target/lsf-join-1.0.jar at spark://datasci-login.localnet:39345/jars/lsf-join-1.0.jar with timestamp 1797364127831
+26/12/15 19:48:48 INFO Executor: Starting executor ID driver on host datasci-login.localnet
+26/12/15 19:48:48 INFO Executor: OS info Linux, 6.17.0-20-generic, amd64
+26/12/15 19:48:48 INFO Executor: Java version 11.0.33.1
+26/12/15 19:48:48 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 19:48:48 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@48df4071 for default.
+26/12/15 19:48:48 INFO Executor: Fetching spark://datasci-login.localnet:39345/jars/lsf-join-1.0.jar with timestamp 1797364127831
+26/12/15 19:48:48 INFO TransportClientFactory: Successfully created connection to datasci-login.localnet/192.168.100.12:39345 after 22 ms (0 ms spent in bootstraps)
+26/12/15 19:48:48 INFO Utils: Fetching spark://datasci-login.localnet:39345/jars/lsf-join-1.0.jar to /tmp/spark-8c3ef254-8675-44ad-9837-ebc85e0d5036/userFiles-f18206a7-e5c9-464c-bee3-ac0aef3bb302/fetchFileTemp4345875311369213440.tmp
+26/12/15 19:48:48 INFO Executor: Adding file:/tmp/spark-8c3ef254-8675-44ad-9837-ebc85e0d5036/userFiles-f18206a7-e5c9-464c-bee3-ac0aef3bb302/lsf-join-1.0.jar to class loader default
+26/12/15 19:48:48 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45507.
+26/12/15 19:48:48 INFO NettyBlockTransferService: Server created on datasci-login.localnet:45507
+26/12/15 19:48:48 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 19:48:48 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, datasci-login.localnet, 45507, None)
+26/12/15 19:48:48 INFO BlockManagerMasterEndpoint: Registering block manager datasci-login.localnet:45507 with 2.2 GiB RAM, BlockManagerId(driver, datasci-login.localnet, 45507, None)
+26/12/15 19:48:48 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, datasci-login.localnet, 45507, None)
+26/12/15 19:48:48 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, datasci-login.localnet, 45507, None)
+26/12/15 19:48:48 INFO SingleEventLogFileWriter: Logging events to hdfs://192.168.100.22:9871/sparkhistory/local-1797364128436.inprogress
+26/12/15 19:48:49 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 225.7 KiB, free 2.2 GiB)
+26/12/15 19:48:49 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 33.7 KiB, free 2.2 GiB)
+26/12/15 19:48:49 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on datasci-login.localnet:45507 (size: 33.7 KiB, free: 2.2 GiB)
+26/12/15 19:48:49 INFO SparkContext: Created broadcast 0 from textFile at DataLoader.scala:14
+26/12/15 19:48:49 INFO FileInputFormat: Total input files to process : 1
+26/12/15 19:48:49 INFO SparkContext: Starting job: count at Main.scala:55
+26/12/15 19:48:49 INFO DAGScheduler: Got job 0 (count at Main.scala:55) with 2 output partitions
+26/12/15 19:48:49 INFO DAGScheduler: Final stage: ResultStage 0 (count at Main.scala:55)
+26/12/15 19:48:49 INFO DAGScheduler: Parents of final stage: List()
+26/12/15 19:48:49 INFO DAGScheduler: Missing parents: List()
+26/12/15 19:48:49 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19), which has no missing parents
+26/12/15 19:48:49 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 6.3 KiB, free 2.2 GiB)
+26/12/15 19:48:49 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 3.3 KiB, free 2.2 GiB)
+26/12/15 19:48:49 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on datasci-login.localnet:45507 (size: 3.3 KiB, free: 2.2 GiB)
+26/12/15 19:48:49 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:48:49 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19) (first 15 tasks are for partitions Vector(0, 1))
+26/12/15 19:48:49 INFO TaskSchedulerImpl: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/15 19:48:49 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 19:48:49 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 19:48:49 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/12/15 19:48:49 INFO Executor: Running task 1.0 in stage 0.0 (TID 1)
+26/12/15 19:48:49 INFO HadoopRDD: Input split: file:/u4/hvtruong/cs651/lsf-join/data/enwiki-adj-d10-100k.txt:4184263+4184264
+26/12/15 19:48:49 INFO HadoopRDD: Input split: file:/u4/hvtruong/cs651/lsf-join/data/enwiki-adj-d10-100k.txt:0+4184263
+26/12/15 19:48:50 INFO MemoryStore: Block rdd_4_1 stored as values in memory (estimated size 42.5 MiB, free 2.2 GiB)
+26/12/15 19:48:50 INFO BlockManagerInfo: Added rdd_4_1 in memory on datasci-login.localnet:45507 (size: 42.5 MiB, free: 2.2 GiB)
+26/12/15 19:48:50 INFO Executor: Finished task 1.0 in stage 0.0 (TID 1). 1059 bytes result sent to driver
+26/12/15 19:48:50 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 934 ms on datasci-login.localnet (executor driver) (1/2)
+26/12/15 19:48:50 INFO MemoryStore: Block rdd_4_0 stored as values in memory (estimated size 43.7 MiB, free 2.1 GiB)
+26/12/15 19:48:50 INFO BlockManagerInfo: Added rdd_4_0 in memory on datasci-login.localnet:45507 (size: 43.7 MiB, free: 2.1 GiB)
+26/12/15 19:48:50 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1016 bytes result sent to driver
+26/12/15 19:48:50 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1005 ms on datasci-login.localnet (executor driver) (2/2)
+26/12/15 19:48:50 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/15 19:48:50 INFO DAGScheduler: ResultStage 0 (count at Main.scala:55) finished in 1.095 s
+26/12/15 19:48:50 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/15 19:48:50 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/15 19:48:50 INFO DAGScheduler: Job 0 finished: count at Main.scala:55, took 1.137014 s
+RESULT method=lsf-join-sparse
+RESULT records=100000
+RESULT threshold=0.5
+RESULT r=14
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=16384
+RESULT alpha=0.5
+26/12/15 19:48:50 INFO SparkContext: Starting job: count at Main.scala:115
+26/12/15 19:48:50 INFO DAGScheduler: Registering RDD 5 (flatMap at LSFJoin.scala:54) as input to shuffle 1
+26/12/15 19:48:50 INFO DAGScheduler: Registering RDD 8 (distinct at LSFJoin.scala:38) as input to shuffle 0
+26/12/15 19:48:50 INFO DAGScheduler: Got job 1 (count at Main.scala:115) with 16 output partitions
+26/12/15 19:48:50 INFO DAGScheduler: Final stage: ResultStage 3 (count at Main.scala:115)
+26/12/15 19:48:50 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+26/12/15 19:48:50 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 2)
+26/12/15 19:48:50 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[5] at flatMap at LSFJoin.scala:54), which has no missing parents
+26/12/15 19:48:50 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 9.0 KiB, free 2.1 GiB)
+26/12/15 19:48:50 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 4.6 KiB, free 2.1 GiB)
+26/12/15 19:48:50 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on datasci-login.localnet:45507 (size: 4.6 KiB, free: 2.1 GiB)
+26/12/15 19:48:50 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:48:50 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[5] at flatMap at LSFJoin.scala:54) (first 15 tasks are for partitions Vector(0, 1))
+26/12/15 19:48:50 INFO TaskSchedulerImpl: Adding task set 1.0 with 2 tasks resource profile 0
+26/12/15 19:48:50 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 2) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9250 bytes) 
+26/12/15 19:48:50 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 3) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9250 bytes) 
+26/12/15 19:48:50 INFO Executor: Running task 0.0 in stage 1.0 (TID 2)
+26/12/15 19:48:50 INFO Executor: Running task 1.0 in stage 1.0 (TID 3)
+26/12/15 19:48:50 INFO BlockManager: Found block rdd_4_0 locally
+26/12/15 19:48:50 INFO BlockManager: Found block rdd_4_1 locally
+26/12/15 19:48:51 INFO BlockManagerInfo: Removed broadcast_1_piece0 on datasci-login.localnet:45507 in memory (size: 3.3 KiB, free: 2.1 GiB)
+26/12/15 19:49:01 INFO Executor: Finished task 1.0 in stage 1.0 (TID 3). 1241 bytes result sent to driver
+26/12/15 19:49:01 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 10191 ms on datasci-login.localnet (executor driver) (1/2)
+26/12/15 19:49:01 INFO Executor: Finished task 0.0 in stage 1.0 (TID 2). 1198 bytes result sent to driver
+26/12/15 19:49:01 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 10466 ms on datasci-login.localnet (executor driver) (2/2)
+26/12/15 19:49:01 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/12/15 19:49:01 INFO DAGScheduler: ShuffleMapStage 1 (flatMap at LSFJoin.scala:54) finished in 10.499 s
+26/12/15 19:49:01 INFO DAGScheduler: looking for newly runnable stages
+26/12/15 19:49:01 INFO DAGScheduler: running: Set()
+26/12/15 19:49:01 INFO DAGScheduler: waiting: Set(ShuffleMapStage 2, ResultStage 3)
+26/12/15 19:49:01 INFO DAGScheduler: failed: Set()
+26/12/15 19:49:01 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[8] at distinct at LSFJoin.scala:38), which has no missing parents
+26/12/15 19:49:01 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 10.5 KiB, free 2.1 GiB)
+26/12/15 19:49:01 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 5.2 KiB, free 2.1 GiB)
+26/12/15 19:49:01 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on datasci-login.localnet:45507 (size: 5.2 KiB, free: 2.1 GiB)
+26/12/15 19:49:01 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:49:01 INFO DAGScheduler: Submitting 16 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[8] at distinct at LSFJoin.scala:38) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/15 19:49:01 INFO TaskSchedulerImpl: Adding task set 2.0 with 16 tasks resource profile 0
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 4) (datasci-login.localnet, executor driver, partition 0, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 5) (datasci-login.localnet, executor driver, partition 1, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 6) (datasci-login.localnet, executor driver, partition 2, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 7) (datasci-login.localnet, executor driver, partition 3, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 4.0 in stage 2.0 (TID 8) (datasci-login.localnet, executor driver, partition 4, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 5.0 in stage 2.0 (TID 9) (datasci-login.localnet, executor driver, partition 5, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 6.0 in stage 2.0 (TID 10) (datasci-login.localnet, executor driver, partition 6, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 7.0 in stage 2.0 (TID 11) (datasci-login.localnet, executor driver, partition 7, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 8.0 in stage 2.0 (TID 12) (datasci-login.localnet, executor driver, partition 8, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 9.0 in stage 2.0 (TID 13) (datasci-login.localnet, executor driver, partition 9, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 10.0 in stage 2.0 (TID 14) (datasci-login.localnet, executor driver, partition 10, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 11.0 in stage 2.0 (TID 15) (datasci-login.localnet, executor driver, partition 11, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 12.0 in stage 2.0 (TID 16) (datasci-login.localnet, executor driver, partition 12, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 13.0 in stage 2.0 (TID 17) (datasci-login.localnet, executor driver, partition 13, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet, executor driver, partition 14, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO TaskSetManager: Starting task 15.0 in stage 2.0 (TID 19) (datasci-login.localnet, executor driver, partition 15, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:49:01 INFO Executor: Running task 0.0 in stage 2.0 (TID 4)
+26/12/15 19:49:01 INFO Executor: Running task 1.0 in stage 2.0 (TID 5)
+26/12/15 19:49:01 INFO Executor: Running task 2.0 in stage 2.0 (TID 6)
+26/12/15 19:49:01 INFO Executor: Running task 3.0 in stage 2.0 (TID 7)
+26/12/15 19:49:01 INFO Executor: Running task 4.0 in stage 2.0 (TID 8)
+26/12/15 19:49:01 INFO Executor: Running task 5.0 in stage 2.0 (TID 9)
+26/12/15 19:49:01 INFO Executor: Running task 6.0 in stage 2.0 (TID 10)
+26/12/15 19:49:01 INFO Executor: Running task 8.0 in stage 2.0 (TID 12)
+26/12/15 19:49:01 INFO Executor: Running task 7.0 in stage 2.0 (TID 11)
+26/12/15 19:49:01 INFO Executor: Running task 9.0 in stage 2.0 (TID 13)
+26/12/15 19:49:01 INFO Executor: Running task 14.0 in stage 2.0 (TID 18)
+26/12/15 19:49:01 INFO Executor: Running task 12.0 in stage 2.0 (TID 16)
+26/12/15 19:49:01 INFO Executor: Running task 15.0 in stage 2.0 (TID 19)
+26/12/15 19:49:01 INFO Executor: Running task 10.0 in stage 2.0 (TID 14)
+26/12/15 19:49:01 INFO Executor: Running task 11.0 in stage 2.0 (TID 15)
+26/12/15 19:49:01 INFO Executor: Running task 13.0 in stage 2.0 (TID 17)
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Getting 2 (14.2 MiB) non-empty blocks including 2 (14.2 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:01 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 109 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 108 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 105 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 111 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 110 spilling in-memory map of 141.9 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 103 spilling in-memory map of 141.9 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 88 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 106 spilling in-memory map of 144.2 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 104 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 102 spilling in-memory map of 141.9 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 114 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 112 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 101 spilling in-memory map of 141.9 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 107 spilling in-memory map of 143.2 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 113 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO ExternalAppendOnlyMap: Thread 89 spilling in-memory map of 142.0 MiB to disk (1 time so far)
+26/12/15 19:49:03 INFO BlockManagerInfo: Removed broadcast_2_piece0 on datasci-login.localnet:45507 in memory (size: 4.6 KiB, free: 2.1 GiB)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 105 spilling in-memory map of 162.5 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 108 spilling in-memory map of 160.7 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 109 spilling in-memory map of 161.2 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 114 spilling in-memory map of 142.0 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 104 spilling in-memory map of 166.9 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 103 spilling in-memory map of 160.9 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 110 spilling in-memory map of 142.0 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 113 spilling in-memory map of 96.9 MiB to disk (2 times so far)
+26/12/15 19:49:05 INFO ExternalAppendOnlyMap: Thread 89 spilling in-memory map of 84.5 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 102 spilling in-memory map of 142.0 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 101 spilling in-memory map of 142.0 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 112 spilling in-memory map of 141.9 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 107 spilling in-memory map of 142.0 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 106 spilling in-memory map of 142.0 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 111 spilling in-memory map of 144.8 MiB to disk (2 times so far)
+26/12/15 19:49:06 INFO ExternalAppendOnlyMap: Thread 88 spilling in-memory map of 141.9 MiB to disk (2 times so far)
+Exception in thread "RemoteBlock-temp-file-clean-thread" java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:06 ERROR Utils: uncaught error in thread Spark Context Cleaner, stopping SparkContext
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR Utils: throw uncaught fatal error in thread Spark Context Cleaner
+java.lang.OutOfMemoryError: Java heap space
+Exception in thread "Spark Context Cleaner" java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR Executor: Exception in task 7.0 in stage 2.0 (TID 11)
+java.lang.OutOfMemoryError: Java heap space
+	at scala.collection.immutable.Range$.apply(Range.scala:456)
+	at scala.runtime.RichInt$.until$extension0(RichInt.scala:60)
+	at scala.collection.SeqLike.indices(SeqLike.scala:680)
+	at scala.collection.SeqLike.indices$(SeqLike.scala:680)
+	at scala.collection.AbstractSeq.indices(Seq.scala:45)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6(LSFJoin.scala:132)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6$adapted(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$2322/0x0000000840cd2840.apply(Unknown Source)
+	at scala.collection.mutable.HashMap$$anon$2.$anonfun$foreach$3(HashMap.scala:158)
+	at scala.collection.mutable.HashMap$$anon$2$$Lambda$280/0x00000008402bf040.apply(Unknown Source)
+	at scala.collection.mutable.HashTable.foreachEntry(HashTable.scala:237)
+	at scala.collection.mutable.HashTable.foreachEntry$(HashTable.scala:230)
+	at scala.collection.mutable.HashMap.foreachEntry(HashMap.scala:44)
+	at scala.collection.mutable.HashMap$$anon$2.foreach(HashMap.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$1(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$1924/0x0000000840beb040.apply(Unknown Source)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.collection.ExternalSorter.insertAll(ExternalSorter.scala:197)
+	at org.apache.spark.shuffle.sort.SortShuffleWriter.write(SortShuffleWriter.scala:63)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$1459/0x0000000840a4d440.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+26/12/15 19:51:34 WARN NettyRpcEnv: Ignored failure: java.util.concurrent.TimeoutException: Cannot receive any reply from datasci-login.localnet:39345 in 10000 milliseconds
+26/12/15 19:51:34 ERROR Executor: Exception in task 11.0 in stage 2.0 (TID 15)
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR Executor: Exception in task 14.0 in stage 2.0 (TID 18)
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR Executor: Exception in task 6.0 in stage 2.0 (TID 10)
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.lang.Long.valueOf(Long.java:1180)
+	at scala.runtime.BoxesRunTime.boxToLong(BoxesRunTime.java:71)
+	at scala.Tuple2$mcJJ$sp._2(Tuple2.scala:24)
+	at scala.Tuple2.equals(Tuple2.scala:24)
+	at scala.runtime.BoxesRunTime.equals2(BoxesRunTime.java:137)
+	at scala.runtime.BoxesRunTime.equals(BoxesRunTime.java:123)
+	at scala.collection.mutable.HashTable.elemEquals(HashTable.scala:365)
+	at scala.collection.mutable.HashTable.elemEquals$(HashTable.scala:365)
+	at scala.collection.mutable.HashMap.elemEquals(HashMap.scala:44)
+	at scala.collection.mutable.HashTable.findEntry0(HashTable.scala:140)
+	at scala.collection.mutable.HashTable.findOrAddEntry(HashTable.scala:169)
+	at scala.collection.mutable.HashTable.findOrAddEntry$(HashTable.scala:167)
+	at scala.collection.mutable.HashMap.findOrAddEntry(HashMap.scala:44)
+	at scala.collection.mutable.HashMap.put(HashMap.scala:126)
+	at scala.collection.mutable.HashMap.update(HashMap.scala:131)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$8(LSFJoin.scala:139)
+	at lsfjoin.LSFJoin$$$Lambda$2324/0x0000000840cd1840.apply$mcVI$sp(Unknown Source)
+	at scala.collection.immutable.Range.foreach$mVc$sp(Range.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$7(LSFJoin.scala:133)
+	at lsfjoin.LSFJoin$$$Lambda$2323/0x0000000840cd2040.apply$mcVI$sp(Unknown Source)
+	at scala.collection.immutable.Range.foreach$mVc$sp(Range.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6(LSFJoin.scala:132)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6$adapted(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$2322/0x0000000840cd2840.apply(Unknown Source)
+	at scala.collection.mutable.HashMap$$anon$2.$anonfun$foreach$3(HashMap.scala:158)
+	at scala.collection.mutable.HashMap$$anon$2$$Lambda$280/0x00000008402bf040.apply(Unknown Source)
+	at scala.collection.mutable.HashTable.foreachEntry(HashTable.scala:237)
+	at scala.collection.mutable.HashTable.foreachEntry$(HashTable.scala:230)
+	at scala.collection.mutable.HashMap.foreachEntry(HashMap.scala:44)
+	at scala.collection.mutable.HashMap$$anon$2.foreach(HashMap.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$1(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$1924/0x0000000840beb040.apply(Unknown Source)
+26/12/15 19:51:34 ERROR Executor: Exception in task 3.0 in stage 2.0 (TID 7)
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR Executor: Exception in task 1.0 in stage 2.0 (TID 5)
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/15 19:51:34 ERROR Executor: Exception in task 10.0 in stage 2.0 (TID 14)
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 14.0 in stage 2.0 (TID 18),5,main]
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: Uncaught exception in thread Thread[Executor task launch worker for task 11.0 in stage 2.0 (TID 15),5,main]
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 10.0 in stage 2.0 (TID 14),5,main]
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 7.0 in stage 2.0 (TID 11),5,main]
+java.lang.OutOfMemoryError: Java heap space
+	at scala.collection.immutable.Range$.apply(Range.scala:456)
+	at scala.runtime.RichInt$.until$extension0(RichInt.scala:60)
+	at scala.collection.SeqLike.indices(SeqLike.scala:680)
+	at scala.collection.SeqLike.indices$(SeqLike.scala:680)
+	at scala.collection.AbstractSeq.indices(Seq.scala:45)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6(LSFJoin.scala:132)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6$adapted(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$2322/0x0000000840cd2840.apply(Unknown Source)
+	at scala.collection.mutable.HashMap$$anon$2.$anonfun$foreach$3(HashMap.scala:158)
+	at scala.collection.mutable.HashMap$$anon$2$$Lambda$280/0x00000008402bf040.apply(Unknown Source)
+	at scala.collection.mutable.HashTable.foreachEntry(HashTable.scala:237)
+	at scala.collection.mutable.HashTable.foreachEntry$(HashTable.scala:230)
+	at scala.collection.mutable.HashMap.foreachEntry(HashMap.scala:44)
+	at scala.collection.mutable.HashMap$$anon$2.foreach(HashMap.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$1(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$1924/0x0000000840beb040.apply(Unknown Source)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.util.collection.ExternalSorter.insertAll(ExternalSorter.scala:197)
+	at org.apache.spark.shuffle.sort.SortShuffleWriter.write(SortShuffleWriter.scala:63)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda$1459/0x0000000840a4d440.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 1.0 in stage 2.0 (TID 5),5,main]
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 3.0 in stage 2.0 (TID 7),5,main]
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR SparkUncaughtExceptionHandler: [Container in shutdown] Uncaught exception in thread Thread[Executor task launch worker for task 6.0 in stage 2.0 (TID 10),5,main]
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.lang.Long.valueOf(Long.java:1180)
+	at scala.runtime.BoxesRunTime.boxToLong(BoxesRunTime.java:71)
+	at scala.Tuple2$mcJJ$sp._2(Tuple2.scala:24)
+	at scala.Tuple2.equals(Tuple2.scala:24)
+	at scala.runtime.BoxesRunTime.equals2(BoxesRunTime.java:137)
+	at scala.runtime.BoxesRunTime.equals(BoxesRunTime.java:123)
+	at scala.collection.mutable.HashTable.elemEquals(HashTable.scala:365)
+	at scala.collection.mutable.HashTable.elemEquals$(HashTable.scala:365)
+	at scala.collection.mutable.HashMap.elemEquals(HashMap.scala:44)
+	at scala.collection.mutable.HashTable.findEntry0(HashTable.scala:140)
+	at scala.collection.mutable.HashTable.findOrAddEntry(HashTable.scala:169)
+	at scala.collection.mutable.HashTable.findOrAddEntry$(HashTable.scala:167)
+	at scala.collection.mutable.HashMap.findOrAddEntry(HashMap.scala:44)
+	at scala.collection.mutable.HashMap.put(HashMap.scala:126)
+	at scala.collection.mutable.HashMap.update(HashMap.scala:131)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$8(LSFJoin.scala:139)
+	at lsfjoin.LSFJoin$$$Lambda$2324/0x0000000840cd1840.apply$mcVI$sp(Unknown Source)
+	at scala.collection.immutable.Range.foreach$mVc$sp(Range.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$7(LSFJoin.scala:133)
+	at lsfjoin.LSFJoin$$$Lambda$2323/0x0000000840cd2040.apply$mcVI$sp(Unknown Source)
+	at scala.collection.immutable.Range.foreach$mVc$sp(Range.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6(LSFJoin.scala:132)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$6$adapted(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$2322/0x0000000840cd2840.apply(Unknown Source)
+	at scala.collection.mutable.HashMap$$anon$2.$anonfun$foreach$3(HashMap.scala:158)
+	at scala.collection.mutable.HashMap$$anon$2$$Lambda$280/0x00000008402bf040.apply(Unknown Source)
+	at scala.collection.mutable.HashTable.foreachEntry(HashTable.scala:237)
+	at scala.collection.mutable.HashTable.foreachEntry$(HashTable.scala:230)
+	at scala.collection.mutable.HashMap.foreachEntry(HashMap.scala:44)
+	at scala.collection.mutable.HashMap$$anon$2.foreach(HashMap.scala:158)
+	at lsfjoin.LSFJoin$.$anonfun$sparseJoinFromBuckets$1(LSFJoin.scala:130)
+	at lsfjoin.LSFJoin$$$Lambda$1924/0x0000000840beb040.apply(Unknown Source)
+26/12/15 19:51:34 INFO AsyncEventQueue: Process of event SparkListenerExecutorMetricsUpdate(driver,WrappedArray((4,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(297693739),None,false,true,None), AccumulableInfo(78,None,Some(33991936),None,false,true,None), AccumulableInfo(79,None,Some(148848725),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14073847),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(496087),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (5,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(237502772),None,false,true,None), AccumulableInfo(78,None,Some(31116738),None,false,true,None), AccumulableInfo(79,None,Some(148845712),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(13989077),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(489600),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (6,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(297692189),None,false,true,None), AccumulableInfo(78,None,Some(33964640),None,false,true,None), AccumulableInfo(79,None,Some(148848132),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14097217),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(498827),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (7,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(297699204),None,false,true,None), AccumulableInfo(78,None,Some(37663452),None,false,true,None), AccumulableInfo(79,None,Some(148857846),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14024242),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(491932),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (8,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(317607774),None,false,true,None), AccumulableInfo(78,None,Some(34677803),None,false,true,None), AccumulableInfo(79,None,Some(168762682),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14183212),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(505697),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (9,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(323857449),None,false,true,None), AccumulableInfo(78,None,Some(36683358),None,false,true,None), AccumulableInfo(79,None,Some(175002055),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14215783),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(508341),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (10,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(319221852),None,false,true,None), AccumulableInfo(78,None,Some(31625135),None,false,true,None), AccumulableInfo(79,None,Some(170368223),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14143037),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(502641),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (11,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(300086335),None,false,true,None), AccumulableInfo(78,None,Some(33666193),None,false,true,None), AccumulableInfo(79,None,Some(151231838),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14106486),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(498552),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (12,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(298980212),None,false,true,None), AccumulableInfo(78,None,Some(37408638),None,false,true,None), AccumulableInfo(79,None,Some(150125789),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14035719),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(493076),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (13,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(317355789),None,false,true,None), AccumulableInfo(78,None,Some(33470818),None,false,true,None), AccumulableInfo(79,None,Some(168492915),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14108091),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(499077),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (14,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(317923237),None,false,true,None), AccumulableInfo(78,None,Some(34070306),None,false,true,None), AccumulableInfo(79,None,Some(169062856),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14115019),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(499240),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (15,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(297704076),None,false,true,None), AccumulableInfo(78,None,Some(30849087),None,false,true,None), AccumulableInfo(79,None,Some(148863135),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14165263),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(504113),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (16,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(300656172),None,false,true,None), AccumulableInfo(78,None,Some(36032807),None,false,true,None), AccumulableInfo(79,None,Some(151808030),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14055659),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(495028),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (17,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(297694780),None,false,true,None), AccumulableInfo(78,None,Some(30902229),None,false,true,None), AccumulableInfo(79,None,Some(148852093),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14232386),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(509448),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (18,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(250453858),None,false,true,None), AccumulableInfo(78,None,Some(29639400),None,false,true,None), AccumulableInfo(79,None,Some(148847431),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14093885),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(497863),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None))), (19,2,0,Vector(AccumulableInfo(75,None,Some(30980),None,false,true,None), AccumulableInfo(77,None,Some(297692180),None,false,true,None), AccumulableInfo(78,None,Some(31152968),None,false,true,None), AccumulableInfo(79,None,Some(148846570),None,false,true,None), AccumulableInfo(81,None,Some(0),None,false,true,None), AccumulableInfo(82,None,Some(2),None,false,true,None), AccumulableInfo(83,None,Some(0),None,false,true,None), AccumulableInfo(84,None,Some(0),None,false,true,None), AccumulableInfo(85,None,Some(14254501),None,false,true,None), AccumulableInfo(86,None,Some(0),None,false,true,None), AccumulableInfo(87,None,Some(511262),None,false,true,None), AccumulableInfo(88,None,Some(0),None,false,true,None), AccumulableInfo(89,None,Some(0),None,false,true,None), AccumulableInfo(90,None,Some(0),None,false,true,None), AccumulableInfo(91,None,Some(0),None,false,true,None), AccumulableInfo(92,None,Some(0),None,false,true,None), AccumulableInfo(93,None,Some(0),None,false,true,None), AccumulableInfo(94,None,Some(0),None,false,true,None), AccumulableInfo(95,None,Some(0),None,false,true,None), AccumulableInfo(96,None,Some(0),None,false,true,None), AccumulableInfo(97,None,Some(0),None,false,true,None)))),Map((2,0) -> org.apache.spark.executor.ExecutorMetrics@3becbdcf)) by listener AppStatusListener took 89.598677997s.
+26/12/15 19:51:34 ERROR Utils: uncaught error in thread spark-listener-group-appStatus, stopping SparkContext
+java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 ERROR Utils: throw uncaught fatal error in thread spark-listener-group-appStatus
+java.lang.OutOfMemoryError: Java heap space
+Exception in thread "spark-listener-group-appStatus" java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/15 19:51:34 INFO SparkContext: SparkContext already stopped.
+26/12/15 19:51:34 WARN TaskSetManager: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+26/12/15 19:51:34 ERROR TaskSetManager: Task 14 in stage 2.0 failed 1 times; aborting job
+26/12/15 19:51:34 INFO DiskBlockManager: Shutdown hook called
+26/12/15 19:51:34 INFO SparkUI: Stopped Spark web UI at http://datasci-login.localnet:4040
+26/12/15 19:51:34 INFO TaskSchedulerImpl: Cancelling stage 2
+26/12/15 19:51:34 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO TaskSchedulerImpl: Stage 2 was cancelled
+26/12/15 19:51:34 INFO DAGScheduler: ShuffleMapStage 2 (distinct at LSFJoin.scala:38) failed in 153.005 s due to Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO TaskSetManager: Lost task 11.0 in stage 2.0 (TID 15) on datasci-login.localnet, executor driver: java.lang.OutOfMemoryError (Java heap space) [duplicate 1]
+26/12/15 19:51:34 INFO TaskSetManager: Lost task 10.0 in stage 2.0 (TID 14) on datasci-login.localnet, executor driver: java.lang.OutOfMemoryError (Java heap space) [duplicate 2]
+26/12/15 19:51:34 INFO ShutdownHookManager: Shutdown hook called
+26/12/15 19:51:34 INFO TaskSetManager: Lost task 1.0 in stage 2.0 (TID 5) on datasci-login.localnet, executor driver: java.lang.OutOfMemoryError (Java heap space) [duplicate 3]
+26/12/15 19:51:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-8c3ef254-8675-44ad-9837-ebc85e0d5036/userFiles-f18206a7-e5c9-464c-bee3-ac0aef3bb302
+26/12/15 19:51:34 INFO TaskSetManager: Lost task 3.0 in stage 2.0 (TID 7) on datasci-login.localnet, executor driver: java.lang.OutOfMemoryError (Java heap space) [duplicate 4]
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 11.0 in stage 2.0 (TID 15), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 5.0 in stage 2.0 (TID 9), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 12.0 in stage 2.0 (TID 16), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 13.0 in stage 2.0 (TID 17), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 0.0 in stage 2.0 (TID 4), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 8.0 in stage 2.0 (TID 12), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 15.0 in stage 2.0 (TID 19), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 9.0 in stage 2.0 (TID 13), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 2.0 in stage 2.0 (TID 6), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor is trying to kill task 4.0 in stage 2.0 (TID 8), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-8c3ef254-8675-44ad-9837-ebc85e0d5036
+26/12/15 19:51:34 INFO TaskSetManager: Lost task 7.0 in stage 2.0 (TID 11) on datasci-login.localnet, executor driver: java.lang.OutOfMemoryError (Java heap space) [duplicate 5]
+26/12/15 19:51:34 INFO DAGScheduler: Job 1 failed: count at Main.scala:115, took 163.579989 s
+26/12/15 19:51:34 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/15 19:51:34 INFO SparkContext: SparkContext already stopped.
+Exception in thread "main" org.apache.spark.SparkException: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2414)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2433)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2458)
+	at org.apache.spark.rdd.RDD.count(RDD.scala:1296)
+	at lsfjoin.Main$.main(Main.scala:115)
+	at lsfjoin.Main.main(Main.scala)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.spark.deploy.JavaMainApplication.start(SparkApplication.scala:52)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:1034)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:199)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:222)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1125)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1134)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+26/12/15 19:51:34 INFO TaskSetManager: Lost task 6.0 in stage 2.0 (TID 10) on datasci-login.localnet, executor driver: java.lang.OutOfMemoryError (Java heap space) [duplicate 6]
+26/12/15 19:51:34 INFO Executor: Executor killed task 12.0 in stage 2.0 (TID 16), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 9.0 in stage 2.0 (TID 13), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-562ba38a-08c8-48f0-b0c7-9d4a173fd4dd
+26/12/15 19:51:34 INFO Executor: Executor killed task 5.0 in stage 2.0 (TID 9), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 4.0 in stage 2.0 (TID 8), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 15.0 in stage 2.0 (TID 19), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 13.0 in stage 2.0 (TID 17), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 2.0 in stage 2.0 (TID 6), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 0.0 in stage 2.0 (TID 4), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 INFO Executor: Executor killed task 8.0 in stage 2.0 (TID 12), reason: Stage cancelled: Job aborted due to stage failure: Task 14 in stage 2.0 failed 1 times, most recent failure: Lost task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet executor driver): java.lang.OutOfMemoryError: Java heap space
+
+Driver stacktrace:
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@784e6c79 rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@71debf1 rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@2342a5ff rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@1c198383 rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@6f761006 rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@569d50ba rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@39755226 rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@45aaef7e rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR TaskSchedulerImpl: Exception in statusUpdate
+java.util.concurrent.RejectedExecutionException: Task org.apache.spark.scheduler.TaskResultGetter$$Lambda$2367/0x0000000840c53840@54c5b3f2 rejected from java.util.concurrent.ThreadPoolExecutor@3d4cfd14[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 11]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2055)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:825)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1355)
+	at org.apache.spark.scheduler.TaskResultGetter.enqueueFailedTask(TaskResultGetter.scala:139)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.liftedTree2$1(TaskSchedulerImpl.scala:838)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.statusUpdate(TaskSchedulerImpl.scala:811)
+	at org.apache.spark.scheduler.local.LocalEndpoint$$anonfun$receive$1.applyOrElse(LocalSchedulerBackend.scala:71)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:115)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+26/12/15 19:51:34 ERROR Utils: Uncaught exception in thread stop-spark-context
+java.io.IOException: Filesystem closed
+	at org.apache.hadoop.hdfs.DFSClient.checkOpen(DFSClient.java:494)
+	at org.apache.hadoop.hdfs.DFSClient.getFileInfo(DFSClient.java:1737)
+	at org.apache.hadoop.hdfs.DistributedFileSystem$29.doCall(DistributedFileSystem.java:1753)
+	at org.apache.hadoop.hdfs.DistributedFileSystem$29.doCall(DistributedFileSystem.java:1750)
+	at org.apache.hadoop.fs.FileSystemLinkResolver.resolve(FileSystemLinkResolver.java:81)
+	at org.apache.hadoop.hdfs.DistributedFileSystem.getFileStatus(DistributedFileSystem.java:1765)
+	at org.apache.hadoop.fs.FileSystem.exists(FileSystem.java:1760)
+	at org.apache.spark.deploy.history.EventLogFileWriter.renameFile(EventLogFileWriters.scala:131)
+	at org.apache.spark.deploy.history.SingleEventLogFileWriter.stop(EventLogFileWriters.scala:238)
+	at org.apache.spark.scheduler.EventLoggingListener.stop(EventLoggingListener.scala:280)
+	at org.apache.spark.SparkContext.$anonfun$stop$19(SparkContext.scala:2280)
+	at org.apache.spark.SparkContext.$anonfun$stop$19$adapted(SparkContext.scala:2280)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.SparkContext.$anonfun$stop$18(SparkContext.scala:2280)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2280)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.SparkContext$$anon$3.run(SparkContext.scala:2198)
+26/12/15 19:51:34 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/15 19:51:34 INFO MemoryStore: MemoryStore cleared
+26/12/15 19:51:34 INFO BlockManager: BlockManager stopped
+26/12/15 19:51:34 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/15 19:51:34 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/15 19:51:34 INFO SparkContext: Successfully stopped SparkContext

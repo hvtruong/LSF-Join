@@ -1,0 +1,16 @@
+RESULT method=inverted-index
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=1243699
+RESULT runtime=23.021864895
+RESULT raw_candidates=115679350
+RESULT max_workload=33587288
+RESULT avg_workload=1807489.84375
+RESULT imbalance_ratio=18.582283112759537
+RESULT partitions=64

@@ -34,8 +34,8 @@ case class FilterConfig(
     ByteBuffer.wrap(digest.digest(nodeBytes))
   }
 
-  /** Generate the pseudorandom binary matrix A'_u (m x r)
-    * and vector b'_u (m x 1) for node u.
+  /** Generate the pseudorandom binary matrix A'_u (m x r) and vector b'_u (m x
+    * 1) for node u.
     */
   def generateConstraints(node: String): Seq[(Long, Int)] = {
 

@@ -1,0 +1,525 @@
+26/12/15 19:20:05 INFO SparkContext: Running Spark version 3.5.5
+26/12/15 19:20:05 INFO SparkContext: OS info Linux, 6.17.0-20-generic, amd64
+26/12/15 19:20:05 INFO SparkContext: Java version 11.0.33.1
+26/12/15 19:20:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/15 19:20:06 INFO ResourceUtils: ==============================================================
+26/12/15 19:20:06 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 19:20:06 INFO ResourceUtils: ==============================================================
+26/12/15 19:20:06 INFO SparkContext: Submitted application: LSFJoin-lsf-join
+26/12/15 19:20:06 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 19:20:06 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 19:20:06 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 19:20:06 INFO SecurityManager: Changing view acls to: hvtruong
+26/12/15 19:20:06 INFO SecurityManager: Changing modify acls to: hvtruong
+26/12/15 19:20:06 INFO SecurityManager: Changing view acls groups to: 
+26/12/15 19:20:06 INFO SecurityManager: Changing modify acls groups to: 
+26/12/15 19:20:06 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hvtruong; groups with view permissions: EMPTY; users with modify permissions: hvtruong; groups with modify permissions: EMPTY
+26/12/15 19:20:06 INFO Utils: Successfully started service 'sparkDriver' on port 44209.
+26/12/15 19:20:06 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 19:20:06 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 19:20:06 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 19:20:06 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 19:20:06 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 19:20:06 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-53f30fd0-a6c4-46b4-a7c3-f51a500722e0
+26/12/15 19:20:06 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/12/15 19:20:06 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 19:20:06 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 19:20:06 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 19:20:06 INFO SparkContext: Added JAR file:/u4/hvtruong/cs651/lsf-join/target/lsf-join-1.0.jar at spark://datasci-login.localnet:44209/jars/lsf-join-1.0.jar with timestamp 1797362405933
+26/12/15 19:20:06 INFO Executor: Starting executor ID driver on host datasci-login.localnet
+26/12/15 19:20:06 INFO Executor: OS info Linux, 6.17.0-20-generic, amd64
+26/12/15 19:20:06 INFO Executor: Java version 11.0.33.1
+26/12/15 19:20:06 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 19:20:06 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@48df4071 for default.
+26/12/15 19:20:06 INFO Executor: Fetching spark://datasci-login.localnet:44209/jars/lsf-join-1.0.jar with timestamp 1797362405933
+26/12/15 19:20:06 INFO TransportClientFactory: Successfully created connection to datasci-login.localnet/192.168.100.12:44209 after 27 ms (0 ms spent in bootstraps)
+26/12/15 19:20:06 INFO Utils: Fetching spark://datasci-login.localnet:44209/jars/lsf-join-1.0.jar to /tmp/spark-822e7e84-c83f-4120-bf83-2c646c1c925d/userFiles-c94ff80b-cc65-4ee5-8d0d-ce6853fe428a/fetchFileTemp944854489585383565.tmp
+26/12/15 19:20:06 INFO Executor: Adding file:/tmp/spark-822e7e84-c83f-4120-bf83-2c646c1c925d/userFiles-c94ff80b-cc65-4ee5-8d0d-ce6853fe428a/lsf-join-1.0.jar to class loader default
+26/12/15 19:20:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39573.
+26/12/15 19:20:06 INFO NettyBlockTransferService: Server created on datasci-login.localnet:39573
+26/12/15 19:20:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 19:20:06 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, datasci-login.localnet, 39573, None)
+26/12/15 19:20:06 INFO BlockManagerMasterEndpoint: Registering block manager datasci-login.localnet:39573 with 2.2 GiB RAM, BlockManagerId(driver, datasci-login.localnet, 39573, None)
+26/12/15 19:20:06 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, datasci-login.localnet, 39573, None)
+26/12/15 19:20:06 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, datasci-login.localnet, 39573, None)
+26/12/15 19:20:07 INFO SingleEventLogFileWriter: Logging events to hdfs://192.168.100.22:9871/sparkhistory/local-1797362406533.inprogress
+26/12/15 19:20:07 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 225.7 KiB, free 2.2 GiB)
+26/12/15 19:20:07 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 33.7 KiB, free 2.2 GiB)
+26/12/15 19:20:07 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on datasci-login.localnet:39573 (size: 33.7 KiB, free: 2.2 GiB)
+26/12/15 19:20:07 INFO SparkContext: Created broadcast 0 from textFile at DataLoader.scala:14
+26/12/15 19:20:07 INFO FileInputFormat: Total input files to process : 1
+26/12/15 19:20:07 INFO SparkContext: Starting job: count at Main.scala:55
+26/12/15 19:20:07 INFO DAGScheduler: Got job 0 (count at Main.scala:55) with 2 output partitions
+26/12/15 19:20:07 INFO DAGScheduler: Final stage: ResultStage 0 (count at Main.scala:55)
+26/12/15 19:20:07 INFO DAGScheduler: Parents of final stage: List()
+26/12/15 19:20:07 INFO DAGScheduler: Missing parents: List()
+26/12/15 19:20:07 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19), which has no missing parents
+26/12/15 19:20:07 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 6.3 KiB, free 2.2 GiB)
+26/12/15 19:20:07 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 3.3 KiB, free 2.2 GiB)
+26/12/15 19:20:07 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on datasci-login.localnet:39573 (size: 3.3 KiB, free: 2.2 GiB)
+26/12/15 19:20:07 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:20:07 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 0 (MapPartitionsRDD[4] at filter at DataLoader.scala:19) (first 15 tasks are for partitions Vector(0, 1))
+26/12/15 19:20:07 INFO TaskSchedulerImpl: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/15 19:20:07 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 19:20:07 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9261 bytes) 
+26/12/15 19:20:07 INFO Executor: Running task 1.0 in stage 0.0 (TID 1)
+26/12/15 19:20:07 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/12/15 19:20:07 INFO HadoopRDD: Input split: file:/u4/hvtruong/cs651/lsf-join/data/enwiki-adj-d10-100k.txt:4184263+4184264
+26/12/15 19:20:07 INFO HadoopRDD: Input split: file:/u4/hvtruong/cs651/lsf-join/data/enwiki-adj-d10-100k.txt:0+4184263
+26/12/15 19:20:08 INFO MemoryStore: Block rdd_4_0 stored as values in memory (estimated size 43.7 MiB, free 2.2 GiB)
+26/12/15 19:20:08 INFO BlockManagerInfo: Added rdd_4_0 in memory on datasci-login.localnet:39573 (size: 43.7 MiB, free: 2.2 GiB)
+26/12/15 19:20:08 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1059 bytes result sent to driver
+26/12/15 19:20:08 INFO MemoryStore: Block rdd_4_1 stored as values in memory (estimated size 42.5 MiB, free 2.1 GiB)
+26/12/15 19:20:08 INFO BlockManagerInfo: Added rdd_4_1 in memory on datasci-login.localnet:39573 (size: 42.5 MiB, free: 2.1 GiB)
+26/12/15 19:20:08 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1069 ms on datasci-login.localnet (executor driver) (1/2)
+26/12/15 19:20:08 INFO Executor: Finished task 1.0 in stage 0.0 (TID 1). 1016 bytes result sent to driver
+26/12/15 19:20:08 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 1058 ms on datasci-login.localnet (executor driver) (2/2)
+26/12/15 19:20:08 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/15 19:20:08 INFO DAGScheduler: ResultStage 0 (count at Main.scala:55) finished in 1.170 s
+26/12/15 19:20:08 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/15 19:20:08 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/15 19:20:08 INFO DAGScheduler: Job 0 finished: count at Main.scala:55, took 1.247064 s
+RESULT method=lsf-join
+RESULT records=100000
+RESULT threshold=0.5
+RESULT r=14
+RESULT m=1
+RESULT seed=42
+RESULT beta=1
+RESULT k=16384
+RESULT alpha=0.5
+26/12/15 19:20:08 INFO SparkContext: Starting job: count at Main.scala:138
+26/12/15 19:20:08 INFO DAGScheduler: Registering RDD 5 (flatMap at LSFJoin.scala:39) as input to shuffle 1
+26/12/15 19:20:08 INFO DAGScheduler: Registering RDD 10 (distinct at Main.scala:138) as input to shuffle 0
+26/12/15 19:20:08 INFO DAGScheduler: Got job 1 (count at Main.scala:138) with 16 output partitions
+26/12/15 19:20:08 INFO DAGScheduler: Final stage: ResultStage 3 (count at Main.scala:138)
+26/12/15 19:20:08 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+26/12/15 19:20:08 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 2)
+26/12/15 19:20:08 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[5] at flatMap at LSFJoin.scala:39), which has no missing parents
+26/12/15 19:20:08 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 8.9 KiB, free 2.1 GiB)
+26/12/15 19:20:08 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 2.1 GiB)
+26/12/15 19:20:08 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on datasci-login.localnet:39573 (size: 4.5 KiB, free: 2.1 GiB)
+26/12/15 19:20:08 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:20:08 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[5] at flatMap at LSFJoin.scala:39) (first 15 tasks are for partitions Vector(0, 1))
+26/12/15 19:20:08 INFO TaskSchedulerImpl: Adding task set 1.0 with 2 tasks resource profile 0
+26/12/15 19:20:08 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 2) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9250 bytes) 
+26/12/15 19:20:08 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 3) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9250 bytes) 
+26/12/15 19:20:08 INFO Executor: Running task 0.0 in stage 1.0 (TID 2)
+26/12/15 19:20:08 INFO Executor: Running task 1.0 in stage 1.0 (TID 3)
+26/12/15 19:20:09 INFO BlockManager: Found block rdd_4_0 locally
+26/12/15 19:20:09 INFO BlockManager: Found block rdd_4_1 locally
+26/12/15 19:20:09 INFO BlockManagerInfo: Removed broadcast_1_piece0 on datasci-login.localnet:39573 in memory (size: 3.3 KiB, free: 2.1 GiB)
+26/12/15 19:20:11 INFO Executor: Finished task 0.0 in stage 1.0 (TID 2). 1241 bytes result sent to driver
+26/12/15 19:20:11 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 2655 ms on datasci-login.localnet (executor driver) (1/2)
+26/12/15 19:20:12 INFO Executor: Finished task 1.0 in stage 1.0 (TID 3). 1198 bytes result sent to driver
+26/12/15 19:20:12 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 3) in 3856 ms on datasci-login.localnet (executor driver) (2/2)
+26/12/15 19:20:12 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/12/15 19:20:12 INFO DAGScheduler: ShuffleMapStage 1 (flatMap at LSFJoin.scala:39) finished in 3.884 s
+26/12/15 19:20:12 INFO DAGScheduler: looking for newly runnable stages
+26/12/15 19:20:12 INFO DAGScheduler: running: Set()
+26/12/15 19:20:12 INFO DAGScheduler: waiting: Set(ShuffleMapStage 2, ResultStage 3)
+26/12/15 19:20:12 INFO DAGScheduler: failed: Set()
+26/12/15 19:20:12 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[10] at distinct at Main.scala:138), which has no missing parents
+26/12/15 19:20:12 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 10.9 KiB, free 2.1 GiB)
+26/12/15 19:20:12 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 5.3 KiB, free 2.1 GiB)
+26/12/15 19:20:12 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on datasci-login.localnet:39573 (size: 5.3 KiB, free: 2.1 GiB)
+26/12/15 19:20:12 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:20:12 INFO DAGScheduler: Submitting 16 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[10] at distinct at Main.scala:138) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/15 19:20:12 INFO TaskSchedulerImpl: Adding task set 2.0 with 16 tasks resource profile 0
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 4) (datasci-login.localnet, executor driver, partition 0, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 5) (datasci-login.localnet, executor driver, partition 1, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 6) (datasci-login.localnet, executor driver, partition 2, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 7) (datasci-login.localnet, executor driver, partition 3, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 4.0 in stage 2.0 (TID 8) (datasci-login.localnet, executor driver, partition 4, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 5.0 in stage 2.0 (TID 9) (datasci-login.localnet, executor driver, partition 5, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 6.0 in stage 2.0 (TID 10) (datasci-login.localnet, executor driver, partition 6, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 7.0 in stage 2.0 (TID 11) (datasci-login.localnet, executor driver, partition 7, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 8.0 in stage 2.0 (TID 12) (datasci-login.localnet, executor driver, partition 8, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 9.0 in stage 2.0 (TID 13) (datasci-login.localnet, executor driver, partition 9, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 10.0 in stage 2.0 (TID 14) (datasci-login.localnet, executor driver, partition 10, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 11.0 in stage 2.0 (TID 15) (datasci-login.localnet, executor driver, partition 11, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 12.0 in stage 2.0 (TID 16) (datasci-login.localnet, executor driver, partition 12, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 13.0 in stage 2.0 (TID 17) (datasci-login.localnet, executor driver, partition 13, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 14.0 in stage 2.0 (TID 18) (datasci-login.localnet, executor driver, partition 14, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO TaskSetManager: Starting task 15.0 in stage 2.0 (TID 19) (datasci-login.localnet, executor driver, partition 15, NODE_LOCAL, 8991 bytes) 
+26/12/15 19:20:12 INFO Executor: Running task 0.0 in stage 2.0 (TID 4)
+26/12/15 19:20:12 INFO Executor: Running task 1.0 in stage 2.0 (TID 5)
+26/12/15 19:20:12 INFO Executor: Running task 2.0 in stage 2.0 (TID 6)
+26/12/15 19:20:12 INFO Executor: Running task 3.0 in stage 2.0 (TID 7)
+26/12/15 19:20:12 INFO Executor: Running task 4.0 in stage 2.0 (TID 8)
+26/12/15 19:20:12 INFO Executor: Running task 5.0 in stage 2.0 (TID 9)
+26/12/15 19:20:12 INFO Executor: Running task 6.0 in stage 2.0 (TID 10)
+26/12/15 19:20:12 INFO Executor: Running task 7.0 in stage 2.0 (TID 11)
+26/12/15 19:20:12 INFO Executor: Running task 8.0 in stage 2.0 (TID 12)
+26/12/15 19:20:12 INFO Executor: Running task 9.0 in stage 2.0 (TID 13)
+26/12/15 19:20:12 INFO Executor: Running task 10.0 in stage 2.0 (TID 14)
+26/12/15 19:20:12 INFO Executor: Running task 11.0 in stage 2.0 (TID 15)
+26/12/15 19:20:12 INFO Executor: Running task 12.0 in stage 2.0 (TID 16)
+26/12/15 19:20:12 INFO Executor: Running task 13.0 in stage 2.0 (TID 17)
+26/12/15 19:20:12 INFO Executor: Running task 14.0 in stage 2.0 (TID 18)
+26/12/15 19:20:12 INFO Executor: Running task 15.0 in stage 2.0 (TID 19)
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (5.7 MiB) non-empty blocks including 2 (5.7 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (5.7 MiB) non-empty blocks including 2 (5.7 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (5.7 MiB) non-empty blocks including 2 (5.7 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Getting 2 (6.0 MiB) non-empty blocks including 2 (6.0 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 11 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 11 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 11 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:20:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+26/12/15 19:20:13 INFO BlockManagerInfo: Removed broadcast_2_piece0 on datasci-login.localnet:39573 in memory (size: 4.5 KiB, free: 2.1 GiB)
+26/12/15 19:20:38 INFO MemoryStore: 3 blocks selected for dropping (43.9 MiB bytes)
+26/12/15 19:20:38 INFO BlockManager: Dropping block broadcast_0_piece0 from memory
+26/12/15 19:20:38 INFO BlockManager: Writing block broadcast_0_piece0 to disk
+26/12/15 19:20:38 INFO BlockManagerInfo: Updated broadcast_0_piece0 on disk on datasci-login.localnet:39573 (current size: 33.7 KiB, original size: 0.0 B)
+26/12/15 19:20:38 INFO BlockManager: Dropping block broadcast_0 from memory
+26/12/15 19:20:38 INFO BlockManager: Writing block broadcast_0 to disk
+26/12/15 19:20:38 INFO BlockManager: Dropping block rdd_4_0 from memory
+26/12/15 19:20:38 INFO BlockManager: Writing block rdd_4_0 to disk
+26/12/15 19:20:38 INFO BlockManagerInfo: Updated rdd_4_0 on disk on datasci-login.localnet:39573 (current size: 6.3 MiB, original size: 0.0 B)
+26/12/15 19:20:38 INFO MemoryStore: After dropping 3 blocks, free memory is 654.0 MiB
+26/12/15 19:20:38 INFO MemoryStore: 1 blocks selected for dropping (42.5 MiB bytes)
+26/12/15 19:20:38 INFO BlockManager: Dropping block rdd_4_1 from memory
+26/12/15 19:20:38 INFO BlockManager: Writing block rdd_4_1 to disk
+26/12/15 19:20:38 INFO BlockManagerInfo: Updated rdd_4_1 on disk on datasci-login.localnet:39573 (current size: 6.2 MiB, original size: 0.0 B)
+26/12/15 19:20:38 INFO MemoryStore: After dropping 1 blocks, free memory is 696.5 MiB
+26/12/15 19:20:38 INFO MemoryStore: Will not store rdd_6_6
+26/12/15 19:20:38 WARN MemoryStore: Not enough space to cache rdd_6_6 in memory! (computed 32.6 MiB so far)
+26/12/15 19:20:38 INFO MemoryStore: Memory use = 16.2 KiB (blocks) + 686.1 MiB (scratch space shared across 16 tasks(s)) = 686.1 MiB. Storage limit = 696.5 MiB.
+26/12/15 19:20:38 WARN BlockManager: Persisting block rdd_6_6 to disk instead.
+26/12/15 19:20:38 INFO MemoryStore: Will not store rdd_6_0
+26/12/15 19:20:38 WARN MemoryStore: Not enough space to cache rdd_6_0 in memory! (computed 34.0 MiB so far)
+26/12/15 19:20:38 INFO MemoryStore: Memory use = 16.2 KiB (blocks) + 686.1 MiB (scratch space shared across 16 tasks(s)) = 686.1 MiB. Storage limit = 696.5 MiB.
+26/12/15 19:20:38 WARN BlockManager: Persisting block rdd_6_0 to disk instead.
+26/12/15 19:20:38 INFO MemoryStore: Will not store rdd_6_3
+26/12/15 19:20:38 WARN MemoryStore: Not enough space to cache rdd_6_3 in memory! (computed 31.5 MiB so far)
+26/12/15 19:20:38 INFO MemoryStore: Memory use = 16.2 KiB (blocks) + 686.1 MiB (scratch space shared across 16 tasks(s)) = 686.1 MiB. Storage limit = 696.5 MiB.
+26/12/15 19:20:38 WARN BlockManager: Persisting block rdd_6_3 to disk instead.
+26/12/15 19:20:39 INFO BlockManagerInfo: Added rdd_6_0 on disk on datasci-login.localnet:39573 (size: 11.9 MiB)
+26/12/15 19:20:39 INFO BlockManagerInfo: Added rdd_6_3 on disk on datasci-login.localnet:39573 (size: 11.6 MiB)
+26/12/15 19:20:39 INFO BlockManagerInfo: Added rdd_6_6 on disk on datasci-login.localnet:39573 (size: 12.3 MiB)
+26/12/15 19:20:53 INFO MemoryStore: Will not store rdd_6_15
+26/12/15 19:20:53 WARN MemoryStore: Not enough space to cache rdd_6_15 in memory! (computed 69.9 MiB so far)
+26/12/15 19:20:53 INFO MemoryStore: Memory use = 16.2 KiB (blocks) + 1008.8 MiB (scratch space shared across 16 tasks(s)) = 1008.8 MiB. Storage limit = 1044.8 MiB.
+26/12/15 19:20:53 WARN BlockManager: Persisting block rdd_6_15 to disk instead.
+26/12/15 19:20:54 INFO MemoryStore: Will not store rdd_6_11
+26/12/15 19:20:54 WARN MemoryStore: Not enough space to cache rdd_6_11 in memory! (computed 74.8 MiB so far)
+26/12/15 19:20:54 INFO MemoryStore: Memory use = 16.2 KiB (blocks) + 1008.8 MiB (scratch space shared across 16 tasks(s)) = 1008.8 MiB. Storage limit = 1044.8 MiB.
+26/12/15 19:20:54 WARN BlockManager: Persisting block rdd_6_11 to disk instead.
+26/12/15 19:20:54 INFO BlockManagerInfo: Added rdd_6_15 on disk on datasci-login.localnet:39573 (size: 12.4 MiB)
+26/12/15 19:20:54 INFO BlockManagerInfo: Added rdd_6_11 on disk on datasci-login.localnet:39573 (size: 12.0 MiB)
+26/12/15 19:20:54 INFO MemoryStore: Block rdd_6_1 stored as values in memory (estimated size 67.8 MiB, free 1267.6 MiB)
+26/12/15 19:20:54 INFO BlockManagerInfo: Added rdd_6_1 in memory on datasci-login.localnet:39573 (size: 67.8 MiB, free: 2.2 GiB)
+26/12/15 19:20:55 INFO MemoryStore: Block rdd_6_7 stored as values in memory (estimated size 68.0 MiB, free 1350.1 MiB)
+26/12/15 19:20:55 INFO BlockManagerInfo: Added rdd_6_7 in memory on datasci-login.localnet:39573 (size: 68.0 MiB, free: 2.1 GiB)
+26/12/15 19:20:55 INFO MemoryStore: Block rdd_6_10 stored as values in memory (estimated size 75.6 MiB, free 1274.5 MiB)
+26/12/15 19:20:55 INFO BlockManagerInfo: Added rdd_6_10 in memory on datasci-login.localnet:39573 (size: 75.6 MiB, free: 2.0 GiB)
+26/12/15 19:20:56 INFO MemoryStore: Block rdd_6_14 stored as values in memory (estimated size 76.2 MiB, free 1273.4 MiB)
+26/12/15 19:20:56 INFO BlockManagerInfo: Added rdd_6_14 in memory on datasci-login.localnet:39573 (size: 76.2 MiB, free: 1990.0 MiB)
+26/12/15 19:20:57 INFO MemoryStore: Block rdd_6_4 stored as values in memory (estimated size 66.1 MiB, free 1362.7 MiB)
+26/12/15 19:20:57 INFO BlockManagerInfo: Added rdd_6_4 in memory on datasci-login.localnet:39573 (size: 66.1 MiB, free: 1923.9 MiB)
+26/12/15 19:20:57 INFO MemoryStore: Block rdd_6_12 stored as values in memory (estimated size 72.4 MiB, free 1290.3 MiB)
+26/12/15 19:20:57 INFO BlockManagerInfo: Added rdd_6_12 in memory on datasci-login.localnet:39573 (size: 72.4 MiB, free: 1851.4 MiB)
+26/12/15 19:20:58 INFO MemoryStore: Block rdd_6_2 stored as values in memory (estimated size 75.3 MiB, free 1351.3 MiB)
+26/12/15 19:20:58 INFO BlockManagerInfo: Added rdd_6_2 in memory on datasci-login.localnet:39573 (size: 75.3 MiB, free: 1776.1 MiB)
+26/12/15 19:20:59 INFO Executor: Finished task 1.0 in stage 2.0 (TID 5). 2015 bytes result sent to driver
+26/12/15 19:20:59 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 5) in 46262 ms on datasci-login.localnet (executor driver) (1/16)
+26/12/15 19:20:59 INFO Executor: Finished task 7.0 in stage 2.0 (TID 11). 1972 bytes result sent to driver
+26/12/15 19:20:59 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 11) in 46271 ms on datasci-login.localnet (executor driver) (2/16)
+26/12/15 19:20:59 INFO MemoryStore: Block rdd_6_9 stored as values in memory (estimated size 75.5 MiB, free 1564.7 MiB)
+26/12/15 19:20:59 INFO BlockManagerInfo: Added rdd_6_9 in memory on datasci-login.localnet:39573 (size: 75.5 MiB, free: 1700.6 MiB)
+26/12/15 19:20:59 INFO MemoryStore: Block rdd_6_8 stored as values in memory (estimated size 73.4 MiB, free 1491.2 MiB)
+26/12/15 19:20:59 INFO BlockManagerInfo: Added rdd_6_8 in memory on datasci-login.localnet:39573 (size: 73.4 MiB, free: 1627.2 MiB)
+26/12/15 19:20:59 INFO MemoryStore: Block rdd_6_5 stored as values in memory (estimated size 75.8 MiB, free 1415.4 MiB)
+26/12/15 19:20:59 INFO BlockManagerInfo: Added rdd_6_5 in memory on datasci-login.localnet:39573 (size: 75.8 MiB, free: 1551.4 MiB)
+26/12/15 19:21:00 INFO Executor: Finished task 10.0 in stage 2.0 (TID 14). 1972 bytes result sent to driver
+26/12/15 19:21:00 INFO TaskSetManager: Finished task 10.0 in stage 2.0 (TID 14) in 47172 ms on datasci-login.localnet (executor driver) (3/16)
+26/12/15 19:21:00 INFO Executor: Finished task 14.0 in stage 2.0 (TID 18). 1972 bytes result sent to driver
+26/12/15 19:21:00 INFO TaskSetManager: Finished task 14.0 in stage 2.0 (TID 18) in 47760 ms on datasci-login.localnet (executor driver) (4/16)
+26/12/15 19:21:00 INFO Executor: Finished task 4.0 in stage 2.0 (TID 8). 2015 bytes result sent to driver
+26/12/15 19:21:00 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 8) in 47939 ms on datasci-login.localnet (executor driver) (5/16)
+26/12/15 19:21:00 INFO Executor: Finished task 12.0 in stage 2.0 (TID 16). 1972 bytes result sent to driver
+26/12/15 19:21:00 INFO TaskSetManager: Finished task 12.0 in stage 2.0 (TID 16) in 48033 ms on datasci-login.localnet (executor driver) (6/16)
+26/12/15 19:21:01 INFO Executor: Finished task 2.0 in stage 2.0 (TID 6). 1972 bytes result sent to driver
+26/12/15 19:21:01 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 6) in 48115 ms on datasci-login.localnet (executor driver) (7/16)
+26/12/15 19:21:01 INFO MemoryStore: Block rdd_6_13 stored as values in memory (estimated size 74.9 MiB, free 1476.4 MiB)
+26/12/15 19:21:01 INFO BlockManagerInfo: Added rdd_6_13 in memory on datasci-login.localnet:39573 (size: 74.9 MiB, free: 1476.5 MiB)
+26/12/15 19:21:01 INFO Executor: Finished task 9.0 in stage 2.0 (TID 13). 2015 bytes result sent to driver
+26/12/15 19:21:01 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 13) in 48700 ms on datasci-login.localnet (executor driver) (8/16)
+26/12/15 19:21:01 INFO Executor: Finished task 5.0 in stage 2.0 (TID 9). 1972 bytes result sent to driver
+26/12/15 19:21:01 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 9) in 48767 ms on datasci-login.localnet (executor driver) (9/16)
+26/12/15 19:21:01 INFO Executor: Finished task 8.0 in stage 2.0 (TID 12). 1972 bytes result sent to driver
+26/12/15 19:21:01 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 12) in 49082 ms on datasci-login.localnet (executor driver) (10/16)
+26/12/15 19:21:02 INFO Executor: Finished task 13.0 in stage 2.0 (TID 17). 1972 bytes result sent to driver
+26/12/15 19:21:02 INFO TaskSetManager: Finished task 13.0 in stage 2.0 (TID 17) in 49882 ms on datasci-login.localnet (executor driver) (11/16)
+26/12/15 19:21:09 INFO MemoryStore: Block rdd_6_3 stored as values in memory (estimated size 83.2 MiB, free 1393.2 MiB)
+26/12/15 19:21:10 INFO MemoryStore: Block rdd_6_0 stored as values in memory (estimated size 83.9 MiB, free 1309.3 MiB)
+26/12/15 19:21:10 INFO Executor: Finished task 3.0 in stage 2.0 (TID 7). 1972 bytes result sent to driver
+26/12/15 19:21:10 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 7) in 57969 ms on datasci-login.localnet (executor driver) (12/16)
+26/12/15 19:21:11 INFO Executor: Finished task 0.0 in stage 2.0 (TID 4). 1972 bytes result sent to driver
+26/12/15 19:21:11 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 4) in 58850 ms on datasci-login.localnet (executor driver) (13/16)
+26/12/15 19:21:12 INFO MemoryStore: Block rdd_6_6 stored as values in memory (estimated size 83.7 MiB, free 1225.7 MiB)
+26/12/15 19:21:13 INFO Executor: Finished task 6.0 in stage 2.0 (TID 10). 1972 bytes result sent to driver
+26/12/15 19:21:13 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 10) in 60685 ms on datasci-login.localnet (executor driver) (14/16)
+26/12/15 19:21:14 INFO MemoryStore: Block rdd_6_11 stored as values in memory (estimated size 84.0 MiB, free 1141.7 MiB)
+26/12/15 19:21:15 INFO Executor: Finished task 11.0 in stage 2.0 (TID 15). 1972 bytes result sent to driver
+26/12/15 19:21:15 INFO TaskSetManager: Finished task 11.0 in stage 2.0 (TID 15) in 62810 ms on datasci-login.localnet (executor driver) (15/16)
+26/12/15 19:21:15 INFO MemoryStore: Block rdd_6_15 stored as values in memory (estimated size 85.6 MiB, free 1056.2 MiB)
+26/12/15 19:21:16 INFO Executor: Finished task 15.0 in stage 2.0 (TID 19). 1972 bytes result sent to driver
+26/12/15 19:21:16 INFO TaskSetManager: Finished task 15.0 in stage 2.0 (TID 19) in 64033 ms on datasci-login.localnet (executor driver) (16/16)
+26/12/15 19:21:16 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/15 19:21:16 INFO DAGScheduler: ShuffleMapStage 2 (distinct at Main.scala:138) finished in 64.059 s
+26/12/15 19:21:16 INFO DAGScheduler: looking for newly runnable stages
+26/12/15 19:21:16 INFO DAGScheduler: running: Set()
+26/12/15 19:21:16 INFO DAGScheduler: waiting: Set(ResultStage 3)
+26/12/15 19:21:16 INFO DAGScheduler: failed: Set()
+26/12/15 19:21:16 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[12] at distinct at Main.scala:138), which has no missing parents
+26/12/15 19:21:16 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 5.7 KiB, free 1056.1 MiB)
+26/12/15 19:21:16 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 3.1 KiB, free 1056.1 MiB)
+26/12/15 19:21:16 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on datasci-login.localnet:39573 (size: 3.1 KiB, free: 1476.5 MiB)
+26/12/15 19:21:16 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:21:16 INFO DAGScheduler: Submitting 16 missing tasks from ResultStage 3 (MapPartitionsRDD[12] at distinct at Main.scala:138) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/15 19:21:16 INFO TaskSchedulerImpl: Adding task set 3.0 with 16 tasks resource profile 0
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 20) (datasci-login.localnet, executor driver, partition 0, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 21) (datasci-login.localnet, executor driver, partition 1, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 22) (datasci-login.localnet, executor driver, partition 2, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 3.0 in stage 3.0 (TID 23) (datasci-login.localnet, executor driver, partition 3, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 4.0 in stage 3.0 (TID 24) (datasci-login.localnet, executor driver, partition 4, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 5.0 in stage 3.0 (TID 25) (datasci-login.localnet, executor driver, partition 5, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 6.0 in stage 3.0 (TID 26) (datasci-login.localnet, executor driver, partition 6, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 7.0 in stage 3.0 (TID 27) (datasci-login.localnet, executor driver, partition 7, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 8.0 in stage 3.0 (TID 28) (datasci-login.localnet, executor driver, partition 8, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 9.0 in stage 3.0 (TID 29) (datasci-login.localnet, executor driver, partition 9, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 10.0 in stage 3.0 (TID 30) (datasci-login.localnet, executor driver, partition 10, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 11.0 in stage 3.0 (TID 31) (datasci-login.localnet, executor driver, partition 11, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 12.0 in stage 3.0 (TID 32) (datasci-login.localnet, executor driver, partition 12, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 13.0 in stage 3.0 (TID 33) (datasci-login.localnet, executor driver, partition 13, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 14.0 in stage 3.0 (TID 34) (datasci-login.localnet, executor driver, partition 14, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 15.0 in stage 3.0 (TID 35) (datasci-login.localnet, executor driver, partition 15, NODE_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO Executor: Running task 0.0 in stage 3.0 (TID 20)
+26/12/15 19:21:17 INFO Executor: Running task 5.0 in stage 3.0 (TID 25)
+26/12/15 19:21:17 INFO Executor: Running task 2.0 in stage 3.0 (TID 22)
+26/12/15 19:21:17 INFO Executor: Running task 1.0 in stage 3.0 (TID 21)
+26/12/15 19:21:17 INFO Executor: Running task 3.0 in stage 3.0 (TID 23)
+26/12/15 19:21:17 INFO Executor: Running task 4.0 in stage 3.0 (TID 24)
+26/12/15 19:21:17 INFO Executor: Running task 6.0 in stage 3.0 (TID 26)
+26/12/15 19:21:17 INFO Executor: Running task 14.0 in stage 3.0 (TID 34)
+26/12/15 19:21:17 INFO Executor: Running task 15.0 in stage 3.0 (TID 35)
+26/12/15 19:21:17 INFO Executor: Running task 13.0 in stage 3.0 (TID 33)
+26/12/15 19:21:17 INFO Executor: Running task 10.0 in stage 3.0 (TID 30)
+26/12/15 19:21:17 INFO Executor: Running task 7.0 in stage 3.0 (TID 27)
+26/12/15 19:21:17 INFO Executor: Running task 12.0 in stage 3.0 (TID 32)
+26/12/15 19:21:17 INFO Executor: Running task 8.0 in stage 3.0 (TID 28)
+26/12/15 19:21:17 INFO Executor: Running task 9.0 in stage 3.0 (TID 29)
+26/12/15 19:21:17 INFO Executor: Running task 11.0 in stage 3.0 (TID 31)
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (482.0 KiB) non-empty blocks including 16 (482.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (477.7 KiB) non-empty blocks including 16 (477.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (509.1 KiB) non-empty blocks including 16 (509.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (478.0 KiB) non-empty blocks including 16 (478.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (479.4 KiB) non-empty blocks including 16 (479.4 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (474.8 KiB) non-empty blocks including 16 (474.8 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (485.9 KiB) non-empty blocks including 16 (485.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (492.6 KiB) non-empty blocks including 16 (492.6 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (472.2 KiB) non-empty blocks including 16 (472.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (491.0 KiB) non-empty blocks including 16 (491.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (496.8 KiB) non-empty blocks including 16 (496.8 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (477.4 KiB) non-empty blocks including 16 (477.4 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (496.5 KiB) non-empty blocks including 16 (496.5 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (494.2 KiB) non-empty blocks including 16 (494.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (491.9 KiB) non-empty blocks including 16 (491.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Getting 16 (479.8 KiB) non-empty blocks including 16 (479.8 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/12/15 19:21:17 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/12/15 19:21:17 INFO Executor: Finished task 4.0 in stage 3.0 (TID 24). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 4.0 in stage 3.0 (TID 24) in 130 ms on datasci-login.localnet (executor driver) (1/16)
+26/12/15 19:21:17 INFO Executor: Finished task 0.0 in stage 3.0 (TID 20). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 20) in 140 ms on datasci-login.localnet (executor driver) (2/16)
+26/12/15 19:21:17 INFO Executor: Finished task 9.0 in stage 3.0 (TID 29). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 9.0 in stage 3.0 (TID 29) in 134 ms on datasci-login.localnet (executor driver) (3/16)
+26/12/15 19:21:17 INFO Executor: Finished task 10.0 in stage 3.0 (TID 30). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 10.0 in stage 3.0 (TID 30) in 134 ms on datasci-login.localnet (executor driver) (4/16)
+26/12/15 19:21:17 INFO Executor: Finished task 5.0 in stage 3.0 (TID 25). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 5.0 in stage 3.0 (TID 25) in 141 ms on datasci-login.localnet (executor driver) (5/16)
+26/12/15 19:21:17 INFO Executor: Finished task 11.0 in stage 3.0 (TID 31). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 11.0 in stage 3.0 (TID 31) in 155 ms on datasci-login.localnet (executor driver) (6/16)
+26/12/15 19:21:17 INFO Executor: Finished task 12.0 in stage 3.0 (TID 32). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 12.0 in stage 3.0 (TID 32) in 158 ms on datasci-login.localnet (executor driver) (7/16)
+26/12/15 19:21:17 INFO Executor: Finished task 6.0 in stage 3.0 (TID 26). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 6.0 in stage 3.0 (TID 26) in 161 ms on datasci-login.localnet (executor driver) (8/16)
+26/12/15 19:21:17 INFO Executor: Finished task 1.0 in stage 3.0 (TID 21). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 21) in 164 ms on datasci-login.localnet (executor driver) (9/16)
+26/12/15 19:21:17 INFO Executor: Finished task 2.0 in stage 3.0 (TID 22). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 22) in 175 ms on datasci-login.localnet (executor driver) (10/16)
+26/12/15 19:21:17 INFO Executor: Finished task 3.0 in stage 3.0 (TID 23). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 23) in 175 ms on datasci-login.localnet (executor driver) (11/16)
+26/12/15 19:21:17 INFO Executor: Finished task 14.0 in stage 3.0 (TID 34). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 14.0 in stage 3.0 (TID 34) in 173 ms on datasci-login.localnet (executor driver) (12/16)
+26/12/15 19:21:17 INFO Executor: Finished task 15.0 in stage 3.0 (TID 35). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 15.0 in stage 3.0 (TID 35) in 174 ms on datasci-login.localnet (executor driver) (13/16)
+26/12/15 19:21:17 INFO Executor: Finished task 7.0 in stage 3.0 (TID 27). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 7.0 in stage 3.0 (TID 27) in 182 ms on datasci-login.localnet (executor driver) (14/16)
+26/12/15 19:21:17 INFO Executor: Finished task 13.0 in stage 3.0 (TID 33). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 13.0 in stage 3.0 (TID 33) in 182 ms on datasci-login.localnet (executor driver) (15/16)
+26/12/15 19:21:17 INFO Executor: Finished task 8.0 in stage 3.0 (TID 28). 1747 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 8.0 in stage 3.0 (TID 28) in 190 ms on datasci-login.localnet (executor driver) (16/16)
+26/12/15 19:21:17 INFO TaskSchedulerImpl: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/12/15 19:21:17 INFO DAGScheduler: ResultStage 3 (count at Main.scala:138) finished in 0.240 s
+26/12/15 19:21:17 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/15 19:21:17 INFO TaskSchedulerImpl: Killing all running tasks in stage 3: Stage finished
+26/12/15 19:21:17 INFO DAGScheduler: Job 1 finished: count at Main.scala:138, took 68.262202 s
+RESULT count=196978
+RESULT runtime=68.369158318
+26/12/15 19:21:17 INFO SparkContext: Starting job: collect at Main.scala:168
+26/12/15 19:21:17 INFO DAGScheduler: Got job 2 (collect at Main.scala:168) with 16 output partitions
+26/12/15 19:21:17 INFO DAGScheduler: Final stage: ResultStage 5 (collect at Main.scala:168)
+26/12/15 19:21:17 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 4)
+26/12/15 19:21:17 INFO DAGScheduler: Missing parents: List()
+26/12/15 19:21:17 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[13] at mapPartitions at Main.scala:168), which has no missing parents
+26/12/15 19:21:17 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 10.2 KiB, free 1056.1 MiB)
+26/12/15 19:21:17 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 5.1 KiB, free 1056.1 MiB)
+26/12/15 19:21:17 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on datasci-login.localnet:39573 (size: 5.1 KiB, free: 1476.4 MiB)
+26/12/15 19:21:17 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1585
+26/12/15 19:21:17 INFO DAGScheduler: Submitting 16 missing tasks from ResultStage 5 (MapPartitionsRDD[13] at mapPartitions at Main.scala:168) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/15 19:21:17 INFO TaskSchedulerImpl: Adding task set 5.0 with 16 tasks resource profile 0
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 36) (datasci-login.localnet, executor driver, partition 0, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 37) (datasci-login.localnet, executor driver, partition 1, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 38) (datasci-login.localnet, executor driver, partition 2, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 39) (datasci-login.localnet, executor driver, partition 3, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 4.0 in stage 5.0 (TID 40) (datasci-login.localnet, executor driver, partition 4, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 5.0 in stage 5.0 (TID 41) (datasci-login.localnet, executor driver, partition 5, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 6.0 in stage 5.0 (TID 42) (datasci-login.localnet, executor driver, partition 6, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 7.0 in stage 5.0 (TID 43) (datasci-login.localnet, executor driver, partition 7, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 8.0 in stage 5.0 (TID 44) (datasci-login.localnet, executor driver, partition 8, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 9.0 in stage 5.0 (TID 45) (datasci-login.localnet, executor driver, partition 9, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 10.0 in stage 5.0 (TID 46) (datasci-login.localnet, executor driver, partition 10, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 11.0 in stage 5.0 (TID 47) (datasci-login.localnet, executor driver, partition 11, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 12.0 in stage 5.0 (TID 48) (datasci-login.localnet, executor driver, partition 12, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 13.0 in stage 5.0 (TID 49) (datasci-login.localnet, executor driver, partition 13, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 14.0 in stage 5.0 (TID 50) (datasci-login.localnet, executor driver, partition 14, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO TaskSetManager: Starting task 15.0 in stage 5.0 (TID 51) (datasci-login.localnet, executor driver, partition 15, PROCESS_LOCAL, 9002 bytes) 
+26/12/15 19:21:17 INFO Executor: Running task 0.0 in stage 5.0 (TID 36)
+26/12/15 19:21:17 INFO Executor: Running task 1.0 in stage 5.0 (TID 37)
+26/12/15 19:21:17 INFO Executor: Running task 4.0 in stage 5.0 (TID 40)
+26/12/15 19:21:17 INFO Executor: Running task 3.0 in stage 5.0 (TID 39)
+26/12/15 19:21:17 INFO Executor: Running task 2.0 in stage 5.0 (TID 38)
+26/12/15 19:21:17 INFO Executor: Running task 5.0 in stage 5.0 (TID 41)
+26/12/15 19:21:17 INFO Executor: Running task 6.0 in stage 5.0 (TID 42)
+26/12/15 19:21:17 INFO Executor: Running task 14.0 in stage 5.0 (TID 50)
+26/12/15 19:21:17 INFO Executor: Running task 10.0 in stage 5.0 (TID 46)
+26/12/15 19:21:17 INFO Executor: Running task 7.0 in stage 5.0 (TID 43)
+26/12/15 19:21:17 INFO Executor: Running task 13.0 in stage 5.0 (TID 49)
+26/12/15 19:21:17 INFO Executor: Running task 15.0 in stage 5.0 (TID 51)
+26/12/15 19:21:17 INFO Executor: Running task 9.0 in stage 5.0 (TID 45)
+26/12/15 19:21:17 INFO Executor: Running task 8.0 in stage 5.0 (TID 44)
+26/12/15 19:21:17 INFO Executor: Running task 12.0 in stage 5.0 (TID 48)
+26/12/15 19:21:17 INFO Executor: Running task 11.0 in stage 5.0 (TID 47)
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_1 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_8 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_15 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_6 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_12 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_9 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_11 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_4 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_2 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_14 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_13 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_0 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_7 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_3 locally
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_10 locally
+26/12/15 19:21:17 INFO Executor: Finished task 6.0 in stage 5.0 (TID 42). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 4.0 in stage 5.0 (TID 40). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 14.0 in stage 5.0 (TID 50). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 13.0 in stage 5.0 (TID 49). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO BlockManager: Found block rdd_6_5 locally
+26/12/15 19:21:17 INFO Executor: Finished task 1.0 in stage 5.0 (TID 37). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 10.0 in stage 5.0 (TID 46). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 15.0 in stage 5.0 (TID 51). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 2.0 in stage 5.0 (TID 38). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 12.0 in stage 5.0 (TID 48). 969 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 11.0 in stage 5.0 (TID 47). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 3.0 in stage 5.0 (TID 39). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 8.0 in stage 5.0 (TID 44). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 6.0 in stage 5.0 (TID 42) in 12 ms on datasci-login.localnet (executor driver) (1/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 4.0 in stage 5.0 (TID 40) in 12 ms on datasci-login.localnet (executor driver) (2/16)
+26/12/15 19:21:17 INFO Executor: Finished task 9.0 in stage 5.0 (TID 45). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 5.0 in stage 5.0 (TID 41). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO Executor: Finished task 7.0 in stage 5.0 (TID 43). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 14.0 in stage 5.0 (TID 50) in 11 ms on datasci-login.localnet (executor driver) (3/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 13.0 in stage 5.0 (TID 49) in 12 ms on datasci-login.localnet (executor driver) (4/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 37) in 14 ms on datasci-login.localnet (executor driver) (5/16)
+26/12/15 19:21:17 INFO Executor: Finished task 0.0 in stage 5.0 (TID 36). 926 bytes result sent to driver
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 10.0 in stage 5.0 (TID 46) in 13 ms on datasci-login.localnet (executor driver) (6/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 15.0 in stage 5.0 (TID 51) in 12 ms on datasci-login.localnet (executor driver) (7/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 38) in 15 ms on datasci-login.localnet (executor driver) (8/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 12.0 in stage 5.0 (TID 48) in 13 ms on datasci-login.localnet (executor driver) (9/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 8.0 in stage 5.0 (TID 44) in 14 ms on datasci-login.localnet (executor driver) (10/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 39) in 15 ms on datasci-login.localnet (executor driver) (11/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 9.0 in stage 5.0 (TID 45) in 15 ms on datasci-login.localnet (executor driver) (12/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 11.0 in stage 5.0 (TID 47) in 14 ms on datasci-login.localnet (executor driver) (13/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 7.0 in stage 5.0 (TID 43) in 15 ms on datasci-login.localnet (executor driver) (14/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 5.0 in stage 5.0 (TID 41) in 15 ms on datasci-login.localnet (executor driver) (15/16)
+26/12/15 19:21:17 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 36) in 16 ms on datasci-login.localnet (executor driver) (16/16)
+26/12/15 19:21:17 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/12/15 19:21:17 INFO DAGScheduler: ResultStage 5 (collect at Main.scala:168) finished in 0.022 s
+26/12/15 19:21:17 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/15 19:21:17 INFO TaskSchedulerImpl: Killing all running tasks in stage 5: Stage finished
+26/12/15 19:21:17 INFO DAGScheduler: Job 2 finished: collect at Main.scala:168, took 0.025955 s
+RESULT raw_candidates=79608988
+RESULT max_workload=5278827
+RESULT avg_workload=4975561.75
+RESULT imbalance_ratio=1.0609509569447109
+RESULT partitions=16
+26/12/15 19:21:17 INFO ShuffledRDD: Removing RDD 6 from persistence list
+26/12/15 19:21:17 INFO MapPartitionsRDD: Removing RDD 4 from persistence list
+26/12/15 19:21:17 INFO BlockManager: Removing RDD 6
+26/12/15 19:21:17 INFO BlockManager: Removing RDD 4
+26/12/15 19:21:17 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/15 19:21:17 INFO SparkUI: Stopped Spark web UI at http://datasci-login.localnet:4040
+26/12/15 19:21:17 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/15 19:21:17 INFO MemoryStore: MemoryStore cleared
+26/12/15 19:21:17 INFO BlockManager: BlockManager stopped
+26/12/15 19:21:17 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/15 19:21:17 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/15 19:21:17 INFO SparkContext: Successfully stopped SparkContext
+26/12/15 19:21:17 INFO ShutdownHookManager: Shutdown hook called
+26/12/15 19:21:17 INFO ShutdownHookManager: Deleting directory /tmp/spark-51ec04c2-4864-4c44-976c-65313bbbf2b5
+26/12/15 19:21:17 INFO ShutdownHookManager: Deleting directory /tmp/spark-822e7e84-c83f-4120-bf83-2c646c1c925d

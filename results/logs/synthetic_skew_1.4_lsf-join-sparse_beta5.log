@@ -1,0 +1,11 @@
+RESULT method=lsf-join-sparse
+RESULT records=10000
+RESULT threshold=0.5
+RESULT r=16
+RESULT m=1
+RESULT seed=42
+RESULT beta=5
+RESULT k=65536
+RESULT alpha=0.5
+RESULT count=5647248
+RESULT runtime=302.880534529
