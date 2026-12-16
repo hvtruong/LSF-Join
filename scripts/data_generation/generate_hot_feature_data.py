@@ -11,7 +11,7 @@ def generate_data(num_records, group_size, prevalence, seed, output):
     groups = list(range(num_groups))
     random.Random(seed).shuffle(groups)
 
-    hot_groups = set(groups[:int(prevalence * num_groups)])
+    hot_groups = set(groups[: int(prevalence * num_groups)])
 
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -29,10 +29,7 @@ def generate_data(num_records, group_size, prevalence, seed, output):
             for i in range(group_size):
                 record_id = g * group_size + i
 
-                unique = [
-                    f"unique_{record_id}_{j}"
-                    for j in range(5)
-                ]
+                unique = [f"unique_{record_id}_{j}" for j in range(5)]
 
                 f.write(" ".join(shared + unique) + "\n")
 
@@ -53,11 +50,7 @@ def main():
     args = parser.parse_args()
 
     generate_data(
-        args.num_records,
-        args.group_size,
-        args.prevalence,
-        args.seed,
-        args.output
+        args.num_records, args.group_size, args.prevalence, args.seed, args.output
     )
 
 

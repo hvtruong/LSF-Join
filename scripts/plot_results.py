@@ -8,14 +8,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-
 RESULT_DIR = Path("results")
 FIGURE_DIR = Path("figures")
 
 METHODS = {
     "inverted-index": "Inverted-Index",
     "lsf-join": "LSF-Join",
-    "lsf-join-sparse": "Sparse LSF-Join"
+    "lsf-join-sparse": "Sparse LSF-Join",
 }
 
 
@@ -33,11 +32,7 @@ def load_results(directory, pattern="*.csv"):
 
 def save_figure(filename):
     plt.tight_layout()
-    plt.savefig(
-        FIGURE_DIR / filename,
-        dpi=300,
-        bbox_inches="tight"
-    )
+    plt.savefig(FIGURE_DIR / filename, dpi=300, bbox_inches="tight")
     plt.close()
 
     print(f"Saved: {FIGURE_DIR / filename}")
@@ -49,10 +44,7 @@ def plot_scalability():
     plt.figure(figsize=(7, 4.5))
 
     for method, label in METHODS.items():
-        records = [
-            row for row in rows
-            if row["method"] == method
-        ]
+        records = [row for row in rows if row["method"] == method]
 
         records.sort(key=lambda row: int(row["records"]))
 
@@ -80,10 +72,7 @@ def plot_hot_feature_runtime():
     plt.figure(figsize=(7, 4.5))
 
     for method, label in METHODS.items():
-        records = [
-            row for row in rows
-            if row["method"] == method
-        ]
+        records = [row for row in rows if row["method"] == method]
 
         points = []
 
@@ -120,9 +109,9 @@ def plot_hot_feature_imbalance():
 
     for method in ["inverted-index", "lsf-join"]:
         records = [
-            row for row in rows
-            if row["method"] == method
-            and row.get("imbalance_ratio")
+            row
+            for row in rows
+            if row["method"] == method and row.get("imbalance_ratio")
         ]
 
         points = []

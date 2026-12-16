@@ -1,135 +1,134 @@
 # LSF-Join: Distributed Set Similarity Join Under Skew
 
 CS 651 — Data-Intensive Distributed Computing  
-University of Waterloo — Fall 2026
+University of Waterloo — Fall 2026  
+Hoang Viet Truong
 
-## 1. Overview
+## 1. Quick Start
 
-This project implements and evaluates LSF-Join (Locality Sensitive Filtering Join), a distributed algorithm for finding similar pairs of sets in large datasets under skewed data distributions.
+Run the following commands from the project root on the University of Waterloo data-sci cluster.
 
-Traditional similarity join approaches, such as inverted indexing, can suffer from computational and communication bottlenecks when certain features occur significantly more frequently than others.
+### Prepare Datasets
 
-LSF-Join addresses this problem through randomized filtering, where similar records have a higher probability of surviving common filters. Candidate pairs are generated within these filters rather than through exhaustive pairwise comparisons.
+```bash
+python3 scripts/prepare_data.py
+```
 
-The implementation uses Apache Spark and Scala.
+This script:
 
-## 2. Objectives
+1. Generates all synthetic datasets.
+2. Extracts the Wikipedia subset from HDFS.
+3. Uploads all experimental datasets to the HDFS directory `lsf-join-data`.
 
-- Implement LSF-Join using Spark RDDs.
-- Implement Naive-Filter and Fast-Filter.
-- Evaluate the efficiency of filter enumeration using Gaussian elimination over GF(2).
-- Compare LSF-Join against conventional similarity join approaches.
-- Investigate the impact of data skew on computational workload and runtime.
-- Evaluate the trade-off between computational efficiency and recall.
+Access to the CS 451 course dataset at /data/cs451/enwiki-20180901-adj.txt is required.
 
-## 3. Algorithm
+### Run Experiments
 
-Given a collection of sets and a similarity threshold, the objective is to identify pairs of sets whose cosine similarity meets or exceeds the threshold.
+```bash
+python3 scripts/run_experiments.py --partitions 64
+```
 
-The LSF-Join pipeline consists of the following steps:
+Experimental results are saved in `results/`.
 
-1. Load and preprocess input records into feature sets.
-2. Generate randomized filtering constraints.
-3. Determine the filters survived by each record using Naive-Filter or Fast-Filter.
-4. Emit records with their corresponding filter IDs.
-5. Group records by filter ID.
-6. Generate candidate pairs within each filter.
-7. Verify candidate pairs using cosine similarity.
-8. Remove duplicate pairs and return the results.
+### Run Individual Experiments
 
-Fast-Filter formulates filter enumeration as a binary linear system and solves it using Gaussian elimination over GF(2), avoiding exhaustive enumeration of all possible filters.
+Individual experiments can also be executed separately:
 
-## 4. Project Structure
+```bash
+# Filtering efficiency
+bash scripts/experiments/filtering.sh
 
-| File | Description |
-|---|---|
-| `LSFJoin.scala` | Main distributed similarity join pipeline |
-| `FastFilter.scala` | Efficient filter enumeration |
-| `NaiveFilter.scala` | Exhaustive filter enumeration |
-| `GF2Solver.scala` | Binary linear system solver |
-| `Similarity.scala` | Set similarity computation |
-| `InvertedIndexJoin.scala` | Inverted-index similarity join baseline |
-| `ExactJoin.scala` | Exhaustive similarity join for ground truth |
-| `Utils.scala` | Data preprocessing and shared utilities |
-| `generate_data.py` | Synthetic dataset generation |
-| `run_experiments.sh` | Experimental execution |
-| `plot_results.py` | Experimental result visualization |
+# End-to-end join performance
+bash scripts/experiments/end_to_end.sh
 
-## 5. Datasets
+# Zipf-distributed feature skew
+bash scripts/experiments/zipf_skew.sh
 
-### Wikipedia Sentence Dataset
+# Controlled hot-feature skew
+bash scripts/experiments/hot_feature_skew.sh
 
-Real-world textual data in which each sentence is represented as a set of unique words.
+# Scalability
+bash scripts/experiments/scalability.sh
+```
 
-- Record: individual sentence
-- Features: unique words
-- Output: pairs of similar sentences
+**Note:** Rerunning the experiments may overwrite existing results.
 
-### Synthetic Dataset
+## 2. Overview
 
-Generated datasets with controlled properties:
+This project implements and evaluates LSF-Join (Locality-Sensitive Filtering Join), a randomized distributed algorithm for all-pairs set similarity join under skewed feature distributions.
 
-- Number of records
-- Feature universe size
-- Record size
-- Feature frequency distribution
-- Degree of data skew
+The implementation uses Scala and Apache Spark RDDs. The experimental evaluation investigates correctness, filtering efficiency, runtime, recall, candidate generation, workload imbalance, and scalability.
 
-Synthetic datasets enable controlled evaluation of algorithm performance under different skew conditions.
+## 3. Implemented Algorithms
 
-## 6. Baselines
-
-- **Exact Join:** Exhaustive pairwise comparison used to establish ground truth on manageable datasets.
+- **Exact Join:** Exhaustive pairwise similarity computation used to establish ground truth.
 - **Inverted-Index Join:** Candidate generation based on shared features.
-- **LSF-Join with Naive-Filter:** Exhaustive filter enumeration.
-- **LSF-Join with Fast-Filter:** Filter enumeration through binary linear algebra.
+- **Naive-Filter:** Exhaustive enumeration of surviving filters.
+- **Fast-Filter:** Efficient filter enumeration using Gaussian elimination over GF(2).
+- **LSF-Join:** Distributed similarity join using randomized filtering and recall amplification.
+- **Sparse LSF-Join:** LSF-Join with local inverted indexes for efficient similarity computation within filter buckets.
 
-## 7. Evaluation Metrics
+## 4. Dependencies
 
-| Metric | Description |
-|---|---|
-| Runtime | Total execution time |
-| Filter enumeration time | Time required to identify surviving filters |
-| Recall | Proportion of ground-truth similar pairs successfully identified |
-| Candidate comparisons | Number of pairwise similarity computations |
-| Communication cost | Shuffle data volume |
-| Load imbalance | Distribution of computational workload across partitions |
-| Bucket size | Number of records assigned to each filter |
-
-## 8. Experimental Plan
-
-- Compare Naive-Filter and Fast-Filter under identical filtering constraints.
-- Compare LSF-Join against inverted-index similarity join.
-- Evaluate performance under increasing data skew.
-- Investigate the effect of filtering parameters on runtime and recall.
-- Evaluate scalability with increasing dataset sizes.
-
-## 9. Dependencies
-
-- Scala
-- Apache Spark
+- Scala 2.12
+- Apache Spark 3.5.5
 - Apache Maven
+- Hadoop HDFS
 - Python 3
 - NumPy
 - Matplotlib
 
-## 10. Implementation Status
+The experiments are designed to run on the University of Waterloo data-sci cluster.
 
-- [ ] Input parsing and preprocessing
-- [ ] Cosine similarity computation
-- [ ] Randomized constraint generation
-- [ ] Naive-Filter
-- [ ] GF(2) solver
-- [ ] Fast-Filter
-- [ ] Distributed LSF-Join
-- [ ] Exact Join baseline
-- [ ] Inverted-Index Join baseline
-- [ ] Synthetic dataset generation
-- [ ] Correctness verification
-- [ ] Experimental evaluation
-- [ ] Final report
+## 5. Datasets
 
-## 11. References
+### Wikipedia Hyperlink Graph
 
-- *LSF-Join: Locality Sensitive Filtering for Distributed All-Pairs Set Similarity Under Skew.*
+A subset of 10,000 vertices with a fixed degree of 10 is extracted from the Wikipedia adjacency graph provided in the CS 451 course data repository.
+
+Each vertex is represented as a set of its neighboring vertices.
+
+Source:
+
+```text
+/data/cs451/enwiki-20180901-adj.txt
+```
+
+### Zipf-Distributed Synthetic Datasets
+
+Synthetic datasets containing 10,000 sets of 10 features sampled from a universe of 1,000 features under varying Zipf skew parameters.
+
+### Controlled Hot-Feature Datasets
+
+Synthetic datasets with varying prevalence of a common feature while maintaining a constant number of similar pairs.
+
+These datasets are also used for scalability experiments with 1,000, 5,000, 10,000, and 20,000 records.
+
+## 6. Experimental Configuration
+
+The experiments include:
+
+- Correctness verification
+- Filtering efficiency
+- End-to-end join performance
+- Zipf-distributed feature skew
+- Controlled hot-feature skew
+- Scalability
+
+Unless otherwise specified, the join experiments use the following parameters:
+
+| Parameter                   | Value |
+| --------------------------- | ----: |
+| Similarity threshold        |   0.5 |
+| Filter vector length (r)    |    16 |
+| Constraints per feature (m) |     1 |
+| LSF-Join repetitions        |     5 |
+| Base seed                   |    42 |
+| Spark default parallelism   |    64 |
+
+Detailed experimental results and analysis are presented in the accompanying final project report.
+
+## 7. References
+
+- _LSF-Join: Locality Sensitive Filtering for Distributed All-Pairs Set Similarity Under Skew._
 - Apache Spark Documentation: https://spark.apache.org/docs/latest/

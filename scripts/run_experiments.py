@@ -11,32 +11,39 @@ RESULT_DIR = Path("results")
 RESULT_LOG = RESULT_DIR / "experiment_results.txt"
 
 
-def run(
-    args,
-    dataset,
-    output,
-    methods,
-    r=16,
-    format="whitespace",
-    partitions=None
-):
+def run(args, dataset, output, methods, r=16, format="whitespace", partitions=None):
     command = [
-        "python3", "scripts/check.py",
-        "--input", dataset,
-        "--output", output,
-        "--format", format,
-        "--methods", *methods,
-        "--threshold", "0.5",
-        "--r", str(r),
-        "--m", "1",
-        "--beta", "5",
-        "--seed", "42",
-        "--memory", args.memory,
-        "--num-executors", str(args.num_executors),
-        "--executor-cores", str(args.executor_cores),
-        "--executor-memory", args.executor_memory,
-        "--partitions", str(partitions or args.partitions),
-        "--skip-build"
+        "python3",
+        "scripts/experiments/check.py",
+        "--input",
+        dataset,
+        "--output",
+        output,
+        "--format",
+        format,
+        "--methods",
+        *methods,
+        "--threshold",
+        "0.5",
+        "--r",
+        str(r),
+        "--m",
+        "1",
+        "--beta",
+        "5",
+        "--seed",
+        "42",
+        "--memory",
+        args.memory,
+        "--num-executors",
+        str(args.num_executors),
+        "--executor-cores",
+        str(args.executor_cores),
+        "--executor-memory",
+        args.executor_memory,
+        "--partitions",
+        str(partitions or args.partitions),
+        "--skip-build",
     ]
 
     if args.master:
@@ -54,10 +61,7 @@ def run(
         log.flush()
 
         process = subprocess.Popen(
-            command,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True
+            command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
         )
 
         for line in process.stdout:
@@ -79,7 +83,7 @@ def filtering_experiment(args):
             output=f"filtering/r{r}.csv",
             methods=["naive-filter", "fast-filter"],
             r=r,
-            format="adjacency"
+            format="adjacency",
         )
 
 
@@ -89,7 +93,7 @@ def end_to_end_experiment(args):
         dataset=WIKIPEDIA,
         output="end_to_end/results.csv",
         methods=["exact", "inverted-index", "lsf-join", "lsf-join-sparse"],
-        format="adjacency"
+        format="adjacency",
     )
 
 
@@ -99,7 +103,7 @@ def skew_experiment(args):
             args,
             dataset=f"{DATA_DIR}/skew_{skew:g}.txt",
             output=f"skew/zipf_{skew:g}.csv",
-            methods=["inverted-index", "lsf-join", "lsf-join-sparse"]
+            methods=["inverted-index", "lsf-join", "lsf-join-sparse"],
         )
 
 
@@ -109,7 +113,7 @@ def hot_feature_experiment(args):
             args,
             dataset=f"{DATA_DIR}/hot_{prevalence:g}.txt",
             output=f"skew/hot_{prevalence:g}.csv",
-            methods=["inverted-index", "lsf-join", "lsf-join-sparse"]
+            methods=["inverted-index", "lsf-join", "lsf-join-sparse"],
         )
 
 
@@ -118,7 +122,7 @@ def scalability_experiment(args):
         1000: "hot_1_1k.txt",
         5000: "hot_1_5k.txt",
         10000: "hot_1.txt",
-        20000: "hot_1_20k.txt"
+        20000: "hot_1_20k.txt",
     }
 
     for n, filename in datasets.items():
@@ -127,7 +131,7 @@ def scalability_experiment(args):
             dataset=f"{DATA_DIR}/{filename}",
             output=f"scalability/{n}.csv",
             methods=["inverted-index", "lsf-join", "lsf-join-sparse"],
-            partitions=64
+            partitions=64,
         )
 
 
@@ -137,12 +141,10 @@ def main():
         "end-to-end": end_to_end_experiment,
         "skew": skew_experiment,
         "hot-feature": hot_feature_experiment,
-        "scalability": scalability_experiment
+        "scalability": scalability_experiment,
     }
 
-    parser = argparse.ArgumentParser(
-        description="Run LSF-Join experiments"
-    )
+    parser = argparse.ArgumentParser(description="Run LSF-Join experiments")
 
     parser.add_argument("--master", default=None)
     parser.add_argument("--memory", default="4G")
@@ -154,11 +156,7 @@ def main():
     parser.add_argument("--unique-metrics", action="store_true")
     parser.add_argument("--skip-build", action="store_true")
 
-    parser.add_argument(
-        "--experiment",
-        choices=["all", *experiments],
-        default="all"
-    )
+    parser.add_argument("--experiment", choices=["all", *experiments], default="all")
 
     args = parser.parse_args()
 

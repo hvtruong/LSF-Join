@@ -1,22 +1,28 @@
-# Ignore everything but descend into subdirectories
-*
-!*/
-
-.metals/
+# Scala and Metals
 .bloop/
+.metals/
 .scala-build/
-.vscode/
-metals.sbt
-__pycache__
-results_backup
+.bsp/
 
-# But not these files...
-!.gitignore
-!pom.xml
-!src/**
-!scripts/**
-!report/**
-!results/**
-!figures/**
-!*.md
-!*.pdf
+# IDE settings
+.vscode/
+.idea/
+
+# Maven build output
+target/
+
+# Local datasets and backups
+data/
+results_backup/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -5,7 +5,6 @@ from pathlib import Path
 from generate_data import generate_data as generate_zipf
 from generate_hot_feature_data import generate_data as generate_hot
 
-
 OUTPUT_DIR = Path("data/synthetic")
 SEED = 42
 
@@ -21,7 +20,7 @@ def generate_zipf_datasets():
             group_size=5,
             overlap=0.8,
             seed=SEED,
-            output=OUTPUT_DIR / f"skew_{skew}.txt"
+            output=OUTPUT_DIR / f"skew_{skew}.txt",
         )
 
 
@@ -33,7 +32,7 @@ def generate_hot_datasets():
             group_size=5,
             prevalence=prevalence,
             seed=SEED,
-            output=OUTPUT_DIR / f"hot_{prevalence}.txt"
+            output=OUTPUT_DIR / f"hot_{prevalence}.txt",
         )
 
 
@@ -45,7 +44,7 @@ def generate_scalability_datasets():
             group_size=5,
             prevalence=1,
             seed=SEED,
-            output=OUTPUT_DIR / f"hot_1_{num_records // 1000}k.txt"
+            output=OUTPUT_DIR / f"hot_1_{num_records // 1000}k.txt",
         )
 
 

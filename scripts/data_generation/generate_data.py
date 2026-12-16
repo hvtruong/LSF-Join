@@ -12,12 +12,7 @@ def generate_probabilities(num_nodes, skew):
 
 
 def sample_set(rng, num_nodes, set_size, probabilities):
-    return rng.choice(
-        num_nodes,
-        size=set_size,
-        replace=False,
-        p=probabilities
-    )
+    return rng.choice(num_nodes, size=set_size, replace=False, p=probabilities)
 
 
 def perturb_set(rng, nodes, num_nodes, probabilities, overlap):
@@ -25,11 +20,7 @@ def perturb_set(rng, nodes, num_nodes, probabilities, overlap):
     num_keep = int(set_size * overlap)
     num_replace = set_size - num_keep
 
-    retained = rng.choice(
-        nodes,
-        size=num_keep,
-        replace=False
-    )
+    retained = rng.choice(nodes, size=num_keep, replace=False)
 
     weights = probabilities.copy()
     weights[nodes] = 0
@@ -37,12 +28,7 @@ def perturb_set(rng, nodes, num_nodes, probabilities, overlap):
     if num_replace > 0:
         weights /= weights.sum()
 
-        replacements = rng.choice(
-            num_nodes,
-            size=num_replace,
-            replace=False,
-            p=weights
-        )
+        replacements = rng.choice(num_nodes, size=num_replace, replace=False, p=weights)
 
         return np.concatenate((retained, replacements))
 
@@ -50,14 +36,7 @@ def perturb_set(rng, nodes, num_nodes, probabilities, overlap):
 
 
 def generate_data(
-    num_records,
-    num_nodes,
-    set_size,
-    skew,
-    group_size,
-    overlap,
-    seed,
-    output
+    num_records, num_nodes, set_size, skew, group_size, overlap, seed, output
 ):
     rng = np.random.default_rng(seed)
 
@@ -70,23 +49,12 @@ def generate_data(
         for i in range(num_records):
 
             if i % group_size == 0:
-                base = sample_set(
-                    rng,
-                    num_nodes,
-                    set_size,
-                    probabilities
-                )
+                base = sample_set(rng, num_nodes, set_size, probabilities)
 
                 nodes = base
 
             else:
-                nodes = perturb_set(
-                    rng,
-                    base,
-                    num_nodes,
-                    probabilities,
-                    overlap
-                )
+                nodes = perturb_set(rng, base, num_nodes, probabilities, overlap)
 
             record = " ".join(map(str, sorted(nodes)))
 
@@ -126,7 +94,7 @@ def main():
         args.group_size,
         args.overlap,
         args.seed,
-        args.output
+        args.output,
     )
 
 

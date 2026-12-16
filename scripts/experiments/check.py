@@ -38,11 +38,7 @@ def check(args):
     experiments = [
         (method, beta)
         for method in args.methods
-        for beta in (
-            args.beta
-            if method in ("lsf-join", "lsf-join-sparse")
-            else [1]
-        )
+        for beta in (args.beta if method in ("lsf-join", "lsf-join-sparse") else [1])
     ]
 
     for method, beta in experiments:
@@ -113,10 +109,7 @@ def check(args):
 
         with log_path.open("w") as log:
             process = subprocess.Popen(
-                command,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True
+                command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
             )
 
             for line in process.stdout:
@@ -165,7 +158,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--format",
         default="whitespace",
-        choices=["text", "whitespace", "csv", "adjacency"]
+        choices=["text", "whitespace", "csv", "adjacency"],
     )
 
     parser.add_argument("--methods", nargs="+", choices=methods, default=methods)
